@@ -2,10 +2,10 @@ name: play:Sub
 url: https://michaelsapps.dk/playsubapp/
 platforms:
   ios:
-    store: https://itunes.apple.com/us/app/play-sub-subsonic-music-streamer/id955329386
+    store: https://apps.apple.com/app/id955329386
   macos: true
-api: Subsonic
-description: "A beautifully designed iOS music streaming client with intuitive interface. Browse by folder or ID3-tags, automatic and manual caching, random discovery, and full iOS integration including CarPlay, AirPlay, Bluetooth, and lockscreen controls."
+api: OpenSubsonic
+description: "A music player for iPhone, iPad and Mac, with CarPlay, Chromecast and Jukebox. Word by word lyrics, gapless and lossless playback, an equalizer, Auto DJ, and offline sync of your favourites and playlists."
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
@@ -14,5 +14,12 @@ screenshots:
     - screen3.webp
     - screen4.webp
     - screen5.webp
+keywords:
+  - gapless
+  - carplay
+  - offline
+  - lyrics
+  - chromecast
+  - equalizer
 
 pricing: paid
