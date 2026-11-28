@@ -32,11 +32,11 @@ If you are using a self-hosted ListenBrainz-compatible server (e.g., [Maloja](ht
 
 ## Last.fm
 
-{{% alert color="warning" title="Last.fm Pro required for API keys" %}}
-Starting December 1, 2026, the Last.fm account that owns your Navidrome server’s API key must have Last.fm Pro.
-Without a valid key, Navidrome can’t send scrobbles to Last.fm.
-Listeners can still use free Last.fm accounts if the server’s key is backed by Pro.
-See [External Integrations](/docs/usage/integration/external-services#lastfm) and the [official announcement](https://support.last.fm/t/api-keys-will-require-pro-from-1st-december/121030).
+{{% alert color="info" title="Last.fm API key changes" %}}
+Starting December 1, 2026, creating a new Last.fm API key requires Last.fm Pro.
+After you create it, the key keeps working for scrobbling, even if the Pro subscription ends. Existing keys keep scrobbling with no action needed.
+Listeners can use free Last.fm accounts.
+See [External Integrations](/docs/usage/integration/external-services#lastfm) and the [official announcement](https://support.last.fm/t/api-update-pro-will-not-be-required-to-use-scrobbling-methods/121188).
 {{% /alert %}}
 
 1) Ensure you have the API Key and API Secret set according to the instructions in [External Integrations](/docs/usage/integration/external-services#lastfm).
