@@ -11,6 +11,8 @@ import { realtimeChunk, synthesize } from "./generate-audio.mjs";
 import { extractOutput, renderIndex, validatePost } from "./generate-post.mjs";
 import {
   REPO_ROOT,
+  SUPPORT_FOOTER,
+  SUPPORT_NARRATION,
   checkPost,
   chunkText,
   hasRawHtml,
@@ -87,7 +89,7 @@ describe("post", () => {
     title: 'Navidrome v0.65.0: "smart" playlists',
     description: "Smart playlists: and more.",
     body: "## New\n\nSmart playlists.",
-    narration: Array(200).fill("word").join(" "),
+    narration: `${Array(200).fill("word").join(" ")} ${SUPPORT_NARRATION}`,
   };
 
   it("renders front matter that parses as YAML", () => {
@@ -121,7 +123,7 @@ describe("post", () => {
   it("flags a post that hides security fixes or reads upgrade steps aloud", () => {
     const notes = "### Security\n- Fixed GHSA-xxxx: SQL injection";
     const check = (body, narration = good.narration) => validatePost({ ...good, body, narration }, "v0.65.0", "deluan", notes).join("\n");
-    const spoken = `${good.narration} This release has security fixes.`;
+    const spoken = `This release has security fixes. ${good.narration}`;
     assert.equal(check("## Security fixes\n\n- A fix.", spoken), "");
     assert.match(check("## New\n\nThings.", spoken), /no "Security fixes" section/);
     assert.match(check("## Security fixes\n\n- A fix."), /narration does not/);
@@ -129,7 +131,20 @@ describe("post", () => {
 
     const steps = "## Security fixes\n\n- A fix.\n\n## Before you upgrade\n\n- Back up your database.";
     assert.match(check(steps, spoken), /does not point listeners to the post/);
-    assert.equal(check(steps, `${spoken} The steps to take before upgrading are in the blog post.`), "");
+    assert.equal(check(steps, `The steps to take before upgrading are in the blog post. ${spoken}`), "");
+  });
+
+  it("puts the support footer after the body and asks for the support sentence", () => {
+    const out = renderIndex(good, release);
+    assert.ok(out.indexOf(SUPPORT_FOOTER) > out.indexOf(good.body.trim()), "footer after the body");
+    assert.ok(out.indexOf(SUPPORT_FOOTER) < out.indexOf("full release notes on GitHub"), "footer before the release notes link");
+    assert.deepEqual(checkPost(out), []);
+    assert.match(checkPost(out.replace("Ko-fi", "Patreon")).join(), /Support Navidrome/, "a changed footer fails");
+    assert.match(validatePost({ ...good, narration: good.narration.replace(SUPPORT_NARRATION, "") }, "v0.65.0").join(), /support sentence/);
+    assert.match(validatePost({ ...good, body: `${good.body}\n\n## Support Navidrome\n\nPlease donate.` }, "v0.65.0").join(), /its own "Support Navidrome"/);
+    // The style example must not teach the model to write the footer.
+    assert.doesNotMatch(postBody(out), /Support Navidrome|opencollective/);
+    assert.match(postBody(out), /## New/);
   });
 
   it("allows crediting the maintainer but flags thanking them", () => {
@@ -181,7 +196,7 @@ describe("raw HTML", () => {
   });
 
   it("checks a post file before commit and publish", () => {
-    const ok = "---\ntitle: x\nbuild:\n  publishResources: false\n---\n\n{{< release-audio >}}\n\nText.\n";
+    const ok = `---\ntitle: x\nbuild:\n  publishResources: false\n---\n\n{{< release-audio >}}\n\nText.\n\n${SUPPORT_FOOTER}\n`;
     assert.deepEqual(checkPost(ok), []);
     assert.match(checkPost(ok.replace("Text", "<b>Text</b>")).join(), /raw HTML/);
     assert.match(checkPost(ok + "{{< youtube x >}}\n").join(), /youtube/);
@@ -191,7 +206,7 @@ describe("raw HTML", () => {
   });
 
   it("allows only the front matter that renderIndex writes", () => {
-    const post = (fm) => `---\n${fm}\n---\n\n{{< release-audio >}}\n\nText.\n`;
+    const post = (fm) => `---\n${fm}\n---\n\n{{< release-audio >}}\n\nText.\n\n${SUPPORT_FOOTER}\n`;
     const build = "build:\n  publishResources: false";
     assert.deepEqual(checkPost(post(`title: x\ndescription: >\n  two\n  lines\n${build}`)), []);
     assert.match(checkPost(post(`title: x\nurl: /docs/\n${build}`)).join(), /must not have: url/);
@@ -433,7 +448,7 @@ describe("command line", () => {
     const root = mkdtempSync(path.join(tmpdir(), "post-root-"));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const dir = path.join(root, "content/en/blog/releases", tag);
-    const post = { title: `Navidrome ${tag}: tests`, description: "d", body: "## New\n\nThings.", narration: Array(150).fill("word").join(" ") };
+    const post = { title: `Navidrome ${tag}: tests`, description: "d", body: "## New\n\nThings.", narration: `${Array(150).fill("word").join(" ")} ${SUPPORT_NARRATION}` };
     const api = await fakeOpenAI(() => ({
       type: "application/json",
       data: JSON.stringify({ status: "completed", model: "test-model", usage: { input_tokens: 10, output_tokens: 20 }, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(post) }] }] }),
@@ -519,7 +534,7 @@ describe("revise-post", () => {
   const release = { tagName: tag, url: "https://example.com/r", publishedAt: "2026-11-16T00:00:00Z" };
   const index = renderIndex({ title: `Navidrome ${tag}: tests`, description: "d", body: "## New\n\nOld text." }, release);
   // Two line breaks at the end: a rewrite would leave one, so the test sees it.
-  const narration = "Old spoken text.\n\n";
+  const narration = `Old spoken text. ${SUPPORT_NARRATION}\n\n`;
   const reply = (rev) => ({
     type: "application/json",
     data: JSON.stringify({ status: "completed", model: "test-model", usage: { input_tokens: 1, output_tokens: 2 }, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(rev) }] }] }),
@@ -562,14 +577,14 @@ describe("revise-post", () => {
 
   it("sends the failed checks back once, and uses the fixed answer", async (t) => {
     const bad = { index_md: index.replace("Old text.", "<script>x</script>"), narration_txt: narration, message: "bad" };
-    const good = { index_md: index.replace("Old text.", "Fixed."), narration_txt: "New spoken text.", message: "good" };
+    const good = { index_md: index.replace("Old text.", "Fixed."), narration_txt: `New spoken text. ${SUPPORT_NARRATION}`, message: "good" };
     const { dir, api, run } = await setup(t, [bad, good]);
     const child = await run();
     assert.equal(child.status, 0, child.stderr);
     assert.equal(api.requests.length, 2);
     assert.match(api.requests[1].json.input, /failed these checks[\s\S]*raw HTML/);
     assert.match(readFileSync(path.join(dir, "index.md"), "utf8"), /Fixed\./);
-    assert.equal(readFileSync(path.join(dir, "narration.txt"), "utf8"), "New spoken text.\n");
+    assert.equal(readFileSync(path.join(dir, "narration.txt"), "utf8"), `New spoken text. ${SUPPORT_NARRATION}\n`);
   });
 
   it("changes nothing when both answers fail the checks", async (t) => {

@@ -1,14 +1,14 @@
 {
-  "narration_sha256": "00ec6c6c7f67633b350194fa751bb1e8f8462ad6cfe26ef176f78c6a89374b7b",
+  "narration_sha256": "74ea25746aa0b90b016f93183ac77649829e5408eca2ae3a2441d58b739ca993",
   "engine": "realtime",
   "model": "gpt-realtime-2.1-mini",
   "voice": "marin",
-  "duration_seconds": 99,
+  "duration_seconds": 106,
   "chunks": 1,
   "transcript_similarity": [
     1
   ],
-  "generated_at": "2026-11-29T21:33:51.922Z",
-  "url": "https://github.com/navidrome/website/releases/download/blog-media-v0.65.0/narration-7488d428d2.mp3",
-  "file": "narration-7488d428d2.mp3"
+  "generated_at": "2026-11-29T22:39:31.802Z",
+  "url": "https://github.com/navidrome/website/releases/download/blog-media-v0.65.0/narration-d5785f841b.mp3",
+  "file": "narration-d5785f841b.mp3"
 }

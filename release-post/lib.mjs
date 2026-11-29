@@ -7,6 +7,19 @@ import { fileURLToPath } from "node:url";
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const RELEASES_DIR = "content/en/blog/releases";
 
+// The same in every post, after "Credits". generate-post.mjs adds it, so the model never writes it.
+export const SUPPORT_FOOTER = `## Support Navidrome
+
+Navidrome is free and open source, and releases like this one happen thanks to the support of
+some **awesome people**. Want to be one of them? You can back the project on
+[Open Collective](https://opencollective.com/navidrome), support the lead developer on
+[Ko-fi](https://ko-fi.com/deluan), or [contribute code](/docs/developers/). If you would rather
+not run your own server, our [managed hosting partners](/docs/installation/managed/) share part
+of their revenue with the project.`;
+
+// The sentence that ends the narration, so listeners get the same nudge.
+export const SUPPORT_NARRATION = "Navidrome is free and open source. If you enjoy it, please consider supporting the project. The links are in the post.";
+
 // Where content is written. Tests point it at a temporary folder.
 export function contentRoot() {
   return process.env.RELEASE_POST_CONTENT_ROOT || REPO_ROOT;
@@ -227,6 +240,7 @@ export function checkPost(indexMd, mediaIds = null) {
   if (/!\[[^\]\n]*\]\s*[([]/.test(body)) problems.push("index.md has a Markdown image. Use release-media instead.");
   // The player needs the complete shortcode, not only its opening.
   if (!/\{\{<\s*release-audio\s*>\}\}/.test(body)) problems.push("index.md lost the {{< release-audio >}} line");
+  if (!body.includes(SUPPORT_FOOTER)) problems.push('index.md lost or changed the "Support Navidrome" section');
   return problems;
 }
 
@@ -282,6 +296,8 @@ export function postBody(indexMd) {
     .replace(/^\{\{<\s*release-audio\s*>\}\}[ \t]*\n?/m, "")
     // Media ids belong to their own post. The next post must not copy them.
     .replace(/^\{\{< release-media [^\n]*(?:\n[ \t]*(?=\n))?\n?/gm, "")
+    // The page adds the footer itself. A model that sees it in the example would copy it.
+    .replace(/^## Support Navidrome\n[\s\S]*?(?=^## |^For technical details|(?![\s\S]))/m, "")
     .replace(/\n+(?:For technical details, [^\n]*\n)?\[?[^\n]*full release notes on GitHub\]\([^)]*\)\.?\s*$/, "\n")
     .trim();
 }

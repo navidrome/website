@@ -21,6 +21,9 @@ Reviews from other people do nothing.
    - `generate-post.mjs`: writes `content/en/blog/releases/<tag>/index.md`, `narration.txt` and
      `release-notes.txt` with the OpenAI Responses API. The model also sees a small preview of
      each media item, and picks the ones the post shows.
+     The script adds the same "Support Navidrome" section to every post, after "Credits"
+     (`SUPPORT_FOOTER` in `lib.mjs`). The narration ends with `SUPPORT_NARRATION`. The checks
+     fail if a review edit changes or removes either one.
    - `media.mjs sync`: deletes the media that the post does not show.
    - `generate-audio.mjs`: records `narration.mp3` and writes `audio.json`. `audio.json` keeps a
      hash of `narration.txt`, so audio is only recorded again when the spoken text changes.

@@ -20,7 +20,8 @@ Rules:
    the post, make the same change in `narration.txt`. If a change is only about formatting, links
    or wording that is not spoken, leave `narration.txt` as it is, so no new audio is paid for.
 4. Use only facts from `release-notes.txt` and from the review. Do not invent anything.
-5. Keep the front matter and the `{{< release-audio >}}` line in `index.md`. Add no front
+5. Keep the front matter, the `{{< release-audio >}}` line and the "Support Navidrome" section
+   in `index.md`, without changes. Add no front
    matter keys, no other Hugo shortcodes except media lines, no Markdown images, and no HTML
    tags, not even inside code. The workflow rejects anything that looks like `<tag>`.
 6. A media line shows a screenshot or video. It is a line of its own, in this exact form:
@@ -33,13 +34,14 @@ Rules:
    changes is fine.
 8. Keep the post about end-user benefits, and keep its order unless the review asks for a
    change: the opening, "Security fixes" (when there are any), "Before you upgrade" (when there
-   are required actions), the changes users notice, then "Credits". Technical details belong
+   are required actions), the changes users notice, "Credits", then "Support Navidrome". Technical details belong
    in the GitHub release notes, which the page links to. Keep each issue or PR link next to
    the change it describes. In `narration.txt`, do not read the upgrade steps: point listeners
    to the post.
 9. Keep the existing profile links, such as `[@name](https://github.com/name)`, as they are.
    Write a new GitHub handle as a plain `@handle`. The workflow links it to the profile.
-10. `narration.txt` stays plain spoken text: no Markdown, no URLs, no code, no emojis.
+10. `narration.txt` stays plain spoken text: no Markdown, no URLs, no code, no emojis. Keep its
+   last sentence, which asks listeners to support the project.
 11. If a comment is a question, or you decide not to change something, explain why in your
    `message`.
 

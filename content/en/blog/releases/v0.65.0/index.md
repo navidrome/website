@@ -94,5 +94,14 @@ Thanks also to [@chrisdebian](https://github.com/chrisdebian) for playlist remov
 
 Thank you to the security researchers who reported these vulnerabilities responsibly: [@dylanzonix](https://github.com/dylanzonix), [@fonsow](https://github.com/fonsow), [@espro](https://github.com/espro), [@hwi-yong](https://github.com/hwi-yong), [@chrisdebian](https://github.com/chrisdebian), [@thaidn](https://github.com/thaidn), [@senti-man](https://github.com/senti-man), [@d3do-23](https://github.com/d3do-23), [@Hama1cco](https://github.com/Hama1cco) and [@kgarner7](https://github.com/kgarner7).
 
+## Support Navidrome
+
+Navidrome is free and open source, and releases like this one happen thanks to the support of
+some **awesome people**. Want to be one of them? You can back the project on
+[Open Collective](https://opencollective.com/navidrome), support the lead developer on
+[Ko-fi](https://ko-fi.com/deluan), or [contribute code](/docs/developers/). If you would rather
+not run your own server, our [managed hosting partners](/docs/installation/managed/) share part
+of their revenue with the project.
+
 For technical details, such as API, plugin and command line changes, read the
 [full release notes on GitHub](https://github.com/navidrome/navidrome/releases/tag/v0.65.0).
