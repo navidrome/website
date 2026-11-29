@@ -8,7 +8,7 @@
 // Env: OPENAI_API_KEY, RELEASE_POST_MODEL (optional).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { apiBase, checkPost, env, hasRawHtml, recordUsage, requireKey } from "./lib.mjs";
+import { SUPPORT_NARRATION, apiBase, checkPost, env, hasRawHtml, recordUsage, requireKey } from "./lib.mjs";
 import { extractOutput } from "./generate-post.mjs";
 import { readMedia } from "./media.mjs";
 
@@ -50,6 +50,7 @@ export function checkRevision(rev, mediaIds) {
   const problems = checkPost(rev.index_md, mediaIds);
   if (/https?:\/\/|[`*#@]/.test(rev.narration_txt) || hasRawHtml(rev.narration_txt)) problems.push("narration.txt has URLs, Markdown or HTML");
   if (!rev.narration_txt.trim()) problems.push("narration.txt is empty");
+  else if (!rev.narration_txt.trim().endsWith(SUPPORT_NARRATION)) problems.push(`narration.txt must end with: ${SUPPORT_NARRATION}`);
   return problems;
 }
 

@@ -13,3 +13,5 @@ Internet radio stations are also available in Jellyfin-compatible clients. Docke
 Everyday fixes help saved queues play after reopening the browser, make playlist removal select the right song, improve DSD playback compatibility, and keep downloads in the format you requested. Local play counts are now recorded even when external scrobbling is turned off for a player.
 
 Thank you to the contributors and security researchers who helped make this release possible.
+
+Navidrome is free and open source. If you enjoy it, please consider supporting the project. The links are in the post.

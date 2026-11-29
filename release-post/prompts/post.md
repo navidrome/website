@@ -41,6 +41,9 @@ Write the post in this order:
 5. **`## Credits`**, last. Name the contributors and what they did. Thank the contributors
    and the security researchers here.
 
+Do not write a section that asks for support or donations. The page adds a "Support Navidrome"
+section after "Credits" by itself.
+
 Links:
 
 - Link to issues or PRs only with URLs that appear in the notes.
@@ -99,3 +102,4 @@ version of the post:
 - Then talk about what users get from the main changes, most useful first. No technical
   details. Separate paragraphs with a blank line.
 - End with a short thank you to contributors. Do not read the list of names.
+- Then end with this exact sentence: "{{SUPPORT_NARRATION}}"
