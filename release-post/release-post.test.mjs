@@ -139,7 +139,7 @@ describe("post", () => {
     assert.ok(out.indexOf(SUPPORT_FOOTER) > out.indexOf(good.body.trim()), "footer after the body");
     assert.ok(out.indexOf(SUPPORT_FOOTER) < out.indexOf("full release notes on GitHub"), "footer before the release notes link");
     assert.deepEqual(checkPost(out), []);
-    assert.match(checkPost(out.replace("Ko-fi", "Patreon")).join(), /Support Navidrome/, "a changed footer fails");
+    assert.match(checkPost(out.replace("Open Collective", "Patreon")).join(), /Support Navidrome/, "a changed footer fails");
     assert.match(validatePost({ ...good, narration: good.narration.replace(SUPPORT_NARRATION, "") }, "v0.65.0").join(), /support sentence/);
     assert.match(validatePost({ ...good, body: `${good.body}\n\n## Support Navidrome\n\nPlease donate.` }, "v0.65.0").join(), /its own "Support Navidrome"/);
     // The style example must not teach the model to write the footer.
