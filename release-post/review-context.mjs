@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Turns a pull request review into a prompt for Codex.
+// Turns a pull request review into the prompt for revise-post.mjs.
 //
 // Env: GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, REVIEW_ID, REVIEW_BODY, REVIEWER, BUNDLE,
 //      PROMPT_FILE (output), GITHUB_OUTPUT (optional, for has_feedback and force_audio).
@@ -11,7 +11,7 @@ export const REGEN_COMMAND = "/regen-audio";
 
 // Groups review comments into threads, and keeps the threads the given review added to.
 // Only the reviewer's comments are kept. Anyone can comment on a public PR, and their text
-// must not reach Codex.
+// must not reach the model.
 export function threadsForReview(comments, reviewId, reviewer) {
   const byId = new Map(comments.map((c) => [c.id, c]));
   const rootOf = (c) => {

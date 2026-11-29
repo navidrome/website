@@ -513,3 +513,74 @@ describe("command line", () => {
     assert.ok(existsSync(path.join(dir, "narration.mp3")));
   });
 });
+
+describe("revise-post", () => {
+  const tag = "v0.0.1";
+  const release = { tagName: tag, url: "https://example.com/r", publishedAt: "2026-11-16T00:00:00Z" };
+  const index = renderIndex({ title: `Navidrome ${tag}: tests`, description: "d", body: "## New\n\nOld text." }, release);
+  // Two line breaks at the end: a rewrite would leave one, so the test sees it.
+  const narration = "Old spoken text.\n\n";
+  const reply = (rev) => ({
+    type: "application/json",
+    data: JSON.stringify({ status: "completed", model: "test-model", usage: { input_tokens: 1, output_tokens: 2 }, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(rev) }] }] }),
+  });
+
+  async function setup(t, answers) {
+    const tmp = mkdtempSync(path.join(tmpdir(), "revise-test-"));
+    t.after(() => rmSync(tmp, { recursive: true, force: true }));
+    const dir = path.join(tmp, tag);
+    execFileSync("mkdir", ["-p", dir]);
+    writeFileSync(path.join(dir, "index.md"), index);
+    writeFileSync(path.join(dir, "narration.txt"), narration);
+    writeFileSync(path.join(dir, "release-notes.txt"), "## Changes\n* thing\n");
+    const item = { id: "pr1-1", kind: "image", url: "https://github.com/user-attachments/assets/00000001-0000-4000-8000-000000000000", pr: 1, pr_title: "feat(ui): a thing", files: { main: { url: "https://github.com/o/r/releases/download/blog-media-v0.0.1/secret-name.jpg", name: "secret-name.jpg", width: 10, height: 10 } } };
+    writeFileSync(path.join(dir, "media.json"), JSON.stringify({ items: [item] }));
+    const prompt = path.join(tmp, "prompt.md");
+    writeFileSync(prompt, "RULES AND FEEDBACK");
+    const message = path.join(tmp, "message.md");
+    let n = 0;
+    const api = await fakeOpenAI(() => reply(answers[Math.min(n++, answers.length - 1)]));
+    t.after(api.close);
+    const run = () => runNode(["release-post/revise-post.mjs", dir, prompt, message], { OPENAI_BASE_URL: api.url, OPENAI_API_KEY: "test" });
+    return { dir, message, api, run };
+  }
+
+  it("writes the edited post and the message, and keeps a narration that only gained whitespace", async (t) => {
+    const edited = index.replace("Old text.", 'New text.\n\n{{< release-media id="pr1-1" alt="A thing" >}}');
+    const { dir, message, api, run } = await setup(t, [{ index_md: edited, narration_txt: `  ${narration.trim()}  \n\n`, message: "- Changed the text." }]);
+    const child = await run();
+    assert.equal(child.status, 0, child.stderr);
+    assert.equal(readFileSync(path.join(dir, "index.md"), "utf8"), `${edited.trim()}\n`);
+    assert.equal(readFileSync(path.join(dir, "narration.txt"), "utf8"), narration);
+    assert.equal(readFileSync(message, "utf8"), "- Changed the text.\n");
+    const req = api.requests[0].json;
+    assert.equal(req.instructions, "RULES AND FEEDBACK");
+    assert.match(req.input, /Old text\./);
+    assert.match(req.input, /"id": "pr1-1"/);
+    assert.doesNotMatch(req.input, /secret-name/, "upload URLs are not sent to the model");
+  });
+
+  it("sends the failed checks back once, and uses the fixed answer", async (t) => {
+    const bad = { index_md: index.replace("Old text.", "<script>x</script>"), narration_txt: narration, message: "bad" };
+    const good = { index_md: index.replace("Old text.", "Fixed."), narration_txt: "New spoken text.", message: "good" };
+    const { dir, api, run } = await setup(t, [bad, good]);
+    const child = await run();
+    assert.equal(child.status, 0, child.stderr);
+    assert.equal(api.requests.length, 2);
+    assert.match(api.requests[1].json.input, /failed these checks[\s\S]*raw HTML/);
+    assert.match(readFileSync(path.join(dir, "index.md"), "utf8"), /Fixed\./);
+    assert.equal(readFileSync(path.join(dir, "narration.txt"), "utf8"), "New spoken text.\n");
+  });
+
+  it("changes nothing when both answers fail the checks", async (t) => {
+    const bad = { index_md: index.replace("{{< release-audio >}}", ""), narration_txt: "See https://example.com", message: "bad" };
+    const { dir, message, api, run } = await setup(t, [bad]);
+    const child = await run();
+    assert.equal(child.status, 1);
+    assert.match(child.stderr, /release-audio[\s\S]*narration.txt has URLs/);
+    assert.equal(api.requests.length, 2);
+    assert.equal(readFileSync(path.join(dir, "index.md"), "utf8"), index);
+    assert.equal(readFileSync(path.join(dir, "narration.txt"), "utf8"), narration);
+    assert.equal(existsSync(message), false);
+  });
+});
