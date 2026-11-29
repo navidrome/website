@@ -8,7 +8,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 export const RELEASES_DIR = "content/en/blog/releases";
 
 // The same in every post, after "Credits". generate-post.mjs adds it, so the model never writes it.
-export const SUPPORT_FOOTER = `## Support Navidrome
+export const SUPPORT_FOOTER = `## Support Navidrome ❤️ {#support-navidrome}
 
 Navidrome is free and open source, and releases like this one happen thanks to the support of
 some **awesome people**. Want to be one of them? You can back the project on
@@ -299,7 +299,7 @@ export function postBody(indexMd) {
     // Media ids belong to their own post. The next post must not copy them.
     .replace(/^\{\{< release-media [^\n]*(?:\n[ \t]*(?=\n))?\n?/gm, "")
     // The page adds the footer itself. A model that sees it in the example would copy it.
-    .replace(/^## Support Navidrome\n[\s\S]*?(?=^## |^For technical details|(?![\s\S]))/m, "")
+    .replace(/^## Support Navidrome[^\n]*\n[\s\S]*?(?=^## |^For technical details|(?![\s\S]))/m, "")
     .replace(/\n+(?:For technical details, [^\n]*\n)?\[?[^\n]*full release notes on GitHub\]\([^)]*\)\.?\s*$/, "\n")
     .trim();
 }
