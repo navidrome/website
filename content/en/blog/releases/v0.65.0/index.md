@@ -98,10 +98,12 @@ Thank you to the security researchers who reported these vulnerabilities respons
 
 Navidrome is free and open source, and releases like this one happen thanks to the support of
 some **awesome people**. Want to be one of them? You can back the project on
-[Open Collective](https://opencollective.com/navidrome), support the lead developer on
-[Ko-fi](https://ko-fi.com/deluan), or [contribute code](/docs/developers/). If you would rather
-not run your own server, our [managed hosting partners](/docs/installation/managed/) share part
-of their revenue with the project.
+[Open Collective](https://opencollective.com/navidrome), or support the lead developer on
+[Ko-fi](https://ko-fi.com/deluan).
+
+Don't want to set up and run Navidrome yourself? One of our
+[hosting partners](/docs/installation/managed/) can run it for you, and part of what you pay
+goes to the project.
 
 For technical details, such as API, plugin and command line changes, read the
 [full release notes on GitHub](https://github.com/navidrome/navidrome/releases/tag/v0.65.0).
