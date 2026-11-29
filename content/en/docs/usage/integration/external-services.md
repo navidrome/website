@@ -15,7 +15,7 @@ Navidrome uses external services (through **agents**) to enrich your music libra
 
 The `Agents` [config option](/docs/usage/configuration/options/#:~:text=Agents) controls which agents are enabled and in what order. It accepts a comma-separated list of agent names.
 
-The default is `"deezer,lastfm,listenbrainz"`, meaning Deezer is tried first, then Last.fm, then ListenBrainz. A built-in `local` agent is always appended automatically as a final fallback.
+The default is `"deezer,listenbrainz"`, meaning Deezer is tried first, then ListenBrainz. The `lastfm` agent is not in the default list. To use it, see [Last.fm](#lastfm). A built-in `local` agent is always appended automatically as a final fallback.
 
 To disable a specific agent, either remove it from the `Agents` list or set its individual `*.Enabled` option to `false`. To disable **all** external integrations at once, set `EnableExternalServices` to `false`.
 
@@ -47,11 +47,12 @@ Last.fm provides the broadest set of metadata among the built-in agents.
 [config options](/docs/usage/configuration/options/#:~:text=LastFM.ApiKey*-,ND_LASTFM_APIKEY,-Last.fm%20API)
 `LastFM.ApiKey` and `LastFM.Secret`. You can obtain these values by creating an API account in Last.fm.
 
-{{% alert color="warning" title="Last.fm Pro required for API keys" %}}
-Starting December 1, 2026, the Last.fm account that owns your Navidrome server’s API key must have Last.fm Pro.
-Without a valid key, Navidrome can’t fetch new metadata from Last.fm or send scrobbles to it.
-Listeners can still use free Last.fm accounts if the server’s key is backed by Pro.
-See the [official announcement](https://support.last.fm/t/api-keys-will-require-pro-from-1st-december/121030).
+{{% alert color="warning" title="Last.fm Pro required for metadata" %}}
+Starting December 1, 2026, Last.fm API keys from free accounts can only be used for scrobbling.
+To fetch metadata from Last.fm, the account that owns your Navidrome server’s API key must have Last.fm Pro.
+Creating a new API key also requires Last.fm Pro. Existing keys keep scrobbling without Pro.
+For this reason, `lastfm` is not in the default `Agents` list.
+See the [official announcement](https://support.last.fm/t/api-update-pro-will-not-be-required-to-use-scrobbling-methods/121188).
 {{% /alert %}}
 
 To create the API account:
@@ -67,7 +68,8 @@ To create the API account:
 </p>
 
 3. Copy the values above to your [configuration file](/docs/usage/configuration/options#configuration-file) as `LastFM.ApiKey` and `LastFM.Secret` (or set them as environment variables `ND_LASTFM_APIKEY` and `ND_LASTFM_SECRET`)
-4. After the configuration is done, you can set up [scrobbling](/docs/usage/features/scrobbling/#lastfm) for your user.
+4. To fetch metadata from Last.fm (Pro accounts only), add `lastfm` to the `Agents` option, for example `Agents = "deezer,lastfm,listenbrainz"` (or `ND_AGENTS`). You don't need this step for scrobbling.
+5. After the configuration is done, you can set up [scrobbling](/docs/usage/features/scrobbling/#lastfm) for your user.
 
 Last.fm can be completely disabled by setting `LastFM.Enabled` to `false`.
 
