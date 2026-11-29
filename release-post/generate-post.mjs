@@ -246,9 +246,9 @@ async function main() {
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "index.md"), renderIndex(post, release));
   writeFileSync(path.join(dir, "narration.txt"), `${post.narration.trim()}\n`);
-  // Kept so reviewers and Codex can check the post against the source.
+  // Kept so reviewers and the review edits can check the post against the source.
   writeFileSync(path.join(dir, "release-notes.txt"), `${release.body.trim()}\n`);
-  // Still open a PR: the reviewer can fix the rest, or ask Codex to.
+  // Still open a PR: the reviewer can fix the rest, or ask for an edit in a review.
   if (problems.length && process.env.RELEASE_POST_WARNINGS_FILE) {
     writeFileSync(process.env.RELEASE_POST_WARNINGS_FILE, problems.map((p) => `- ${p}`).join("\n") + "\n");
   }

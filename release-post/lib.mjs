@@ -231,7 +231,7 @@ export function checkPost(indexMd, mediaIds = null) {
 }
 
 // The site renders Markdown with goldmark's unsafe mode, so HTML in a post goes to the page as is.
-// Model output and Codex edits must not add any. This check does not try to find code spans or
+// Model output and review edits must not add any. This check does not try to find code spans or
 // fences: a regex cannot follow CommonMark closely enough, and each gap is a way to put HTML on
 // the page. So it rejects anything that looks like a tag, even inside code. Only URL and email
 // autolinks are allowed. An autolink cannot hold "<", so "<https://a<script>" is not one.
@@ -321,7 +321,7 @@ export function requireKey() {
   return key;
 }
 
-// Usage is logged per cost bucket so the generation key and the Codex key can be told apart.
+// Usage is logged per step (post, audio, revise).
 // Prices change, so we report tokens and characters, not money. The OpenAI project dashboard
 // for each key is the source of truth for cost and for which credits were applied.
 export function recordUsage(entry) {

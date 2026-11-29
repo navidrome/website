@@ -1,7 +1,7 @@
 name: Release Post Review
 
 # Reviews on a release post PR (branch release-post/<tag>), from the reviewer only:
-# - Comment or Request changes: Codex edits the post in the same PR, and the audio is recorded
+# - Comment or Request changes: the post is edited in the same PR, and the audio is recorded
 #   again when narration.txt changed (or the review says /regen-audio).
 # - Approve, on the latest commit: the PR is merged and the site is deployed.
 on:
@@ -43,7 +43,7 @@ jobs:
           app-id: ${{ vars.RELEASE_POST_APP_ID }}
           private-key: ${{ secrets.RELEASE_POST_APP_PRIVATE_KEY }}
 
-      # No saved credentials: Codex runs in this checkout and must not be able to push.
+      # No saved credentials: only the push step gets a token.
       - name: Checkout PR branch
         uses: actions/checkout@v7
         with:
@@ -61,8 +61,8 @@ jobs:
           echo "BUNDLE=content/en/blog/releases/$tag" >> "$GITHUB_ENV"
           echo "RELEASE_POST_USAGE_FILE=$RUNNER_TEMP/usage.jsonl" >> "$GITHUB_ENV"
           echo "RELEASE_POST_WARNINGS_FILE=$RUNNER_TEMP/warnings.md" >> "$GITHUB_ENV"
-          echo "PROMPT_FILE=$RUNNER_TEMP/codex-prompt.md" >> "$GITHUB_ENV"
-          echo "CODEX_DIR=$RUNNER_TEMP/codex-post" >> "$GITHUB_ENV"
+          echo "PROMPT_FILE=$RUNNER_TEMP/revise-prompt.md" >> "$GITHUB_ENV"
+          echo "MESSAGE_FILE=$RUNNER_TEMP/revise-message.md" >> "$GITHUB_ENV"
 
       - name: Read review
         id: review
@@ -72,64 +72,26 @@ jobs:
           REVIEW_BODY: ${{ github.event.review.body }}
         run: node release-post/review-context.mjs
 
-      # Before Codex: its drop-sudo safety strategy removes sudo for the rest of the job.
-      # The audio and the media both need it.
+      # The audio and the media need it.
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
-      # Codex works on copies in a folder outside the repo. Its sandbox can only write there,
-      # so it cannot change the scripts that run after it, the workflows or .git.
-      - name: Prepare Codex folder
+      # A plain Responses API call, like the one that writes the post. It writes only index.md
+      # and narration.txt, and only when they pass the checks.
+      - name: Edit post
+        id: edit
         if: steps.review.outputs.has_feedback == 'true'
-        run: |
-          mkdir -p "$CODEX_DIR"
-          cp "$BUNDLE/index.md" "$BUNDLE/narration.txt" "$BUNDLE/release-notes.txt" "$CODEX_DIR/"
-          # Read only for Codex: it is not copied back.
-          if [ -f "$BUNDLE/media.json" ]; then cp "$BUNDLE/media.json" "$CODEX_DIR/"; fi
-          git -C "$CODEX_DIR" init -q
-          git -C "$CODEX_DIR" add -A
-          git -C "$CODEX_DIR" -c user.name=bot -c user.email=bot@localhost commit -q -m "post"
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RELEASE_POST_MODEL: ${{ vars.RELEASE_POST_MODEL }}
+        run: node release-post/revise-post.mjs "$BUNDLE" "$PROMPT_FILE" "$MESSAGE_FILE"
 
-      # Codex can have its own OpenAI key, so its cost shows in its own OpenAI project.
-      # Without it, Codex uses the same key as the post and the audio.
-      - name: Run Codex
-        id: codex
-        if: steps.review.outputs.has_feedback == 'true'
-        uses: openai/codex-action@v1
-        with:
-          openai-api-key: ${{ secrets.CODEX_OPENAI_API_KEY || secrets.OPENAI_API_KEY }}
-          prompt-file: ${{ env.PROMPT_FILE }}
-          working-directory: ${{ env.CODEX_DIR }}
-          permission-profile: ":workspace"
-          safety-strategy: drop-sudo
-          model: ${{ vars.CODEX_MODEL }}
-          effort: ${{ vars.CODEX_EFFORT }}
-
-      # Shell only: nothing from the repo runs until the post files are checked.
-      - name: Copy Codex edits back
-        if: steps.review.outputs.has_feedback == 'true'
-        run: |
-          for f in index.md narration.txt; do
-            src="$CODEX_DIR/$f"
-            if [ -L "$src" ] || [ ! -f "$src" ]; then
-              echo "::error::Codex left $f missing or as a link."
-              exit 1
-            fi
-            cp "$src" "$BUNDLE/$f"
-          done
-          bad=$(git status --porcelain --untracked-files=all | cut -c4- | grep -vxF -e "$BUNDLE/index.md" -e "$BUNDLE/narration.txt" || true)
-          if [ -n "$bad" ]; then
-            echo "::error::Unexpected changes in the repo: $bad"
-            exit 1
-          fi
-
-      # Downloads the media that Codex added from media.json, and removes the media it took out.
-      # media.json comes from the branch, not from Codex.
+      # Downloads the media that the edit added from media.json, and removes the media it took out.
       - name: Sync media
         run: node release-post/media.mjs sync "$BUNDLE"
 
       - name: Check post
-        # --fix links any bare @handle that Codex added to its GitHub profile.
+        # --fix links any bare @handle that the edit added to its GitHub profile.
         run: node release-post/check-post.mjs "$BUNDLE/index.md" --fix
 
       # When this fails, the text edits are still pushed. The publish job does not merge a
@@ -183,8 +145,7 @@ jobs:
         if: always() && steps.review.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          CODEX_MESSAGE: ${{ steps.codex.outputs.final-message }}
-          CODEX_OUTCOME: ${{ steps.codex.outcome }}
+          EDIT_OUTCOME: ${{ steps.edit.outcome }}
           PUSHED: ${{ steps.push.outputs.pushed }}
           AUDIO_OUTCOME: ${{ steps.audio.outcome }}
           JOB_STATUS: ${{ job.status }}
@@ -195,12 +156,12 @@ jobs:
               echo "The review run failed. See [the logs]($RUN_URL)."
               echo
             fi
-            if [ "$CODEX_OUTCOME" = "success" ]; then
-              echo "### Codex"
+            if [ "$EDIT_OUTCOME" = "success" ] && [ -s "$MESSAGE_FILE" ]; then
+              echo "### Edits"
               echo
               # A zero-width space (UTF-8 bytes, so the locale does not matter) after each @, so the reply does not notify the people it names.
               # Emails ("a@b.com") are left alone.
-              printf '%s\n' "$CODEX_MESSAGE" | sed "s/\(^\|[^A-Za-z0-9_.]\)@\([A-Za-z0-9]\)/\1@$(printf '\342\200\213')\2/g"
+              sed "s/\(^\|[^A-Za-z0-9_.]\)@\([A-Za-z0-9]\)/\1@$(printf '\342\200\213')\2/g" "$MESSAGE_FILE"
               echo
             fi
             [ "$PUSHED" = "true" ] && echo "Pushed the changes to this PR." || echo "No changes were pushed."
