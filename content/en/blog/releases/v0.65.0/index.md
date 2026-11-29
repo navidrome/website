@@ -43,7 +43,6 @@ The release notes mark the advisories as draft at the time of writing. Their lin
 - **New libraries get improved album grouping.** Mixed-format albums are less likely to split into separate albums. Existing libraries keep their grouping and album IDs. To apply the new default to an existing library, clear its **Album grouping** override in library settings; this triggers a full rescan of that library. [#6473](https://github.com/navidrome/navidrome/pull/6473)
 - **Movement numbers and counts need a full scan.** Run one if you want this newly supported information to appear for existing files. [#6357](https://github.com/navidrome/navidrome/pull/6357)
 - **Ratings must be between 0 and 5.** Clients sending ratings outside that range will now have them rejected rather than stored. [#6413](https://github.com/navidrome/navidrome/pull/6413)
-- **Short tracks are skipped for Last.fm scrobbling by default.** Songs lasting 30 seconds or less are not scrobbled. Set `LastFM.MinScrobbleDuration` to `0` if you want all songs scrobbled. [#5992](https://github.com/navidrome/navidrome/pull/5992)
 
 ## Sign in to players with revocable keys
 
@@ -81,6 +80,7 @@ Docker images are now published at **`navidrome/navidrome`**. The existing `delu
 - **Edit playlists more reliably:** Removing a song now removes the correct visible entry. Adding an artist to a playlist also includes albums where they share the album-artist credit. [#6468](https://github.com/navidrome/navidrome/pull/6468), [#6241](https://github.com/navidrome/navidrome/pull/6241)
 - **Play DSD on more clients:** DSD conversion uses a more compatible sample rate for players that do not declare a limit, and a separate issue with incorrectly converted DSD files is fixed. [#6367](https://github.com/navidrome/navidrome/pull/6367)
 - **Download in the format you chose:** Explicit download formats now take priority over player conversion settings, and downloads of newly converted tracks no longer break because of an estimated file size. [#6446](https://github.com/navidrome/navidrome/pull/6446), [#6449](https://github.com/navidrome/navidrome/pull/6449)
+- **Scrobble short songs too:** Songs of 30 seconds or less are still not sent to Last.fm by default. A new `LastFM.MinScrobbleDuration` setting changes that limit, and `0` sends all songs. [#5992](https://github.com/navidrome/navidrome/pull/5992)
 - **Keep local listening counts:** Plays are recorded locally even when external scrobbling is disabled for that player. [#6387](https://github.com/navidrome/navidrome/pull/6387)
 - **Get lyrics more reliably:** Lyrics requests are faster, and external lyrics files can be found when their filenames use a different Unicode representation. [#6535](https://github.com/navidrome/navidrome/pull/6535), [#6062](https://github.com/navidrome/navidrome/pull/6062)
 
