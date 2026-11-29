@@ -44,6 +44,23 @@
       "alt": "solarized-dark-albums",
       "context": "Screenshots / Demos (if applicable)",
       "kind": "image"
+    },
+    {
+      "id": "pr6374-1",
+      "pr": 6374,
+      "pr_title": "feat(themes): add Cave theme",
+      "url": "https://raw.githubusercontent.com/tcarrondo/navidrome/68cc2e9532343ec1e85ce53ae090a4714a240579/desktop-albums.png",
+      "alt": "albums",
+      "context": "Screenshots / Demos (if applicable)",
+      "kind": "image",
+      "files": {
+        "main": {
+          "url": "https://github.com/navidrome/website/releases/download/blog-media-v0.65.0/pr6374-1-d9b6d55312.jpg",
+          "name": "pr6374-1-d9b6d55312.jpg",
+          "width": 1440,
+          "height": 900
+        }
+      }
     }
   ]
 }

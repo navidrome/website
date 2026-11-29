@@ -63,6 +63,8 @@ Three themes join the selection: **Solarized Light**, **Solarized Dark** and **C
 
 {{< release-media id="pr6280-1" alt="Album grid in the Solarized Light theme" >}}
 
+{{< release-media id="pr6374-1" alt="Album grid in the Cave theme" >}}
+
 A new **Date Format** setting lets dates follow either your interface language or your browser's format. The share player also gains a volume control, so listeners can adjust the level directly. [#6263](https://github.com/navidrome/navidrome/pull/6263), [#6451](https://github.com/navidrome/navidrome/pull/6451)
 
 ## Radio in Jellyfin-compatible players
