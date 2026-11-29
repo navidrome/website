@@ -16,6 +16,7 @@ const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
 const noFfmpeg = !hasFfmpeg && "ffmpeg not installed";
 
 const asset = (n) => `https://github.com/user-attachments/assets/${String(n).padStart(8, "0")}-0000-4000-8000-000000000000`;
+const raw = (file) => `https://raw.githubusercontent.com/someone/navidrome/${"a".repeat(40)}/${file}`;
 const line = (id, alt = "A picture") => `{{< release-media id="${id}" alt="${alt}" >}}`;
 const post = (body) => `---\ntitle: x\nbuild:\n  publishResources: false\n---\n\n{{< release-audio >}}\n\n${body}\n`;
 
@@ -51,11 +52,13 @@ describe("finding media", () => {
       `Again: ![dup](${asset(2)})`,
       "![elsewhere](https://example.com/x.png)",
       `See ${asset(4)} for logs`,
+      `| ![albums](${raw("desktop-albums.png")}) |`,
     ].join("\n");
     assert.deepEqual(mediaInBody(body), [
       { url: asset(1), alt: "old menu", context: "Before" },
       { url: asset(2), alt: "new menu", context: "After: the new menu" },
       { url: asset(3), alt: "", context: "After: the new menu" },
+      { url: raw("desktop-albums.png"), alt: "albums", context: "See for logs" },
     ]);
   });
 });
@@ -119,9 +122,13 @@ describe("media lines", () => {
       { id: "../../x", kind: "image", url: asset(2) },
       { id: "pr1-2", kind: "script", url: asset(3) },
       { id: "pr1-3", kind: "image", url: "https://example.com/x.png" },
+      { id: "pr1-4", kind: "image", url: raw("shots/albums.png") },
+      { id: "pr1-5", kind: "image", url: "https://raw.githubusercontent.com/someone/navidrome/master/albums.png" },
+      { id: "pr1-6", kind: "image", url: "https://raw.githubusercontent.com/someone/other/" + "a".repeat(40) + "/albums.png" },
+      { id: "pr1-7", kind: "image", url: raw("../../../../evil/repo/main/x.png") },
     ];
     writeFileSync(path.join(dir, "media.json"), JSON.stringify({ items }));
-    assert.deepEqual(readMedia(dir).map((i) => i.id), ["pr1-1"]);
+    assert.deepEqual(readMedia(dir).map((i) => i.id), ["pr1-1", "pr1-4"]);
     assert.equal(readMedia(path.join(dir, "none")), null);
     assert.deepEqual([...mediaWithFiles(dir)], [], "no file yet");
   });

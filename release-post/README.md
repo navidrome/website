@@ -129,8 +129,9 @@ drifts too much.
 ## Media
 
 `media.mjs collect` reads the PRs that the release notes link to, and takes the files GitHub
-hosts for them (`github.com/user-attachments/...`): images, GIFs and videos. Other URLs are
-ignored. It keeps at most 3 items per PR and 16 in all, UI features first. Then ffmpeg makes them
+hosts for them (`github.com/user-attachments/...`): images, GIFs and videos. It also takes files
+from a commit of a `navidrome` fork (`raw.githubusercontent.com/<owner>/navidrome/<commit SHA>/...`),
+because some PRs show screenshots committed to their branch. Other URLs are ignored. It keeps at most 3 items per PR and 16 in all, UI features first. Then ffmpeg makes them
 small:
 
 | Source | Saved as | Size |
