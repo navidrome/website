@@ -135,8 +135,8 @@ that user's password. Login attempts count against the same
 - **Lyrics**, from the same sources as the web UI (see `LyricsPriority`).
 - **Playback reports.** Plays count in Navidrome and scrobble to Last.fm, ListenBrainz and scrobbler plugins.
 - **Instant Mix** from a song, album, playlist or genre.
-- **Internet radio** (from version 0.65.0). Navidrome's internet radio stations show up as Live TV radio channels, in
-  clients that support them. Plays of a station are not scrobbled.
+- **Internet radio.** Navidrome's internet radio stations show up as Live TV radio channels, in clients that support
+  them. Plays of a station are not scrobbled.
 - **Sonic similarity.** With a sonic similarity plugin such as [AudioMuse-AI](/docs/usage/integration/audiomuse/),
   clients get similar tracks and song-to-song paths. Navidrome also answers the AudioMuse-AI endpoints that some
   clients, like [Symfonium](https://symfonium.app/), call when they connect as a Jellyfin client.
