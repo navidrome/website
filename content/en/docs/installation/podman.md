@@ -22,8 +22,8 @@ Put `navidrome.container` in `/etc/containers/systemd/` for root user, OR `$HOME
 Description=Quadlet-Navidrome
 
 [Container]
-Environment=ND_DEFAULTDOWNSAMPLINGFORMAT=opus ND_AGENTS=lastfm
-Image=navidrome/navidrome:latest
+Environment=ND_DEFAULTDOWNSAMPLINGFORMAT=opus ND_LOGLEVEL=info
+Image=docker.io/navidrome/navidrome:latest
 Pull=always
 UserNS=keep-id
 PublishPort=4533:4533 #1st number is published port, can be change or set yourself
@@ -54,8 +54,8 @@ $ podman run --rm -d \
         -v /path/to/data:/data:z \
         -v /path/to/your/music/folder:/music:ro,z \
         --env ND_DEFAULTDOWNSAMPLINGFORMAT=opus \
-        --env ND_AGENTS=lastfm \
-        navidrome/navidrome:latest
+        --env ND_LOGLEVEL=info \
+        docker.io/navidrome/navidrome:latest
 ```
 
 ### Customization

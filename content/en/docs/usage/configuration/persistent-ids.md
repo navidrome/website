@@ -30,7 +30,7 @@ The default [configuration][config] prioritizes MusicBrainz IDs (MBIDs) when ava
 
 ```toml
 PID.Track = "musicbrainz_trackid|albumid,discnumber,tracknumber,title"
-PID.Album = "musicbrainz_albumid|albumartistid,album,albumversion,releasedate"
+PID.Album = "musicbrainz_albumid|albumartistid,album,albumversion"
 ```
 
 - **Track PID:**
@@ -39,7 +39,18 @@ PID.Album = "musicbrainz_albumid|albumartistid,album,albumversion,releasedate"
 
 - **Album PID:**
     - Uses `musicbrainz_albumid` if available.
-    - Otherwise, combines `albumartistid`, `album`, `albumversion`, and `releasedate`.
+    - Otherwise, combines `albumartistid`, `album`, and `albumversion`.
+
+{{% alert color="info" title="Default album PID before 0.65.0" %}}
+Before 0.65.0, the default `PID.Album` also included `releasedate`:
+`musicbrainz_albumid|albumartistid,album,albumversion,releasedate`. With that spec, an album that mixes M4A or WMA
+files with MP3 or FLAC files can be split in two, because only some of its files get a release date from their year tag.
+
+When you upgrade to 0.65.0, each library that was scanned with the old default keeps it as its own **Album grouping**
+override, so its album IDs do not change. In the [library settings](#per-library-persistent-ids), these libraries show
+**Custom** with the old spec. To use the new default in one of them, set its **Album grouping** to **Use global
+setting**. This starts a full rescan of that library.
+{{% /alert %}}
 
 ### Customizing PIDs
 You can create custom PID configurations to meet specific needs, such as:
@@ -50,7 +61,7 @@ You can create custom PID configurations to meet specific needs, such as:
 - Using Discogs or custom IDs for albums:
   ```toml
   Tags.discogs_release_id.Aliases = ['DISCOGS_RELEASE_ID']
-  PID.Album = 'discogs_release_id|albumartistid,album,albumversion,releasedate'
+  PID.Album = 'discogs_release_id|albumartistid,album,albumversion'
   ```
   
 - Using the pre-0.55.0 (pre-BFR) behaviour:

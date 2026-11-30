@@ -45,6 +45,12 @@ is generally intended to represent. Each field corresponds to a piece of informa
 - **Uptime:** The amount of time an instance has been running. When aggregated, this helps gauge the overall stability and
   average runtime before restarts across the community.
 
+- **Platform:** The app store or hosting provider this instance runs on, if it declares one with the `ND_PLATFORM`
+  environment variable. Empty for most installs.
+
+- **DBSize:** The size of the Navidrome database file, in bytes. This helps understand how the database grows with
+  the size of the library.
+
 ---
 
 ### Build Information
@@ -74,6 +80,21 @@ there are any issues (e.g. performance impact or high memory usage) specific to 
   (e.g., on Raspberry Pis vs. standard x86 servers).
 
 - **OS.NumCPU:** The number of logical CPUs available. Aggregated, it helps form a picture of typical hardware profiles used across deployments.
+
+- **OS.Package:** The official package used to install Navidrome (`deb`, `rpm` or `msi`), if any. This shows
+  which installation methods are most common.
+
+---
+
+### External Programs
+
+Navidrome uses [ffmpeg](https://ffmpeg.org/) for transcoding and [mpv](https://mpv.io/) for the
+[Jukebox mode](/docs/usage/features/jukebox/). Knowing which versions are common helps decide which features
+Navidrome can use, and which versions it must still support.
+
+- **FFmpeg.Available** and **FFmpeg.Version:** Whether ffmpeg is installed, and its version.
+
+- **MPV.Available** and **MPV.Version:** Whether mpv is installed, and its version.
 
 ---
 
@@ -130,11 +151,24 @@ Across many deployments, they help illustrate general usage trends of the Navidr
 
 - **Library.Radios:** The count of radio station entries or streaming sources.
 
+- **Library.Libraries:** Number of [libraries](/docs/usage/features/multi-library/).
+
 - **Library.ActiveUsers:** Number of currently active users in the last 7 days. This helps understand the average load the server
   is operating under.
 
-- **Library.ActivePlayers:** Number of currently active players in the last 7 days. This allows to understand what 
-  are the most used players.
+- **Library.ActivePlayers:** Number of players active in the last 7 days, for each client name. This allows to
+  understand what are the most used players.
+
+- **Library.FileSuffixes:** Number of songs for each file extension (for example `mp3` or `flac`). This shows which
+  audio formats are most common.
+
+- **Library.MissingFiles:** Number of files that Navidrome marked as missing.
+
+- **Library.TotalSize:** Total size of all music files, in bytes.
+
+- **Library.LastFullScanDuration** and **Library.LastQuickScanDuration:** How long the last full scan and the last
+  quick scan took, in milliseconds. This helps find out how scan time grows with the size of the library, and if a
+  new version makes scans slower.
 
 ---
 
@@ -148,7 +182,16 @@ the [configuration options page](/docs/usage/configuration/options#available-opt
 - **Config.LogLevel**
 - **Config.LogFileConfigured**
 - **Config.TLSConfigured**
+- **Config.ScannerEnabled**
+- **Config.ScannerExtractor**
 - **Config.ScanSchedule**
+- **Config.ScanWatcherWait**
+- **Config.ScanOnStartup**
+- **Config.ScanPurgeMissing**
+- **Config.ScanFollowSymlinks**
+- **Config.ScanIgnoreDotFolders**
+- **Config.ScanRespectNoMedia**
+- **Config.EnableScheduledDBAnalyze**
 - **Config.TranscodingCacheSize**
 - **Config.ImageCacheSize**
 - **Config.EnableArtworkPrecache**
@@ -157,19 +200,40 @@ the [configuration options page](/docs/usage/configuration/options#available-opt
 - **Config.EnableStarRating**
 - **Config.EnableLastFM**
 - **Config.EnableListenBrainz**
-- **Config.EnableSpotify**
+- **Config.EnableDeezer**
 - **Config.EnableMediaFileCoverArt**
 - **Config.EnableJukebox**
 - **Config.EnablePrometheus**
+- **Config.EnableArtworkUpload**
+- **Config.CoverArtQuality**
+- **Config.EnableWebPEncoding**
+- **Config.UICoverArtSize**
+- **Config.EnableCoverAnimation**
+- **Config.EnableNowPlaying**
 - **Config.SessionTimeout**
 - **Config.SearchFullString**
+- **Config.SearchBackend**
+- **Config.RecentlyAddedBy**
 - **Config.RecentlyAddedByModTime**
 - **Config.PreferSortTags**
 - **Config.BackupSchedule**
 - **Config.BackupCount**
-- **Config.DefaultBackgroundURL**
 - **Config.DevActivityPanel**
-- **Config.EnableCoverAnimation**
+- **Config.DefaultBackgroundURL**
+- **Config.HasSmartPlaylists**
+- **Config.ReverseProxyConfigured**
+- **Config.HasCustomPID**
+- **Config.HasCustomTags**
+- **Config.EnableJellyfin**
+- **Config.JellyfinQuickConnect**
+- **Config.JellyfinAutoDiscovery**
+
+---
+
+### Plugins
+
+- **Plugins:** The name and version of each installed [plugin](/docs/usage/features/plugins/). This shows which plugins
+  are popular.
 ---
 
 **In Summary**:  
