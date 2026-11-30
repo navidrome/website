@@ -43,6 +43,12 @@ For example, if your `~/Music` folder is mounted to Navidrome then you could cre
 !/thursday/taking-inventory-of-a-frozen-lake/*.flac
 ```
 
+## Limitations
+- Brace expansion like `*.{flac,mp3}` don't work -- use separate lines instead
+
+## Technical Details
+- The `.ndignore` syntax utilizes the [go-gitignore](https://pkg.go.dev/github.com/sabhiram/go-gitignore) library. See documentation for additional syntax usage. 
+
 ## Folders with a `.nomedia` file
 
 Kodi and Android use a `.nomedia` file to keep a folder out of media scans. If your library already uses these
@@ -60,9 +66,3 @@ art from gallery apps. With this option on, Navidrome would not show that music.
 {{% alert color="info" %}}
 After you add or remove a `.nomedia` file, start a scan manually.
 {{% /alert %}}
-
-## Limitations
-- Brace expansion like `*.{flac,mp3}` don't work -- use separate lines instead
-
-## Technical Details
-- The `.ndignore` syntax utilizes the [go-gitignore](https://pkg.go.dev/github.com/sabhiram/go-gitignore) library. See documentation for additional syntax usage. 
