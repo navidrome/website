@@ -49,7 +49,8 @@ files with MP3 or FLAC files can be split in two, because only some of its files
 When you upgrade to 0.65.0, each library that was scanned with the old default keeps it as its own **Album grouping**
 override, so its album IDs do not change. In the [library settings](#per-library-persistent-ids), these libraries show
 **Custom** with the old spec. To use the new default in one of them, set its **Album grouping** to **Use global
-setting**. This starts a full rescan of that library.
+setting**. This starts a full rescan of that library. If your configuration file sets `PID.Album` to the old spec,
+**Use global setting** keeps the old spec. Remove `PID.Album` from your configuration file first.
 {{% /alert %}}
 
 ### Customizing PIDs

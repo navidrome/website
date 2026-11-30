@@ -219,7 +219,8 @@ the [configuration options page](/docs/usage/configuration/options#available-opt
 - **Config.BackupSchedule**
 - **Config.BackupCount**
 - **Config.DevActivityPanel**
-- **Config.DefaultBackgroundURL**
+- **Config.DefaultBackgroundURL**: Whether the login page uses the default background image. The URL itself is not
+  sent.
 - **Config.HasSmartPlaylists**
 - **Config.ReverseProxyConfigured**
 - **Config.HasCustomPID**
@@ -232,8 +233,8 @@ the [configuration options page](/docs/usage/configuration/options#available-opt
 
 ### Plugins
 
-- **Plugins:** The name and version of each installed [plugin](/docs/usage/features/plugins/). This shows which plugins
-  are popular.
+- **Plugins:** The name and version of each enabled [plugin](/docs/usage/features/plugins/). This is sent only when
+  plugins are enabled (`Plugins.Enabled`). This shows which plugins are popular.
 ---
 
 **In Summary**:  

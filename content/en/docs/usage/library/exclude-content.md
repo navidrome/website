@@ -45,7 +45,7 @@ For example, if your `~/Music` folder is mounted to Navidrome then you could cre
 
 ## Folders with a `.nomedia` file
 
-Kodi, Plex and Android use a `.nomedia` file to keep a folder out of media scans. If your library already uses these
+Kodi and Android use a `.nomedia` file to keep a folder out of media scans. If your library already uses these
 files, set the [`Scanner.RespectNoMedia`](/docs/usage/configuration/options/#advanced-configuration) option to `true`.
 Navidrome then skips each folder that contains a `.nomedia` file, and all its subfolders. This works like a blank
 `.ndignore` file. Navidrome does not read the contents of a `.nomedia` file.
