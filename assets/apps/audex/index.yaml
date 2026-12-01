@@ -1,0 +1,22 @@
+name: Audex
+url: https://kymonic.com/audex/
+platforms:
+  android:
+    store: https://play.google.com/store/apps/details?id=com.audex
+api: Subsonic
+description: "Android player for Navidrome with offline downloads, parametric equalizer, Android Auto, Wear OS and Android TV apps. Also plays audiobooks and local files, and reads PDFs and EPUBs aloud offline."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
+keywords:
+  - offline
+  - android-auto
+  - wear-os
+  - android-tv
+  - chromecast
+  - equalizer
+pricing: trial
