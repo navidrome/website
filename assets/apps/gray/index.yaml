@@ -4,7 +4,7 @@ isOpenSource: false
 platforms:
   ios:
     store: https://apps.apple.com/app/gray-for-the-music-you-own/id6760627274
-api: OpenSubsonic
+api: Subsonic
 description: >-
   A calm iPhone and iPad music player for Navidrome, Subsonic, Plex and Jellyfin.
   Explore your collection with Pulse and personalised Blends, get to know an
@@ -12,7 +12,6 @@ description: >-
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
-    - home.webp
     - blends.webp
     - now-playing.webp
     - downloads.webp
