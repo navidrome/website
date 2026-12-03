@@ -81,3 +81,17 @@ It uses a [Sliding Window](https://blog.cloudflare.com/counting-things-a-lot-of-
 algorithm to block too many consecutive login attempts. It is enabled by default and you don't need to do anything.
 The rate limiter can be fine tuned using the flags `AuthRequestLimit` and `AuthWindowLength` and can be disabled by
 setting `AuthRequestLimit` to `0`, though it is not recommended.
+
+## Limit transcoding
+
+Each stream that Navidrome transcodes starts an `ffmpeg` process. By default there is no limit on how many
+can run at the same time, so one user can keep the CPU busy by starting many streams. If you share your server
+with people you do not fully trust, set a limit with these [configuration options](/docs/usage/configuration/options/):
+
+- `Transcoding.MaxConcurrent`: the maximum number of transcodes for the whole server
+- `Transcoding.MaxConcurrentPerUser`: the maximum number of transcodes for one user
+
+When a limit is reached, a new transcode request gets an HTTP `429 Too Many Requests` error. Streams that are not
+transcoded, and files already in the transcoding cache, do not count. When a limit is set, Navidrome also stops the
+`ffmpeg` process as soon as the client disconnects. Without a limit, set `Transcoding.EnableCancellation` to `true`
+to get the same behavior.

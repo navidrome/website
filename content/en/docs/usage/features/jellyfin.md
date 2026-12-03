@@ -11,7 +11,7 @@ for Jellyfin can connect to Navidrome and play your library. You do not need a J
 
 {{% alert color="warning" title="Experimental" %}}
 This API is new, and some clients may hit requests that Navidrome does not answer yet. It covers what a music client
-needs. Video, live TV and the Jellyfin admin dashboard are not part of it. Please report problems in
+needs. Video, live TV (except internet radio) and the Jellyfin admin dashboard are not part of it. Please report problems in
 [GitHub issues](https://github.com/navidrome/navidrome/issues).
 {{% /alert %}}
 
@@ -135,6 +135,8 @@ that user's password. Login attempts count against the same
 - **Lyrics**, from the same sources as the web UI (see `LyricsPriority`).
 - **Playback reports.** Plays count in Navidrome and scrobble to Last.fm, ListenBrainz and scrobbler plugins.
 - **Instant Mix** from a song, album, playlist or genre.
+- **Internet radio.** Navidrome's internet radio stations show up as Live TV radio channels, in clients that support
+  them. Plays of a station are not scrobbled.
 - **Sonic similarity.** With a sonic similarity plugin such as [AudioMuse-AI](/docs/usage/integration/audiomuse/),
   clients get similar tracks and song-to-song paths. Navidrome also answers the AudioMuse-AI endpoints that some
   clients, like [Symfonium](https://symfonium.app/), call when they connect as a Jellyfin client.
