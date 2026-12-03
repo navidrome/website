@@ -25,8 +25,8 @@ lots of screenshots and a link to the branch in your fork. Navidrome only accept
 [approved issues](https://github.com/navidrome/navidrome/blob/master/CONTRIBUTING.md#agree-on-the-change-before-implementation), so please 
 wait for the approval before you open one.
 
-Before submitting the pull request, please test your theme thoroughly and make sure 
-it is formatted with the [Prettier](https://prettier.io/) rules found in the project (`ui/src/.prettierrc.js`).
+Before submitting the pull request, please test your theme thoroughly and format it by running `npm run prettier` in 
+the `ui` folder.
 
 ## Resources for Material-UI theming
 
