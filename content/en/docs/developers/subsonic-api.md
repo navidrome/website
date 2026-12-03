@@ -232,6 +232,7 @@ The administrator of the server can change these [options]:
 | `EnableDownloads` | `true` | When `false`, [`download`] returns error `50` and `downloadRole` is `false` |
 | `EnableSharing` | `true` | When `false`, the sharing endpoints return the HTTP status `501` and `shareRole` is `false` |
 | `Jukebox.Enabled` | `false` | When `false`, [`jukeboxControl`] returns the HTTP status `501` and `jukeboxRole` is `false` |
+| `PreferSortTags` | `false` | When `true`, `sortName` has the value of the sort tags in the files, if they exist. This also changes the order of artists and albums in lists, and the index letter of each artist in [`getArtists`] and [`getIndexes`] |
 | `Subsonic.AppendSubtitle` | `true` | Adds the subtitle to the song `title`, for example `Song (Live)` |
 | `Subsonic.AppendAlbumVersion` | `true` | Adds the version to the album name, for example `Album (Deluxe Edition)` |
 | `Subsonic.ArtistParticipations` | `false` | Adds the albums where the artist is a track artist to [`getArtist`] and [`getMusicDirectory`] |
