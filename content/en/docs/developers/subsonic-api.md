@@ -78,8 +78,12 @@ Navidrome registers each client as a _player_. Users can configure these setting
 - Whether the real file path is returned in `path`
 
 With an API key, the player is the one that owns the key. With the other methods, Navidrome finds the player by the
-username, the `c` parameter, and the `User-Agent` header. Use the same `c` value in all requests, and do not put a
-version number in it. If the value changes, the user gets a new player and loses these settings.
+username, the `c` parameter, and the `User-Agent` header. If one of them changes, the user can get a new player and lose
+these settings:
+
+- Use the same `c` value in all requests, and do not put a version number in it.
+- Use the `Name/version` form in the `User-Agent` header, for example `MyApp/1.2.3`, and do not change the name. Navidrome
+  compares only the name and the operating system, so a new version keeps the same player.
 
 Two devices with the same username, client, and user agent can share one player. Each player has only one entry in
 [`getNowPlaying`], so use a different API key on each device to keep them separate.
@@ -110,7 +114,7 @@ Some requests fail with an HTTP status instead. Most of these responses have no 
 | `405` | [`getTranscodeDecision`] was not called with `POST` |
 | `410` | Navidrome [will not implement](#not-implemented) the endpoint, or the `transcodeParams` in [`getTranscodeStream`] is no longer valid |
 | `429` | [`stream`] or [`download`] reached the [transcoding limit][limit-transcoding] of the server. Wait for the time in the `Retry-After` header, then try again |
-| `429` | [`getCoverArt`] received too many requests at the same time. This response has no `Retry-After` header. Limit the number of parallel image requests |
+| `429` | [`getCoverArt`] received too many requests at the same time. This response has no `Retry-After` header. Send only a few image requests at the same time, for example 4 |
 | `500` | [`getTranscodeStream`] could not start the stream. This includes the transcoding limit |
 | `501` | The endpoint is [not implemented](#not-implemented), or the feature is disabled in the server |
 
@@ -166,8 +170,12 @@ these ways:
   4 minutes, whichever comes first. Also send `stopped` when a song plays to the end, with the final position. If you do not
   send `stopped`, the play does not count.
 
-Use only one of them for each play, or the play counts twice. To combine them, send `ignoreScrobble=true` in
-[`reportPlayback`] and submit the play with [`scrobble`].
+If you use both for the same play, it counts twice. To combine them, send `ignoreScrobble=true` in [`reportPlayback`] and
+submit the play with [`scrobble`]. This is the recommended pattern for clients that also play offline. [`reportPlayback`]
+shows what the user is playing now, and [`scrobble`] submits online and offline plays in the same way.
+
+Navidrome has no minimum song length, so do not skip short songs. Last.fm does not accept songs of 30 seconds or less, and
+by default Navidrome does not send them to Last.fm.
 
 [`scrobble`] returns `ok` even if the song does not exist.
 
@@ -192,10 +200,17 @@ different format or a lower bit rate.
 
 Always check the `Content-Type` header of the response, because the format can be different from the one you requested.
 
-- **Seeking.** Original files accept `Range` requests. A song that is being transcoded does not. It has the
-  `Accept-Ranges: none` header and no `Content-Length`. To seek, send a new request with `timeOffset`, in seconds.
-  `timeOffset` has no effect on original files. A transcoded song that is already in the server
-  cache accepts `Range` requests, so check the `Accept-Ranges` header of each response.
+- **Seeking.** Check the `Accept-Ranges` header of the response. If it is `bytes`, send `Range` requests. If it is `none`, the
+  song is being transcoded and the response has no `Content-Length`. To seek, send a new request with `timeOffset`, in seconds.
+- **Check if `timeOffset` was applied.** Navidrome ignores `timeOffset` when it sends the original file. There is no error, and
+  the file starts at the beginning. To find out what you received:
+  - `Accept-Ranges: none`: the song is being transcoded, and `timeOffset` was applied.
+  - `Accept-Ranges: bytes`, and `Content-Length` is equal to the `size` of the song: this is the original file, and
+    `timeOffset` was ignored. Seek with a `Range` request.
+  - `Accept-Ranges: bytes`, and `Content-Length` is different from `size`: this is a transcoded song from the server cache, and
+    `timeOffset` was applied.
+
+  To know this before you request the stream, use [transcoding decisions](#transcoding).
 - **Length.** With `estimateContentLength=true`, a transcoded response has an estimated `Content-Length`. The real size can
   be different. The `X-Content-Duration` header has the duration of the full song, in seconds.
 
@@ -218,8 +233,9 @@ The current limits are:
 
 - `mediaType` must be `song`.
 - The only streaming protocol is `http`. Navidrome accepts `hls` in a profile, but never selects it.
-- Navidrome ignores the transcoding profiles with the AAC codec. Include at least one profile with another codec, such as
-  `mp3` or `opus`.
+- Navidrome ignores the transcoding profiles with the AAC codec. This is intentional, because AAC transcoding is not reliable
+  in some players. Include at least one profile with another codec, such as `mp3` or `opus`. This limit does not apply to
+  [`stream`] with `format=aac`.
 - The transcoding format and the maximum bit rate in the [player](#players) settings also apply to the decision.
 
 ### Server options that change responses
