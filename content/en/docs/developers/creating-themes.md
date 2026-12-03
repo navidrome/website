@@ -18,9 +18,15 @@ See the existing themes for examples.
 3) Add your new theme to the `ui/src/themes/index.js` file
 4) Start the application, your new theme should now appear as an option in the theme selector
 
-Before submitting a pull request to include your theme in Navidrome, please test your theme thoroughly and make sure 
-it is formatted with the [Prettier](https://prettier.io/) rules found in the project (`ui/src/.prettierrc.js`). 
-Also, don't forget to add lots of screenshots!
+## Including your theme in Navidrome
+
+Share your theme in [Discussions → Ideas](https://github.com/navidrome/navidrome/discussions/categories/ideas) first, with 
+lots of screenshots and a link to the branch in your fork. Navidrome only accepts pull requests for 
+[approved issues](https://github.com/navidrome/navidrome/blob/master/CONTRIBUTING.md#agree-on-the-change-before-implementation), so please 
+wait for the approval before you open one.
+
+Before submitting the pull request, please test your theme thoroughly and make sure 
+it is formatted with the [Prettier](https://prettier.io/) rules found in the project (`ui/src/.prettierrc.js`).
 
 ## Resources for Material-UI theming
 

@@ -16,14 +16,7 @@ If you want to contribute new translations or help reviewing/proofreading any of
 ones, please join our [Discord server](https://discord.gg/xh7j7yF), channel `#translations`, for 
 translation efforts coordination and to get further instructions.
 
-## Contributing with a Pull Request
-
-Alternatively, you can submit a pull request with your proposed changes directly 
-[to our project in GitHub](https://github.com/navidrome/navidrome/tree/master/resources/i18n). This method requires 
-you to have a GitHub account and some basic knowledge of Git.
-
-If you choose to contribute translations via a pull request, most of the translation files are located in the [`resources/i18n`](https://github.com/navidrome/navidrome/tree/master/resources/i18n) directory. The English translation file is the only one located outside of this directory. It can be found in the [`ui/src/i18n/en.json`](https://github.com/navidrome/navidrome/blob/master/ui/src/i18n/en.json).
-
+Please do not open a pull request for translations. Translations from POEditor are imported into Navidrome automatically.
 
 ## Translation Status
 
