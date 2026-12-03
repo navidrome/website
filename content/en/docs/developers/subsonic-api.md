@@ -207,9 +207,11 @@ file and a transcoded stream:
 1. Call [`getTranscodeDecision`] with `POST`. Put the normal parameters in the URL and the client capabilities in a
    JSON body. Set the `Content-Type` header to `application/json`. If the body is sent as a form, Navidrome cannot read it
    and returns error `0`.
-2. Call [`getTranscodeStream`] with the `transcodeParams` from the response. To seek in a transcoded stream, send
+2. Check `canDirectPlay` and `canTranscode` in the response. If both are `false`, the server cannot send the song in a format
+   that your client can play. The response has the reason in `errorReason`, and has no `transcodeParams`. Do not continue.
+3. Call [`getTranscodeStream`] with the `transcodeParams` from the response. To seek in a transcoded stream, send
    `offset`, in seconds.
-3. If [`getTranscodeStream`] returns the HTTP status `410`, get a new decision. A decision is valid for 48 hours, and only
+4. If [`getTranscodeStream`] returns the HTTP status `410`, get a new decision. A decision is valid for 48 hours, and only
    while the file does not change.
 
 The current limits are:
@@ -226,6 +228,7 @@ The administrator of the server can change these [options]:
 
 | Option | Default | Effect on the API |
 | --- | --- | --- |
+| `AutoTranscodeDownload` | `false` | When `true`, [`download`] without `format` uses the transcoding format in the [player](#players) settings, if there is one |
 | `EnableDownloads` | `true` | When `false`, [`download`] returns error `50` and `downloadRole` is `false` |
 | `EnableSharing` | `true` | When `false`, the sharing endpoints return the HTTP status `501` and `shareRole` is `false` |
 | `Jukebox.Enabled` | `false` | When `false`, [`jukeboxControl`] returns the HTTP status `501` and `jukeboxRole` is `false` |
@@ -360,7 +363,7 @@ songs cannot be changed.
 | Endpoint | Notes |
 | --- | --- |
 | [`stream`] | See [Streaming](#streaming) |
-| [`download`] | Accepts the ID of a song, album, artist, or playlist. Albums, artists, and playlists are sent as a ZIP file. To transcode, send `format` and, optionally, `bitrate`. `maxBitRate` is ignored, and so is `bitrate` without `format` |
+| [`download`] | Accepts the ID of a song, album, artist, or playlist. Albums, artists, and playlists are sent as a ZIP file. To transcode, send `format` and, optionally, `bitrate`. `maxBitRate` is ignored, and so is `bitrate` without `format`. Without `format`, the server sends the original files, unless [`AutoTranscodeDownload`][options] is `true` and the [player](#players) has a transcoding format |
 | [`getTranscodeDecision`] | See [Transcoding decisions](#transcoding) |
 | [`getTranscodeStream`] | See [Transcoding decisions](#transcoding) |
 | [`getCoverArt`] | With `square=true`, returns a square image. See [Cover art](#cover-art) |
