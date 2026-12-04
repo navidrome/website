@@ -1,0 +1,24 @@
+name: MusicLab+
+url: https://musiclabplus.com
+platforms:
+  ios:
+    store: https://apps.apple.com/us/app/musiclab/id6818605523
+  tvos:
+    store: https://apps.apple.com/us/app/musiclab/id6818605523?platform=tv
+  android:
+    store: https://play.google.com/store/apps/details?id=com.labarchitect.musiclab_plus
+api: OpenSubsonic
+description: "A player for your own Navidrome or Subsonic server on iPhone, iPad, Apple TV and Android. Daily Mixes and Song/Artist Radio built from your own library, synced lyrics (server or LRCLIB), CarPlay on iPhone, Home Screen widgets, a 10-band equalizer and an animated Vivid Mode. Also plays Emby, WebDAV and files on the device."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+pricing: freemium
+keywords:
+  - carplay
+  - apple tv
+  - daily mix
+  - lyrics
+  - radio
