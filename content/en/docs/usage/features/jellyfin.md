@@ -132,8 +132,8 @@ If you cannot use host networking, do not turn on this option, and type the serv
 
 If your reverse proxy asks users to log in before they reach Navidrome, Jellyfin clients cannot connect. They do not support
 [externalized authentication](/docs/usage/integration/authentication/). Configure your proxy to let requests to `/jellyfin/*`
-pass without that login. Navidrome then checks the login of the client itself, so each user needs a Navidrome password or
-[Quick Connect](#quick-connect).
+pass without that login. If your `BaseUrl` has a path, put it first, for example `/music/jellyfin/*`. Navidrome then checks
+the login of the client itself, so each user needs a Navidrome password or [Quick Connect](#quick-connect).
 
 ## What works
 

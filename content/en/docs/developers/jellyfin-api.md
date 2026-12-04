@@ -395,6 +395,10 @@ This works when the response has the `Accept-Ranges: bytes` header:
 A `HEAD` request tells you what to expect. It does not start a transcode. For a transcoded song, the `HEAD` response always
 has `Accept-Ranges: none`, even when the song is in the cache.
 
+A script in a web page from another origin cannot read `Accept-Ranges`. Send the `Range` request and look at the status
+instead. `206` means that the response starts at the position you asked for. `200` means that it starts at the beginning of
+the song.
+
 #### HLS
 
 `GET /Audio/{itemId}/main.m3u8` returns a playlist with a single segment, which is the full transcoded song. Use
