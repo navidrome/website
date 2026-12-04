@@ -48,6 +48,12 @@ $ docker run -d \
    navidrome/navidrome:latest
 ```
 
+### Weeny Cloud
+
+[![Deploy on Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/navidrome)
+
+The template uses the official Navidrome image with separate persistent directories for the database and music. Create the first administrator on the private HTTPS URL.
+
 ### Permissions
 
 The configurations above are examples. The IDs in them will not always match your machine, so adjust
