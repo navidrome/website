@@ -88,16 +88,22 @@ Once configured, Navidrome will store backups in the directory specified by the 
 
 ## Restoring a Backup
 
-When you restore a backup, the existing data in the database is wiped and the data in the backup gets copied into the database.
+If you are restoring to a new data directory, start Navidrome once with that
+configuration to create the database. Stop the service before restoring.
 
-Note: YOU MUST BE SURE TO RUN THIS COMMAND WHILE THE NAVIDROME APP IS NOT RUNNING/LIVE.
+```sh
+navidrome backup restore --backup-file navidrome_backup_2026.01.02_03.04.05.db
+```
 
-Restore a backup by running the `navidrome backup restore ` command.
+The command looks for a file name or relative path in `Backup.Path`
+(`ND_BACKUP_PATH`). You can also pass the absolute path to the backup.
+The command asks you to type `YES` before replacing the database. See the
+[CLI reference](/docs/usage/admin/cli/backup/#backup-restore) for flags and examples.
 
 {{% alert color="warning" title="Attention" %}}
-Restoring a backup should ONLY be done when the service is NOT running. You've been warned.
+Restore only while Navidrome is stopped. Restoring replaces the existing database
+with the contents of the backup.
 {{% /alert %}}
-
 
 
 ## Additional Resources
