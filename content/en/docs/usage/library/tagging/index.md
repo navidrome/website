@@ -300,7 +300,13 @@ useful to understand the basics so you can tag consistently:
     You’ll see tag codes like `©ART` (Artist), `©alb` (Album), `aART` (Album Artist), `trkn` (track number), 
     etc. Most tag editors (Picard, iTunes, etc.) let you edit these without worrying about the codes. Navidrome 
     fully supports M4A/MP4 metadata, so just make sure to fill in the equivalent fields (including Album Artist 
-    and track numbers) and you're set.
+    and track numbers) and you're set. One exception: tags stored as QuickTime `mdta` keys are not read. FFmpeg 
+    writes them when you add `-movflags +use_metadata_tags`, and the file then shows up with its file name as the 
+    title and `[Unknown Artist]`, even though `ffprobe` still lists the tags. Remux the file without that flag 
+    (`ffmpeg -i in.m4a -map 0 -map_metadata 0 -c copy out.m4a`) to rewrite them as standard atoms. This keeps 
+    only the standard fields (title, artist, album, etc.): custom keys such as MusicBrainz IDs are dropped, so 
+    keep the original file and re-add them with a tag editor. The "Get Info"->"Raw Tags" tab shows which tags 
+    Navidrome actually read.
 - **WMA (Windows Media)**: Uses ASF tags. If you have WMA files, fill in the standard fields (Title, Artist, Album, 
   Album Artist, Track number, Year, Genre) in your tag editor. Navidrome will read those as well.
 - **Other formats**: Navidrome supports many formats (MP3, FLAC, Ogg, Opus, AAC, WMA, APE, etc.). The best practice
