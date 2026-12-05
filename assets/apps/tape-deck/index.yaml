@@ -1,0 +1,29 @@
+name: Tape Deck
+url: https://www.andybateman.com/tapedeck/
+
+platforms:
+  ios:
+    store: https://apps.apple.com/app/tape-deck/id6822531305
+  macos:
+    store: https://apps.apple.com/app/tape-deck/id6822531305?platform=mac
+
+api: Subsonic
+
+description: "Plays your own music as a cassette: albums go into the deck as tapes, with reels that turn at a real tape's speeds. Plays from Navidrome and other Subsonic servers, and from Plex, Jellyfin, iCloud Drive and Audiobookshelf. For iPhone, iPad and Mac, with CarPlay and Apple Watch."
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+
+pricing: paid
+
+keywords:
+  - cassette
+  - carplay
+  - apple watch
+  - ipad
+  - audiobookshelf
+  - plex
