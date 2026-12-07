@@ -15,8 +15,9 @@ api: OpenSubsonic
 description: "A music player that casts to Sonos, AirPlay, Chromecast and DLNA speakers, several at once, and keeps playing with the app closed. With gapless playback, beat-matched crossfades, synced lyrics, internet radio, a party mode for guests and smart playlists for Navidrome."
 
 screenshots:
-  thumbnail: home.webp
+  thumbnail: thumbnail.webp
   gallery:
+    - home.webp
     - now-playing.webp
     - artist.webp
     - mobile-web.webp
