@@ -189,3 +189,14 @@ Recent versions of Navidrome include the [`navidrome artwork`](/docs/usage/admin
 show where Navidrome looked for an item's image and why it found none. Follow the steps in the
 [Artwork resolution troubleshooting guide](/docs/usage/library/artwork/#troubleshooting). It also lists what to
 include if you ask for help.
+
+---
+
+## ▶︎ Can Navidrome make playlists like "Discover Weekly" or "Daily Mix"?
+
+Yes, with community plugins. Some build mixes from your own listening, such as old favourites you
+have not played in months. Others find songs that sound like a song you pick, or import recommendation playlists
+from [ListenBrainz](https://listenbrainz.org/). All of them use only the music in your library. See
+[Discover and Rediscover Your Music](/docs/usage/integration/discover-music/) to pick one.
+
+You can also write your own rules with [Smart Playlists](/docs/usage/features/smart-playlists/), with no plugin.

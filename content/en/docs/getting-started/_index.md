@@ -218,6 +218,7 @@ Now that Navidrome is running, explore these features:
 - **[Externalized Authentication](/docs/usage/integration/authentication/):** Integrate with your homelab SSO or external auth system
 - **[Configuration Options](/docs/usage/configuration/options/):** Customize scanning, transcoding, and more
 - **[Client Apps](/apps/):** Connect mobile apps, desktop players, and more
+- **[Discover and Rediscover Your Music](/docs/usage/integration/discover-music/):** Get daily mixes, "more like this" queues, and recommendation playlists from community plugins
 
 ---
 
