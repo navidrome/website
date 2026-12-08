@@ -34,3 +34,9 @@ Offers 1-click deployments for Navidrome. Upload and manage music in your browse
 Offers 1-click deployments for Navidrome with a 7-day free trial.
 
 <a href="https://store.elfhosted.com/product/navidrome/"><img style="height:40px;width:auto" src="/images/hosting/elfhosted.svg" alt="Deploy on ElfHosted"></a>
+
+### CoreHost
+
+Offers managed hosting for Navidrome with automatic updates and nightly backups, in Australia, the US and Poland.
+
+<a href="https://corehost.io/p/navidrome?utm_source=github&utm_medium=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.corehost.io/public/v1/apps/navidrome/badge/price?theme=dark"><img alt="Navidrome on CoreHost: from US$1.50/mo" src="https://api.corehost.io/public/v1/apps/navidrome/badge/price?theme=light" style="height:40px;width:auto"></picture></a>
