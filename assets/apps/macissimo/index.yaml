@@ -12,17 +12,17 @@ platforms:
 
 api: OpenSubsonic
 description: >-
-  Browse and stream your Navidrome library on Mac, iPhone, iPad, and Apple TV.
-  On Mac, iPhone, and iPad, search your library offline, download albums, songs, and playlists for offline listening,
-  and share matching Apple Music links.
+  A fast, native, ad-free Navidrome player for Mac, iPhone, iPad, and Apple TV, with an Apple Watch companion.
+  Search your synced library as you type (even offline), stream lossless FLAC with instant seeking, play Opus and Ogg Vorbis,
+  build rule-based smart playlists, follow synced lyrics, and fine-tune audio with AutoEq presets and a 16-band parametric EQ.
 
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
-    - mac-songs.webp
+    - mac-home.webp
     - iphone-library.webp
+    - apple-tv.webp
     - iphone-now-playing.webp
     - ipad-library.webp
-    - apple-tv.webp
 
 pricing: free
