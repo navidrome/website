@@ -28,7 +28,8 @@ documentation and source code before installing it. Report problems with a plugi
 These tools fall into two groups. The difference matters for privacy, for setup, and for what you can expect.
 
 - **Rediscovery** uses only what is already on your server: your play counts, your stars and ratings, and the audio
-  in your files. Nothing leaves your server. The result is music you already own, brought back to the front.
+  in your files. Your listening data stays on your server, unless you turn on an optional sharing feature such as
+  NaviBeat's Wrapped sharing. The result is music you already own, brought back to the front.
   [NaviBeat Mixes](#navibeat-mixes) and [AudioMuse-AI](#audiomuse-ai) work this way.
 - **External discovery** asks an outside service what you might like. That service knows what many other people
   listen to, so it can point you to music you would not find from your own history. You must share your listening
@@ -84,9 +85,11 @@ Screenshot from the <a href="https://github.com/nenadjokic/navibeat-mixes">NaviB
 1. Download the `.ndp` file from the [releases page](https://github.com/nenadjokic/navibeat-mixes/releases). Each
    release has a file for each supported Navidrome version. The project's README says which file to pick and how to
    name it.
-2. Install and enable it in **Settings > Plugins**.
+2. Install it, then open it in **Settings > Plugins**.
 3. In the plugin's **Users Permission** card, select **Allow all users** or tick each user who should get mixes.
-   A user who is not selected here gets no playlists.
+   A user who is not selected here gets no playlists. Navidrome does not let you enable the plugin until you
+   select at least one user.
+4. Enable the plugin.
 
 **Limitations:**
 
@@ -176,17 +179,19 @@ A ListenBrainz Weekly Exploration playlist, imported into Navidrome by the plugi
 2. Send your listens to ListenBrainz, so it has history to work from. The easiest way is Navidrome's built-in
    [ListenBrainz scrobbling](/docs/usage/features/scrobbling/#listenbrainz).
 3. Download `listenbrainz-daily-playlist.ndp` from the
-   [releases page](https://github.com/kgarner7/navidrome-listenbrainz-daily-playlist/releases), then install and
-   enable it in **Settings > Plugins**.
-4. Select the users in the plugin's user permission card.
-5. In the plugin settings, add one entry for each user: the Navidrome username, the ListenBrainz username, and the
+   [releases page](https://github.com/kgarner7/navidrome-listenbrainz-daily-playlist/releases), install it, then open
+   it in **Settings > Plugins**.
+4. Select the users in the plugin's user permission card, and the libraries those users need in its library
+   permission card. Navidrome does not let you enable the plugin until both are set.
+5. Enable the plugin.
+6. In the plugin settings, add one entry for each user: the Navidrome username, the ListenBrainz username, and the
    playlists to import. Set the hour of the day when the plugin fetches the playlists.
 
 **Limitations:**
 
-- The plugin finds songs **only** by their MusicBrainz IDs (MBIDs). Songs in your library without MBID tags cannot
-  be matched, and recommended songs that you do not own are left out. Imported playlists can therefore be much
-  shorter than on ListenBrainz. Tagging your library with
+- Recommended songs that you do not own are left out, so imported playlists can be much shorter than on
+  ListenBrainz. Navidrome matches each song by its MusicBrainz ID (MBID) first, then by title and artist. Matching
+  by title and artist is less exact, so tagging your library with
   [MusicBrainz Picard](https://picard.musicbrainz.org/) gives the best results. See
   [Tagging Guidelines](/docs/usage/library/tagging/).
 - ListenBrainz needs some listening history before its recommendations are useful.
@@ -207,7 +212,7 @@ A ListenBrainz Weekly Exploration playlist, imported into Navidrome by the plugi
 | Extra service to run      | None                            | AudioMuse-AI stack               | None (needs a ListenBrainz account)      |
 | What you get              | Up to 23 playlists per user     | Instant Mix and similar songs    | Imported playlists per user              |
 | Works on day one          | Partly; some mixes need weeks   | After the first analysis         | After ListenBrainz has your history      |
-| Library needs             | Nothing special                 | Nothing special                  | MBID tags                                |
+| Library needs             | Nothing special                 | Nothing special                  | MBID tags help                           |
 | Project                   | [GitHub](https://github.com/nenadjokic/navibeat-mixes) | [GitHub](https://github.com/NeptuneHub/AudioMuse-AI) | [GitHub](https://github.com/kgarner7/navidrome-listenbrainz-daily-playlist) |
 
 You can use these tools together. For example, NaviBeat Mixes for daily listening, AudioMuse-AI for "more like
