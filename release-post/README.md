@@ -5,7 +5,7 @@ from the release notes, adds screenshots and videos from the linked PRs, and ope
 
 | Reviewer action | What happens |
 | --- | --- |
-| Comment or Request changes | Codex edits the post in the same PR. If `narration.txt` changed, the audio is recorded again. Then the bot replies on the PR. |
+| Comment or Request changes | The model edits the post in the same PR. If `narration.txt` changed, the audio is recorded again. Then the bot replies on the PR. |
 | `/regen-audio` in a review | The audio is recorded again, even if `narration.txt` did not change. |
 | Approve (on the latest commit) | The PR is merged and the site is deployed. Nothing is published before this. |
 
@@ -21,6 +21,9 @@ Reviews from other people do nothing.
    - `generate-post.mjs`: writes `content/en/blog/releases/<tag>/index.md`, `narration.txt` and
      `release-notes.txt` with the OpenAI Responses API. The model also sees a small preview of
      each media item, and picks the ones the post shows.
+     The script adds the same "Support Navidrome" section to every post, after "Credits"
+     (`SUPPORT_FOOTER` in `lib.mjs`). The narration ends with `SUPPORT_NARRATION`. The checks
+     fail if a review edit changes or removes either one.
    - `media.mjs sync`: deletes the media that the post does not show.
    - `generate-audio.mjs`: records `narration.mp3` and writes `audio.json`. `audio.json` keeps a
      hash of `narration.txt`, so audio is only recorded again when the spoken text changes.
@@ -28,13 +31,15 @@ Reviews from other people do nothing.
      audio and media live".
    - Then it opens a PR from the `release-post/<tag>` branch.
 3. [`release-post-review.yml`](../.github/workflows/release-post-review.yml) handles reviews.
-   Codex works on copies of the post files in a folder outside the repo, so it cannot change
-   scripts, workflows or `.git`. The workflow copies back only `index.md` and `narration.txt`,
-   and checks them with `check-post.mjs --fix`. The check rejects anything that looks like an
+   `revise-post.mjs` sends the review and the post files to the Responses API, the same way
+   the post is written. The model sends back the full `index.md` and `narration.txt`, and a
+   short message for the PR. The script writes only these two files, and only when they pass
+   the checks. If they fail, it sends the problems back to the model once. Then the workflow
+   checks them again with `check-post.mjs --fix`. The check rejects anything that looks like an
    HTML tag (even in code), shortcodes other than the player and media lines, front matter keys that
    `generate-post.mjs` does not write, and YAML escapes, tags or aliases that could hide a tag. `--fix` also links bare `@handle`s to their GitHub
    profiles. Then the workflow commits and pushes. Only the reviewer's own comments are sent
-   to Codex. New audio and media are uploaded before the push. If recording the audio fails,
+   to the model. New audio and media are uploaded before the push. If recording the audio fails,
    the text is still pushed, and the reply says to submit a review with `/regen-audio`.
 
 You can also start it by hand: Actions, "Release Post", "Run workflow", with a tag like `v0.65.0`.
@@ -54,8 +59,7 @@ Secrets:
 
 | Name | Needed | What |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | Yes | Writes the post and records the audio. |
-| `CODEX_OPENAI_API_KEY` | No | Codex review edits. Without it, Codex uses `OPENAI_API_KEY`. Set it to a key from a **different OpenAI project** to see the Codex cost apart. |
+| `OPENAI_API_KEY` | Yes | Writes the post, edits it after reviews, and records the audio. |
 | `RELEASE_POST_APP_PRIVATE_KEY` | Recommended | Private key of a GitHub App. See below. |
 
 Variables (all optional):
@@ -64,13 +68,12 @@ Variables (all optional):
 | --- | --- | --- |
 | `RELEASE_POST_ENABLED` | on | Set to `false` to stop new posts. |
 | `RELEASE_POST_REVIEWER` | `deluan` | The only user whose reviews count. |
-| `RELEASE_POST_MODEL` | `gpt-6.1-sol` | Model that writes the post. |
+| `RELEASE_POST_MODEL` | `gpt-6.1-sol` | Model that writes the post and edits it after reviews. |
 | `RELEASE_POST_AUDIO` | `on` | Set to `off` to skip audio. The post then has no player. |
 | `RELEASE_POST_MEDIA` | `on` | Set to `off` to skip screenshots and videos. |
 | `RELEASE_POST_TTS_ENGINE` | `realtime` | `realtime` or `speech`. See "Audio models". |
 | `RELEASE_POST_TTS_MODEL` | per engine | `gpt-realtime-2.1-mini` or `gpt-4o-mini-tts`. |
 | `RELEASE_POST_VOICE` | `marin` | Voice name. |
-| `CODEX_MODEL`, `CODEX_EFFORT` | Codex default | Passed to `openai/codex-action`. |
 | `RELEASE_POST_APP_ID` | none | ID of the GitHub App. |
 
 The GitHub App (optional, recommended): give it **Contents**, **Pull requests** and
@@ -92,27 +95,25 @@ GitHub does not let you approve your own PR.
 
 ## Costs and credits
 
-There are three separate cost buckets:
+One key, `OPENAI_API_KEY`, pays for everything that uses OpenAI: the post, the audio and the
+review edits. Each run lists its tokens: the job summary and the PR for a new post, and the
+reply for a review. Prices change, so the scripts do not show money. GitHub Actions minutes
+are free for this public repo.
 
-1. **Post and audio** (`OPENAI_API_KEY`). Each run lists its tokens in
-   the job summary and on the PR. Prices change, so the scripts do not show money.
-2. **Codex review edits** (`CODEX_OPENAI_API_KEY`, or `OPENAI_API_KEY` when it is not set). One run per review. `openai/codex-action`
-   only works with an API key, so this is API usage, not ChatGPT plan usage.
-3. **GitHub Actions minutes**. Free for this public repo.
-
-One key works for both. To see the Codex cost apart from the rest, use two OpenAI projects, one
-per key. Then each project has its own usage page, budget and limits.
+The review edits do not use Codex (`openai/codex-action`). OpenAI blocks Codex with an API key
+for organizations that get monthly API credits with a ChatGPT subscription
+(`codex_byok_restricted_by_api_credit_promo`). Plain Responses API calls are not blocked.
 
 About API credits, for example from
 [Codex for Open Source](https://developers.openai.com/codex/codex-for-oss-terms): the terms say the
 credits are "for eligible open-source maintainer workflows", and that scope can vary. They do not
 list which models or endpoints count. Before you rely on them:
 
-- Check which organization or project the credits were added to, and create the keys there.
+- Check which organization or project the credits were added to, and create the key there.
 - Check that the credits cover the audio model too, not only text models. If not, put
   `OPENAI_API_KEY` in a paid project, or set `RELEASE_POST_AUDIO=off`.
 - Your ChatGPT Pro Codex usage is a different thing. It does not pay for these workflows.
-- Set a budget on each project, so a bug cannot spend much.
+- Set a budget on the project, so a bug cannot spend much.
 
 ## Audio models
 
@@ -131,8 +132,9 @@ drifts too much.
 ## Media
 
 `media.mjs collect` reads the PRs that the release notes link to, and takes the files GitHub
-hosts for them (`github.com/user-attachments/...`): images, GIFs and videos. Other URLs are
-ignored. It keeps at most 3 items per PR and 16 in all, UI features first. Then ffmpeg makes them
+hosts for them (`github.com/user-attachments/...`): images, GIFs and videos. It also takes files
+from a commit of a `navidrome` fork (`raw.githubusercontent.com/<owner>/navidrome/<commit SHA>/...`),
+because some PRs show screenshots committed to their branch. Other URLs are ignored. It keeps at most 3 items per PR and 16 in all, UI features first. Then ffmpeg makes them
 small:
 
 | Source | Saved as | Size |
@@ -153,7 +155,7 @@ The post shows an item with a line of its own:
 [`release-media.html`](../layouts/shortcodes/release-media.html) shows it as an image, or as a
 video player with the poster. The id must be in `media.json`, with uploaded files.
 `check-post.mjs` checks this, and the line's exact form. To change the media in a review, ask
-for it: Codex can move, remove or add media lines with ids from `media.json`. The workflow
+for it: the model can move, remove or add media lines with ids from `media.json`. The workflow
 downloads and uploads the files it needs, and deletes the ones that are no longer shown.
 
 ## Where the audio and media live

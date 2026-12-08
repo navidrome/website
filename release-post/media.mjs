@@ -37,8 +37,10 @@ function fit(size) {
   return `scale='trunc(iw*${k}/2)*2':'trunc(ih*${k}/2)*2'`;
 }
 
-// Only files that GitHub hosts for issues and PRs. Other URLs in a PR body can be anything.
-const ASSET = String.raw`https://(?:github\.com/user-attachments/assets/[0-9a-f-]{36}|github\.com/navidrome/navidrome/assets/\d+/[0-9a-f-]{36}|user-images\.githubusercontent\.com/\d+/[\w.-]+)`;
+// Only files that GitHub hosts for issues and PRs, and files in a commit of a navidrome fork
+// (the commit SHA keeps them from changing). Other URLs in a PR body can be anything. No path
+// part starts with a dot, so ".." cannot leave the commit.
+const ASSET = String.raw`https://(?:github\.com/user-attachments/assets/[0-9a-f-]{36}|github\.com/navidrome/navidrome/assets/\d+/[0-9a-f-]{36}|user-images\.githubusercontent\.com/\d+/[\w.-]+|raw\.githubusercontent\.com/[\w-]+/navidrome/[0-9a-f]{40}(?:/[\w-][\w.-]*)+)`;
 
 // PR numbers in the order the release notes link to them.
 export function prLinks(notes) {

@@ -9,15 +9,16 @@ import { describe, it } from "node:test";
 import { publishAssets, publishProblems } from "./assets.mjs";
 import { readState } from "./generate-audio.mjs";
 import { buildRequestInput, validatePost } from "./generate-post.mjs";
-import { REPO_ROOT, badLinks, checkPost, dropBadMedia, linkHandles, narrationHash, postBody } from "./lib.mjs";
+import { REPO_ROOT, SUPPORT_FOOTER, SUPPORT_NARRATION, badLinks, checkPost, dropBadMedia, linkHandles, narrationHash, postBody } from "./lib.mjs";
 import { collectMedia, convertMedia, mediaInBody, mediaWithFiles, prLinks, readMedia, syncMedia } from "./media.mjs";
 
 const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
 const noFfmpeg = !hasFfmpeg && "ffmpeg not installed";
 
 const asset = (n) => `https://github.com/user-attachments/assets/${String(n).padStart(8, "0")}-0000-4000-8000-000000000000`;
+const raw = (file) => `https://raw.githubusercontent.com/someone/navidrome/${"a".repeat(40)}/${file}`;
 const line = (id, alt = "A picture") => `{{< release-media id="${id}" alt="${alt}" >}}`;
-const post = (body) => `---\ntitle: x\nbuild:\n  publishResources: false\n---\n\n{{< release-audio >}}\n\n${body}\n`;
+const post = (body) => `---\ntitle: x\nbuild:\n  publishResources: false\n---\n\n{{< release-audio >}}\n\n${body}\n\n${SUPPORT_FOOTER}\n`;
 
 function tmp(t, prefix) {
   const dir = mkdtempSync(path.join(tmpdir(), prefix));
@@ -51,11 +52,13 @@ describe("finding media", () => {
       `Again: ![dup](${asset(2)})`,
       "![elsewhere](https://example.com/x.png)",
       `See ${asset(4)} for logs`,
+      `| ![albums](${raw("desktop-albums.png")}) |`,
     ].join("\n");
     assert.deepEqual(mediaInBody(body), [
       { url: asset(1), alt: "old menu", context: "Before" },
       { url: asset(2), alt: "new menu", context: "After: the new menu" },
       { url: asset(3), alt: "", context: "After: the new menu" },
+      { url: raw("desktop-albums.png"), alt: "albums", context: "See for logs" },
     ]);
   });
 });
@@ -92,7 +95,7 @@ describe("media lines", () => {
   });
 
   it("validatePost flags bad media lines and other shortcodes, not good media lines", () => {
-    const p = (body) => ({ title: "Navidrome v1.0.0", description: "d", body, narration: Array(150).fill("w").join(" ") });
+    const p = (body) => ({ title: "Navidrome v1.0.0", description: "d", body, narration: `${Array(150).fill("w").join(" ")} ${SUPPORT_NARRATION}` });
     const ids = new Set(["pr1-1"]);
     assert.deepEqual(validatePost(p(`A.\n\n${line("pr1-1")}`), "v1.0.0", "deluan", "", ids), []);
     assert.match(validatePost(p(line("pr2-1")), "v1.0.0", "deluan", "", ids).join(), /unknown media/);
@@ -119,9 +122,13 @@ describe("media lines", () => {
       { id: "../../x", kind: "image", url: asset(2) },
       { id: "pr1-2", kind: "script", url: asset(3) },
       { id: "pr1-3", kind: "image", url: "https://example.com/x.png" },
+      { id: "pr1-4", kind: "image", url: raw("shots/albums.png") },
+      { id: "pr1-5", kind: "image", url: "https://raw.githubusercontent.com/someone/navidrome/master/albums.png" },
+      { id: "pr1-6", kind: "image", url: "https://raw.githubusercontent.com/someone/other/" + "a".repeat(40) + "/albums.png" },
+      { id: "pr1-7", kind: "image", url: raw("../../../../evil/repo/main/x.png") },
     ];
     writeFileSync(path.join(dir, "media.json"), JSON.stringify({ items }));
-    assert.deepEqual(readMedia(dir).map((i) => i.id), ["pr1-1"]);
+    assert.deepEqual(readMedia(dir).map((i) => i.id), ["pr1-1", "pr1-4"]);
     assert.equal(readMedia(path.join(dir, "none")), null);
     assert.deepEqual([...mediaWithFiles(dir)], [], "no file yet");
   });
@@ -345,7 +352,7 @@ describe("converting media", { skip: noFfmpeg }, () => {
     convertMedia(path.join(root, "img.png"), path.join(dir, "media"), "pr5-1");
     writeFileSync(path.join(dir, "media.json"), JSON.stringify({ items: [{ id: "pr5-1", kind: "image", pr: 5, pr_title: "feat(ui): x", url: asset(5), alt: "", context: "" }] }));
     const body = `## New\n\nA page.\n\n${line("pr5-1", "The new page")}\n\n${line("pr6-1")}`;
-    const result = { title: `Navidrome ${tag}`, description: "d", body, narration: Array(150).fill("word").join(" ") };
+    const result = { title: `Navidrome ${tag}`, description: "d", body, narration: `${Array(150).fill("word").join(" ")} ${SUPPORT_NARRATION}` };
     const requests = [];
     const server = http.createServer((req, res) => {
       let data = "";

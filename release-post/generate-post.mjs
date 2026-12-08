@@ -10,6 +10,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   REPO_ROOT,
+  SUPPORT_FOOTER,
+  SUPPORT_NARRATION,
   apiBase,
   bundleDir,
   contentRoot,
@@ -136,7 +138,8 @@ export function validatePost(post, tag, owner = maintainer(), notes = "", mediaI
     if (!/^##\s.*security/im.test(post.body)) problems.push('notes mention security fixes, but the post has no "Security fixes" section');
     if (!/security/i.test(post.narration)) problems.push("notes mention security fixes, but the narration does not");
   }
-  if (/^##\s+before you upgrade/im.test(post.body) && !/\bpost\b/i.test(post.narration)) {
+  // The support sentence says "post" too, so it does not count here.
+  if (/^##\s+before you upgrade/im.test(post.body) && !/\bpost\b/i.test(post.narration.replaceAll(SUPPORT_NARRATION, ""))) {
     problems.push("the post has upgrade steps, but the narration does not point listeners to the post");
   }
   if (thanksMaintainer(post.body, owner)) problems.push(`body thanks the maintainer @${owner}`);
@@ -153,6 +156,8 @@ export function validatePost(post, tag, owner = maintainer(), notes = "", mediaI
   if (hasRawHtml(post.body)) problems.push("body has raw HTML");
   if (hasRawHtml(post.title) || hasRawHtml(post.description)) problems.push("title or description has raw HTML");
   if (/https?:\/\/|[`*#@]/.test(post.narration)) problems.push("narration has URLs or Markdown");
+  if (!post.narration.trim().endsWith(SUPPORT_NARRATION)) problems.push("narration does not end with the support sentence");
+  if (/^##\s+support navidrome/im.test(post.body)) problems.push('body has its own "Support Navidrome" section');
   const n = post.narration.split(/\s+/).filter(Boolean).length;
   if (n < 80 || n > 800) problems.push(`narration has ${n} words (asked for 150 to 450)`);
   return problems;
@@ -178,6 +183,8 @@ build:
 
 ${linkHandles(post.body.trim())}
 
+${SUPPORT_FOOTER}
+
 For technical details, such as API, plugin and command line changes, read the
 [full release notes on GitHub](${release.url}).
 `;
@@ -185,10 +192,9 @@ For technical details, such as API, plugin and command line changes, read the
 
 async function callModel(release, bundle, media) {
   const model = env("RELEASE_POST_MODEL", "gpt-6.1-sol");
-  const instructions = readFileSync(path.join(REPO_ROOT, "release-post/prompts/post.md"), "utf8").replaceAll(
-    "{{MAINTAINER}}",
-    maintainer(),
-  );
+  const instructions = readFileSync(path.join(REPO_ROOT, "release-post/prompts/post.md"), "utf8")
+    .replaceAll("{{MAINTAINER}}", maintainer())
+    .replaceAll("{{SUPPORT_NARRATION}}", SUPPORT_NARRATION);
   const res = await fetch(`${apiBase()}/responses`, {
     method: "POST",
     headers: { Authorization: `Bearer ${requireKey()}`, "Content-Type": "application/json" },
@@ -246,9 +252,9 @@ async function main() {
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "index.md"), renderIndex(post, release));
   writeFileSync(path.join(dir, "narration.txt"), `${post.narration.trim()}\n`);
-  // Kept so reviewers and Codex can check the post against the source.
+  // Kept so reviewers and the review edits can check the post against the source.
   writeFileSync(path.join(dir, "release-notes.txt"), `${release.body.trim()}\n`);
-  // Still open a PR: the reviewer can fix the rest, or ask Codex to.
+  // Still open a PR: the reviewer can fix the rest, or ask for an edit in a review.
   if (problems.length && process.env.RELEASE_POST_WARNINGS_FILE) {
     writeFileSync(process.env.RELEASE_POST_WARNINGS_FILE, problems.map((p) => `- ${p}`).join("\n") + "\n");
   }

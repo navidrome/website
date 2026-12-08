@@ -1,0 +1,20 @@
+name: Tauon
+url: https://tauonmusicbox.rocks/
+platforms:
+  linux: true
+  windows: true
+  macos: true
+api: OpenSubsonic
+description: "A fast desktop music player that can stream from Navidrome alongside your local library. Features gapless playback, automatic theming from album art, synced lyrics, ReplayGain, Milkdrop visualisations, Last.fm and ListenBrainz scrobbling, and a flexible playlist-first interface."
+screenshots:
+  thumbnail: thumbnail.webp
+keywords:
+  - tauon music box
+  - visualizer
+  - jellyfin
+  - plex
+  - cue sheet
+  - lrc
+repoUrl: https://github.com/Taiko2k/Tauon
+
+pricing: free

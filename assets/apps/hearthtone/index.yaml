@@ -5,8 +5,10 @@ platforms:
     store: https://apps.apple.com/app/id6823359629
   macos:
     store: https://apps.apple.com/app/id6823359629?platform=mac
+  tvos:
+    store: https://apps.apple.com/app/id6823359629?platform=tv
 api: OpenSubsonic
-description: "Native Navidrome and Subsonic player for iPhone, iPad, and Mac with library search, synced lyrics, and CarPlay on iPhone. Streaming from one server is free, and a one-time Pro purchase adds offline downloads and multiple servers."
+description: "Native Navidrome, Subsonic, and OpenSubsonic player with free single-server streaming on iPhone, iPad, and Mac, plus CarPlay and Apple Watch playback controls. A one-time Pro purchase adds offline downloads on iPhone, iPad, Mac, and Apple Watch, independent Watch streaming, Apple TV streaming, and multiple servers."
 screenshots:
   thumbnail: thumbnail.webp
   gallery:

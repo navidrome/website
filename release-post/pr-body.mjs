@@ -19,7 +19,7 @@ Draft blog post and audio for [Navidrome ${tag}](${url}), written from the relea
 ${warnings ? `\n> [!WARNING]\n> Checks found problems. Fix them before you approve:\n${warnings.split("\n").map((l) => `> ${l}`).join("\n")}\n` : ""}
 ## How to review (@${reviewer} only)
 
-- **Comment** or **Request changes**: Codex edits the post in this PR. If the spoken text changes, the audio is recorded again.
+- **Comment** or **Request changes**: the post is edited in this PR. If the spoken text changes, the audio is recorded again.
 - Put \`/regen-audio\` in a review to record the audio again without other changes.
 - **Approve**: the PR is merged and the site is deployed. The approval must be on the latest commit.
 
@@ -27,7 +27,7 @@ ${warnings ? `\n> [!WARNING]\n> Checks found problems. Fix them before you appro
 
 ${usageMarkdown(readUsage(usageFile))}
 
-Codex review edits are not in this table. They use \`CODEX_OPENAI_API_KEY\`, or the generation key when that one is not set.
+Each review reply lists the usage of its edits.
 
 ## Type of change
 
