@@ -1,0 +1,24 @@
+name: Bitstrom
+url: https://bitstrom.bdtech.app/
+pricing: free
+platforms:
+  ios:
+    store: https://apps.apple.com/app/bitstrom-stream-to-player/id6802083146
+  macos:
+    store: https://apps.apple.com/app/bitstrom-stream-to-player/id6802083146?platform=mac
+  windows: true
+api: Subsonic
+description: "Browses your Navidrome library and sends each track, as the original file, to a network player you choose: MPD, Sonos, WiiM, Chromecast, DLNA / UPnP and others. Also plays internet radio and podcasts."
+keywords:
+  - mpd
+  - sonos
+  - chromecast
+  - dlna
+  - upnp
+  - bit-perfect
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - players.webp
+    - library.webp
+    - search.webp
