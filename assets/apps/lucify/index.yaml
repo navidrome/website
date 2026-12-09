@@ -1,0 +1,23 @@
+name: Lucify
+url: https://lucify.colomboapps.com/
+platforms:
+  android:
+    store: https://play.google.com/store/apps/details?id=com.colomboapps.lucify
+  ios:
+    store: https://apps.apple.com/app/lucify/id6824645011
+api: OpenSubsonic
+description: "Music, podcast and audiobook player for iPhone, iPad and Android, with Apple Watch and Wear OS apps. Browse albums, artists, playlists and favorites on your server, search, start song radio and see synced lyrics. Songs you play count as plays on the server."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+pricing: freemium
+keywords:
+  - podcasts
+  - audiobooks
+  - carplay
+  - android auto
+  - wear os
+  - apple watch
