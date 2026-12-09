@@ -30,6 +30,8 @@ Navidrome allows you to easily scrobble your played songs to ListenBrainz and La
 
 If you are using a self-hosted ListenBrainz-compatible server (e.g., [Maloja](https://github.com/krateng/maloja)), you can change the `ListenBrainz.BaseURL` [config option](/docs/usage/configuration/options/#:~:text=ListenBrainz.BaseURL) to point to your instance.
 
+To import ListenBrainz's recommendation playlists (such as Weekly Exploration) into Navidrome, see the [ListenBrainz playlist importer](/docs/usage/integration/discover-music/#listenbrainz-playlist-importer).
+
 ## Last.fm
 
 {{% alert color="info" title="Last.fm API key changes" %}}
