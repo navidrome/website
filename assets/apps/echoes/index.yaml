@@ -1,0 +1,23 @@
+name: Echoes
+url: https://echoesmusic.app/en/
+repoUrl: https://github.com/Azincc/echo
+platforms:
+  android:
+    store: https://echoesmusic.app/en/releases/
+api: OpenSubsonic
+description: >-
+  Echoes is an Android player for Navidrome that can manage multiple music libraries
+  and switch between home and remote server addresses automatically. Download albums
+  and playlists for offline listening, follow synced lyrics, and use ReplayGain to
+  keep playback volume consistent.
+pricing: free
+screenshots:
+  thumbnail: music-home.webp
+  gallery:
+    - full-player.webp
+    - lyrics-view.webp
+keywords:
+  - offline
+  - synced lyrics
+  - replaygain
+  - multiple libraries
