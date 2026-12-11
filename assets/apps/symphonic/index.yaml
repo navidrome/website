@@ -1,0 +1,22 @@
+name: Symphonic
+url: https://apps.microsoft.com/detail/9N5JGXHDBW5Z
+# Note: Will add repoUrl once the GitHub repo reaches 15 stars
+platforms:
+  windows:
+    store: https://apps.microsoft.com/detail/9N5JGXHDBW5Z
+api: Subsonic
+description: Open-source desktop music player for self-hosted Navidrome and Subsonic servers with synchronized lyrics, Last.fm artist bios, and theme support.
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+pricing: free
+keywords:
+  - music
+  - self-hosted
+  - navidrome
+  - subsonic
+  - desktop
+  - free
