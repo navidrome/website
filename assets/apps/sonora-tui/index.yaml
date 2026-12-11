@@ -6,14 +6,13 @@ platforms:
   macos: true
   windows: true
 api: OpenSubsonic
-description: "Terminal music player written in Rust, with album art drawn in the terminal. Gapless playback, an equaliser, synced lyrics, playlist editing, a pick between the server's libraries, media keys, and scrobbling to Last.fm and ListenBrainz with play counts kept on the server. The same app also plays Jellyfin, Plex and local files."
+description: "A terminal music player written in Rust that draws album art in the terminal and also plays Jellyfin, Plex and local files. It has gapless playback, an equaliser, synced lyrics, playlist and smart playlist editing, a pick between the server's libraries, media keys on Linux and macOS, and scrobbling to Last.fm and ListenBrainz with play counts kept on the server."
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
     - screen1.webp
     - screen2.webp
     - screen3.webp
-    - screen4.webp
 pricing: free
 keywords:
   - terminal
