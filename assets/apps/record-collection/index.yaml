@@ -3,15 +3,17 @@ url: https://recordcollection.netlify.app
 repoUrl: https://github.com/cj88-commits/record-collection
 isOpenSource: true
 platforms:
-  android: true
+  android:
+    store: https://github.com/cj88-commits/record-collection/releases/latest
 api: OpenSubsonic
-description: An album-first Navidrome/Subsonic client for Android with offline playback and download support.
+description: A record-first Navidrome/Subsonic client for Android, where you flip through your collection by cover, sort by artist, title or year, and play a record all the way through. Offline downloads and bit-perfect exclusive output to USB DACs.
 keywords:
   - offline
   - downloads
   - album
-  - android
-  - subsonic
+  - bit-perfect
+  - usb dac
+  - flac
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
@@ -19,5 +21,6 @@ screenshots:
     - screenshot2.webp
     - screenshot3.webp
     - screenshot4.webp
+    - screenshot5.webp
 
 pricing: free
