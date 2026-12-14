@@ -356,6 +356,16 @@ Here are some recommendations and tips on workflow:
          Common fixes include making Album Artist and Release Dates consistent, correcting typos or extra spaces, 
          or adding missing compilation flags.
 
+### A single-artist album is listed under Various Artists
+
+Check **Album Artist** and **Compilation** for the affected tracks using **Get Info → Raw Tags**, or compare the raw
+and mapped tags with [`navidrome inspect`](/docs/usage/admin/cli/inspect/). With no album artist and the compilation
+flag set, Navidrome can fall back to “Various Artists.”
+
+In your tag editor, set the intended **Album Artist** consistently across the album and clear the compilation flag
+if it was set by mistake. Keep each track's **Artist** and guest credits as they are. Save the tags and rescan,
+then confirm the album appears under the intended artist. Leave genuine various-artists compilations unchanged.
+
     
 ### Picard specific tips
 - In Picard’s settings, you can enable options to embed cover art *and* save a cover image file. Doing both 
@@ -390,8 +400,8 @@ Here are some recommendations and tips on workflow:
 - **Consistency is key**: Uniform tags result in a well-organized Navidrome library. If you notice duplicates or split 
     albums, it's almost always a tagging inconsistency — fix the tags and the issue will resolve.
 - **Leverage Album Artist and Compilation tags**: These tags are your friends for ensuring albums stay together. 
-  Always set Album Artist (even if it’s the same as Artist for a solo album), and use "Various Artists" + the 
-  compilation flag for multi-artist albums.
+  Use the intended Album Artist for albums with a primary artist or collaboration credit, even when individual tracks
+  feature guests. Use "Various Artists" and the compilation flag for genuine various-artists compilations.
 - **Keep tags tidy**: Little details like extra spaces at the end of names or inconsistent capitalization can lead 
   to multiple entries (e.g., "The Beatles" vs "The Beatles "). Try to keep things tidy. Many tag editors can 
   batch-clean or case-correct tags.
