@@ -362,9 +362,10 @@ Check **Album Artist** and **Compilation** for the affected tracks using **Get I
 and mapped tags with [`navidrome inspect`](/docs/usage/admin/cli/inspect/). With no album artist and the compilation
 flag set, Navidrome can fall back to “Various Artists.”
 
-In your tag editor, set the intended **Album Artist** consistently across the album and clear the compilation flag
-if it was set by mistake. Keep each track's **Artist** and guest credits as they are. Save the tags and rescan,
-then confirm the album appears under the intended artist. Leave genuine various-artists compilations unchanged.
+In your tag editor, set the intended **Album Artist** consistently across the album. If a plural `ALBUMARTISTS`
+tag is present, make sure it lists the intended album artist too; Navidrome uses it for browsable credits. Clear the
+compilation flag if it was set by mistake. Keep each track's **Artist** and guest credits as they are. Save the tags
+and rescan, then confirm the album appears under the intended artist. Leave genuine various-artists compilations unchanged.
 
     
 ### Picard specific tips
