@@ -18,6 +18,16 @@ const isCI = process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true";
 // Keep in sync with content/en/docs/developers/adding-apps.md
 const MIN_REPO_STARS = 15;
 
+// How long a closed source app must have been on a store, and how many
+// ratings it must have there. Keep in sync with
+// content/en/docs/developers/adding-apps.md
+const MIN_STORE_AGE_MONTHS = 2;
+const MIN_STORE_RATINGS = 10;
+// Windows users rarely rate apps: every Microsoft Store app in the catalog
+// had 0 ratings when this rule was added. Only the age applies there.
+const MIN_MICROSOFT_STORE_RATINGS = 0;
+const STORE_RULE = `at least ${MIN_STORE_AGE_MONTHS} months on the store and at least ${MIN_STORE_RATINGS} ratings there (the Microsoft Store needs only the age)`;
+
 // Limits every catalog image must meet. convert-app-images.js produces
 // images within them. Keep in sync with content/en/docs/developers/adding-apps.md
 const MAX_IMAGE_DIMENSION = 1200;
@@ -29,6 +39,7 @@ const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // show the iPhone version without it. Apple only knows iphone, ipad, mac
 // and tv; any other value, such as "appleTV", also falls back to iPhone.
 const APPLE_STORE_HOSTS = ["apps.apple.com", "itunes.apple.com"];
+const MICROSOFT_STORE_HOSTS = ["apps.microsoft.com", "www.microsoft.com"];
 const APPLE_STORE_PLATFORMS = {
   ios: { allowed: ["iphone", "ipad"], required: false },
   macos: { allowed: ["mac"], required: true },
@@ -183,6 +194,23 @@ async function fetchJson(url) {
   }
 }
 
+// Fetch a page as text. Never throws. Same status contract as fetchJson.
+async function fetchText(url) {
+  const { res, error } = await request(url);
+  if (error) return { status: null, text: null, error };
+
+  if (!res.ok) {
+    await discardBody(res);
+    return { status: res.status, text: null };
+  }
+
+  try {
+    return { status: res.status, text: await res.text() };
+  } catch (err) {
+    return { status: null, text: null, error: classifyRequestError(err) };
+  }
+}
+
 // Split a repo URL into the pieces the star lookup needs, or null when it
 // cannot be parsed. Deep links such as /tree/<ref>/... or /-/blob/... and a
 // trailing .git are trimmed so the repository itself is left.
@@ -263,6 +291,182 @@ function probeFailure(host, status, error) {
   if (status >= 500) return `${host} returned ${status}`;
 
   return null;
+}
+
+// Same rule the site renders with, see layouts/partials/app-card.html
+function isOpenSource(data) {
+  return Boolean(data.repoUrl) && data.isOpenSource !== false;
+}
+
+// Turn a store link into the lookup the age and ratings check needs, or null
+// for a store that has no lookup here (TestFlight, Huawei, Garmin, ...).
+// parse reads { releasedAt, ratings } from the reply, and returns null when it
+// cannot; unreadable says what that null means for this store.
+function parseStoreUrl(store) {
+  let url;
+  try {
+    url = new URL(store);
+  } catch (err) {
+    return null;
+  }
+
+  if (APPLE_STORE_HOSTS.includes(url.hostname)) {
+    // The id is the last path segment. A slug such as "id3-tag-player" is not.
+    const id = url.pathname
+      .split("/")
+      .filter(Boolean)
+      .pop()
+      ?.match(/^id(\d+)$/)?.[1];
+    if (!id) return null;
+    // Ratings belong to one storefront. Without a country in the link, the
+    // page and the lookup both default to the US one.
+    const country =
+      url.pathname.match(/^\/([a-z]{2})\//i)?.[1].toLowerCase() || "us";
+    return {
+      store: "App Store",
+      key: `apple:${country}:${id}`,
+      lookupUrl: `https://itunes.apple.com/lookup?id=${id}&country=${country}`,
+      json: true,
+      parse: parseAppleLookup,
+      missing: `App Store has no such app in the "${country}" storefront (put the country the app is sold in into the link)`,
+      unreadable: "the App Store reply has changed, and this script cannot read it",
+    };
+  }
+
+  if (url.hostname === "play.google.com") {
+    const id = url.searchParams.get("id");
+    if (!id) return null;
+    return {
+      store: "Google Play",
+      key: `play:${id}`,
+      lookupUrl: `https://play.google.com/store/apps/details?id=${encodeURIComponent(
+        id
+      )}&hl=en&gl=US`,
+      json: false,
+      parse: parsePlayPage,
+      unreadable: "the Google Play page has changed, and this script cannot read it",
+    };
+  }
+
+  if (MICROSOFT_STORE_HOSTS.includes(url.hostname)) {
+    // Links end in the product id: /detail/<id>, or /store/apps/<id> and
+    // /p/<name>/<id> on the older microsoft.com pages. Store apps have
+    // 12-character ids, and Win32 apps have 14-character ids that start with XP.
+    const id = url.pathname
+      .split("/")
+      .filter(Boolean)
+      .pop()
+      ?.toUpperCase();
+    if (!id || !/^([0-9A-Z]{12}|XP[0-9A-Z]{12})$/.test(id)) return null;
+    return {
+      store: "Microsoft Store",
+      key: `microsoft:${id}`,
+      // Not a documented API, but the one the Store app and winget use
+      lookupUrl: `https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/${id}?market=US&locale=en-us&deviceFamily=Windows.Desktop`,
+      json: true,
+      parse: parseMicrosoftProduct,
+      minRatings: MIN_MICROSOFT_STORE_RATINGS,
+      unreadable: "the Microsoft Store reply has changed, and this script cannot read it",
+    };
+  }
+
+  return null;
+}
+
+// Read the first release date and the rating count from a Microsoft Store
+// product reply. Returns null when the reply has no product in it. Win32 (XP)
+// apps have no release date in it, so their releasedAt is null.
+function parseMicrosoftProduct(json) {
+  const product = json?.Payload;
+  if (!product || typeof product.RatingCount !== "number") return null;
+  const releasedAt = product.ReleaseDateUtc
+    ? new Date(product.ReleaseDateUtc)
+    : null;
+  return {
+    releasedAt: releasedAt && !isNaN(releasedAt) ? releasedAt : null,
+    ratings: product.RatingCount,
+  };
+}
+
+// Read the first release date and the rating count from an iTunes lookup
+// reply. Returns { missing: true } when the storefront has no such app, and
+// null when the reply cannot be read.
+function parseAppleLookup(json) {
+  if (!Array.isArray(json?.results)) return null;
+  const app = json.results[0];
+  if (!app) return { missing: true };
+  const releasedAt = app.releaseDate ? new Date(app.releaseDate) : null;
+  return {
+    releasedAt: releasedAt && !isNaN(releasedAt) ? releasedAt : null,
+    ratings: typeof app.userRatingCount === "number" ? app.userRatingCount : 0,
+  };
+}
+
+// Read the first release date and the rating count from a Google Play app
+// page. Play has no public API, so this reads the data block the page embeds
+// for itself (ds:5). Returns null when that block is missing or has moved.
+function parsePlayPage(html) {
+  const match = html.match(
+    /AF_initDataCallback\(\{key: 'ds:5',[\s\S]*?data:([\s\S]*?), sideChannel: \{\}\}\);<\/script/
+  );
+  if (!match) return null;
+
+  let app;
+  try {
+    app = JSON.parse(match[1])?.[1]?.[2];
+  } catch (err) {
+    return null;
+  }
+  if (!Array.isArray(app)) return null;
+
+  const seconds = app[10]?.[1]?.[0];
+  // An app nobody has rated has no rating block at all
+  const ratings = app[51]?.[2]?.[1];
+  return {
+    releasedAt: typeof seconds === "number" ? new Date(seconds * 1000) : null,
+    ratings: typeof ratings === "number" ? ratings : 0,
+  };
+}
+
+// The same day and time some months earlier, moved back to the last day of
+// that month when it is shorter: 2 months before April 30 is February 28, not
+// March 2 as a plain setUTCMonth gives. UTC, so daylight saving cannot move it.
+function monthsBefore(date, months) {
+  const result = new Date(date);
+  const day = result.getUTCDate();
+  result.setUTCDate(1);
+  result.setUTCMonth(result.getUTCMonth() - months);
+  const lastDay = new Date(
+    Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  result.setUTCDate(Math.min(day, lastDay));
+  return result;
+}
+
+// List why a store listing falls short of the closed source rule. An empty
+// list means it meets it.
+function storeShortfalls(
+  { releasedAt, ratings, minRatings = MIN_STORE_RATINGS },
+  now = new Date()
+) {
+  const problems = [];
+
+  // An unknown release date is not a shortfall: the caller asks for a check
+  // by hand instead, since the listing might be old enough
+  const cutoff = monthsBefore(now, MIN_STORE_AGE_MONTHS);
+  if (releasedAt && releasedAt > cutoff) {
+    problems.push(
+      `it was released on ${releasedAt.toISOString().slice(0, 10)}, less than ${MIN_STORE_AGE_MONTHS} months ago`
+    );
+  }
+
+  if (ratings < minRatings) {
+    problems.push(
+      `it has ${ratings} rating(s), below the minimum of ${minRatings}`
+    );
+  }
+
+  return problems;
 }
 
 // Color codes for terminal output (disabled in CI)
@@ -535,8 +739,37 @@ class AppValidator {
 
     const urlChecks = [];
 
+    // For a closed source app, validateStoreListings already fetches each
+    // Google Play page and reports a missing app. A second request to the
+    // same page only spends Play's rate limit, so skip it here.
+    const playLookups = new Set();
+    if (!isOpenSource(data) && data.platforms) {
+      for (const platform of Object.values(data.platforms)) {
+        const listing = parseStoreUrl(platform?.store);
+        if (listing?.store === "Google Play") playLookups.add(listing.key);
+      }
+    }
+    // Only a link to the page the lookup fetches can skip its own check:
+    // https://play.google.com/store/apps/details. Any other origin (http, a
+    // port) or path still gets checked, even with the same app id.
+    const lookedUp = (url) => {
+      let parsed;
+      try {
+        parsed = new URL(url);
+      } catch (err) {
+        return false;
+      }
+      if (
+        parsed.origin !== "https://play.google.com" ||
+        parsed.pathname !== "/store/apps/details"
+      ) {
+        return false;
+      }
+      return playLookups.has(parseStoreUrl(url)?.key);
+    };
+
     // Main app URL
-    if (data.url) {
+    if (data.url && !lookedUp(data.url)) {
       urlChecks.push(this.validateUrl(data.url, "App URL"));
     }
 
@@ -552,7 +785,8 @@ class AppValidator {
           data.platforms[platform] &&
           typeof data.platforms[platform] === "object"
         ) {
-          if (data.platforms[platform].store) {
+          const store = data.platforms[platform].store;
+          if (store && !lookedUp(store)) {
             urlChecks.push(
               this.validateUrl(
                 data.platforms[platform].store,
@@ -608,9 +842,7 @@ class AppValidator {
   // Warn when an open source app's public repository has too few stars.
   // Hosts without a usable star API (cgit, tangled, ...) are skipped silently.
   async validateRepoStars(data) {
-    if (!data || !data.repoUrl) return;
-    // Same rule the site renders with, see layouts/partials/app-card.html
-    if (data.isOpenSource === false) return;
+    if (!data || !isOpenSource(data)) return;
 
     const repo = parseRepoUrl(data.repoUrl);
     if (!repo) return; // validateUrl already reports a malformed repoUrl
@@ -652,6 +884,138 @@ class AppValidator {
     );
   }
 
+  // A closed source app must have one store listing that is old enough and
+  // has enough ratings. Only the App Store, Google Play and the Microsoft
+  // Store count, because only they can be looked up. Links to other stores
+  // (TestFlight is a beta, not a store) cannot make an app pass.
+  async validateStoreListings(data) {
+    if (!data || !data.platforms || isOpenSource(data)) return;
+
+    // The rule binds new entries, so older ones only get a warning
+    const report = (message) =>
+      isNewApp(this.appName)
+        ? this.addError(message)
+        : this.addWarning(`${message} (existing entry, not blocking)`);
+
+    const stores = Object.values(data.platforms)
+      .map((platform) => platform?.store)
+      .filter((store) => typeof store === "string");
+
+    if (stores.length === 0) {
+      report(
+        "Closed source apps must be published on an app store, but no store link was found"
+      );
+      return;
+    }
+
+    // iPhone and Mac links often point to the same listing, so look each up once
+    const listings = new Map();
+    for (const store of stores) {
+      const listing = parseStoreUrl(store);
+      if (listing && !listings.has(listing.key)) {
+        listings.set(listing.key, { ...listing, url: store });
+      }
+    }
+
+    if (listings.size === 0) {
+      report(
+        `Closed source apps must be on the App Store, Google Play or the Microsoft Store, so their age and ratings can be checked. Found only: ${stores.join(
+          ", "
+        )}`
+      );
+      return;
+    }
+
+    // Look up every listing, even after one passes: validateUrls skips the
+    // Google Play links this fetches, so this is their only check
+    const results = await Promise.all(
+      [...listings.values()].map(async (listing) => ({
+        listing,
+        result: await this.lookUpListing(listing),
+      }))
+    );
+
+    let passed = false;
+    const shortfalls = [];
+    // Lookups that could not answer. One of them might be the listing that
+    // passes, so they turn a failing verdict into a warning. A store that
+    // says the app does not exist is an answer, not one of these: otherwise a
+    // dead link would be an easy way around the rule.
+    const failures = [];
+    const deadLinks = [];
+    for (const { listing, result } of results) {
+      if (result.failure) {
+        failures.push(`${listing.url} - ${result.failure}`);
+        continue;
+      }
+      if (result.missing) {
+        const reason = `${listing.url} - ${listing.missing || `${listing.store} has no such app`}`;
+        shortfalls.push(reason);
+        deadLinks.push(reason);
+        continue;
+      }
+      const problems = storeShortfalls({
+        ...result,
+        minRatings: listing.minRatings,
+      });
+      if (problems.length > 0) {
+        shortfalls.push(`${listing.url} - ${problems.join(", ")}`);
+      } else if (!result.releasedAt) {
+        failures.push(
+          `${listing.url} - the store does not give its release date, so check its age by hand`
+        );
+      } else {
+        passed = true;
+      }
+    }
+
+    // One good listing is enough, but a link that does not load is still
+    // worth a warning, as the URL check would have given
+    if (passed) {
+      for (const problem of [...deadLinks, ...failures]) {
+        this.addWarning(`Store listing could not be loaded: ${problem}`);
+      }
+      return;
+    }
+
+    if (failures.length > 0) {
+      this.addWarning(
+        `Could not verify that a store listing has ${STORE_RULE}: ${[
+          ...failures,
+          ...shortfalls,
+        ].join("; ")}`
+      );
+      return;
+    }
+
+    report(
+      `Closed source apps need ${STORE_RULE}. No store listing meets this: ${shortfalls.join(
+        "; "
+      )}`
+    );
+  }
+
+  // Look up one store listing. Returns { releasedAt, ratings }, { missing }
+  // when the store has no such app, or { failure } when it could not answer.
+  async lookUpListing(listing) {
+    const host = new URL(listing.lookupUrl).hostname;
+    const { status, json, text, error } = listing.json
+      ? await fetchJson(listing.lookupUrl)
+      : await fetchText(listing.lookupUrl);
+
+    if (status === 404) return { missing: true };
+    const body = listing.json ? json : text;
+    if (!body) {
+      // A 200 without a body here is a reply fetchJson could not parse
+      if (status >= 200 && status < 300) return { failure: listing.unreadable };
+      return {
+        failure:
+          probeFailure(host, status, error) || `${host} returned ${status}`,
+      };
+    }
+    return listing.parse(body) || { failure: listing.unreadable };
+  }
+
   // Main validation method
   async validate() {
     if (!this.quiet) {
@@ -688,8 +1052,12 @@ class AppValidator {
     if (!isCI && !this.quiet) {
       this.log("Checking URLs (this may take a moment)...", "blue");
     }
-    // Both only read data and append warnings, so they can run together
-    await Promise.all([this.validateUrls(data), this.validateRepoStars(data)]);
+    // These only read data and append messages, so they can run together
+    await Promise.all([
+      this.validateUrls(data),
+      this.validateRepoStars(data),
+      this.validateStoreListings(data),
+    ]);
 
     return this.printResults();
   }
