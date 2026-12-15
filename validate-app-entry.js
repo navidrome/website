@@ -831,7 +831,8 @@ class AppValidator {
 
   // A closed source app must have one store listing that is old enough and
   // has enough ratings. Only the App Store, Google Play and the Microsoft
-  // Store can be looked up; other stores are left to the reviewer.
+  // Store count, because only they can be looked up. Links to other stores
+  // (TestFlight is a beta, not a store) cannot make an app pass.
   async validateStoreListings(data) {
     if (!data || !data.platforms || isOpenSource(data)) return;
 
@@ -862,8 +863,10 @@ class AppValidator {
     }
 
     if (listings.size === 0) {
-      this.addWarning(
-        `Could not check the store age and ratings (minimum ${MIN_STORE_AGE_MONTHS} months and ${MIN_STORE_RATINGS} ratings): only App Store, Google Play and Microsoft Store links can be checked. Check them by hand.`
+      report(
+        `Closed source apps must be on the App Store, Google Play or the Microsoft Store, so their age and ratings can be checked. Found only: ${stores.join(
+          ", "
+        )}`
       );
       return;
     }
