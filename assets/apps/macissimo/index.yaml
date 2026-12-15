@@ -1,5 +1,6 @@
 name: Macissimo
 url: https://macissimo.com/
+repoUrl: https://github.com/jeroentissink/macissimo-releases
 isOpenSource: false
 
 platforms:

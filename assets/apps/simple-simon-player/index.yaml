@@ -1,0 +1,26 @@
+name: Simple Simon Player
+url: https://simplesimonplayer.com
+platforms:
+  ios:
+    store: https://apps.apple.com/app/id6846880963
+api: Subsonic
+description: >-
+  A big-button iPhone music player for Navidrome. Pin your favorite playlists,
+  albums, artists and genres to a simple Home screen and play them with one tap.
+pricing: paid
+isOpenSource: false
+keywords:
+  - simple
+  - big buttons
+  - accessibility
+  - playlists
+  - offline
+  - scrobbling
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - home.webp
+    - playlist.webp
+    - now-playing.webp
+    - album.webp
+    - library.webp

@@ -1,0 +1,24 @@
+name: Dither
+url: https://dither.one/
+platforms:
+  ios:
+    store: https://apps.apple.com/app/dither-self-hosted-music/id6841310314
+  android:
+    store: https://play.google.com/store/apps/details?id=one.dither.app
+api: OpenSubsonic
+description: "A minimalist hi-fi music player for Navidrome, OpenSubsonic, Jellyfin, WebDAV, cloud drives, and local FLAC/DSD files. Features gapless playback, an honest Signal Path inspector with bit-perfect USB DAC output on Android, synced lyrics, offline downloads, CarPlay, Android Auto, and a free desktop companion (Dither Connect)."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+isOpenSource: false
+pricing: freemium
+keywords:
+  - offline
+  - carplay
+  - android-auto
+  - gapless
+  - lyrics
+  - lossless
