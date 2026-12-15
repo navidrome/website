@@ -1,0 +1,32 @@
+name: Auralyn
+url: https://ironlabstech.com/auralyn/
+
+platforms:
+  ios:
+    store: https://apps.apple.com/app/auralyn-player/id6832079358
+  macos:
+    store: https://ironlabstech.com/download/
+
+api: Subsonic
+
+description: "A music and video player for Mac and iPhone. It puts your Navidrome library in one place with your local files, Jellyfin, Emby, Plex and SMB shares, plus internet radio. Hi-res and lossless playback, gapless albums, Flowmix DJ-style blends, automatic crossfade, a 10-band equalizer, synced lyrics, CarPlay, and plays reported to Navidrome, Last.fm or ListenBrainz. One licence covers Mac and iPhone, with a 14-day free trial. Independent app, not affiliated with the Navidrome project."
+
+screenshots:
+  # Mac Now Playing
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
+    - screen5.webp
+
+pricing: trial
+
+keywords:
+  - carplay
+  - flac
+  - crossfade
+  - gapless
+  - lyrics
+  - jellyfin
