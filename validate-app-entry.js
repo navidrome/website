@@ -749,15 +749,23 @@ class AppValidator {
         if (listing?.store === "Google Play") playLookups.add(listing.key);
       }
     }
-    // Only a plain https://play.google.com link is the page the lookup
-    // fetches. Any other origin (http, a port) still gets its own check.
+    // Only a link to the page the lookup fetches can skip its own check:
+    // https://play.google.com/store/apps/details. Any other origin (http, a
+    // port) or path still gets checked, even with the same app id.
     const lookedUp = (url) => {
+      let parsed;
       try {
-        if (new URL(url).origin !== "https://play.google.com") return false;
+        parsed = new URL(url);
       } catch (err) {
         return false;
       }
-      return playLookups.has(parseStoreUrl(url).key);
+      if (
+        parsed.origin !== "https://play.google.com" ||
+        parsed.pathname !== "/store/apps/details"
+      ) {
+        return false;
+      }
+      return playLookups.has(parseStoreUrl(url)?.key);
     };
 
     // Main app URL
