@@ -161,6 +161,9 @@ which breaks offline caches. See [Refreshing Playlists](#refreshing-playlists) f
 }
 ```
 
+For playlists that bring back forgotten favourites, and for community plugins that build mixes for you, see
+[Discover and Rediscover Your Music](/docs/usage/integration/discover-music/).
+
 ## Creating Smart Playlists using the UI
 
 Navidrome's web UI does not have a rule editor yet. We plan to add one in a future release.

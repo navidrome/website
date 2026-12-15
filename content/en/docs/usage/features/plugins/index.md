@@ -30,6 +30,8 @@ Each plugin declares which capabilities it provides, and you can enable only the
 
 Community-developed plugins can be found on GitHub using the [`navidrome-plugin`](https://github.com/topics/navidrome-plugin) topic.
 
+For plugins that build mixes and recommendation playlists, see [Discover and Rediscover Your Music](/docs/usage/integration/discover-music/).
+
 When evaluating a plugin, consider:
 
 - **Repository activity**: Check when the plugin was last updated
