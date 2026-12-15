@@ -13,7 +13,7 @@ Want to list your app in the [Compatible Client Apps](/apps/) catalog? This guid
 - Your app must support the [OpenSubsonic](https://opensubsonic.netlify.app/), [Subsonic](https://subsonic.org/pages/api.jsp), or Navidrome API
 - Your app must meet one of these availability requirements (**apps that do not meet either will not be accepted**):
   - Open source: the repository must have at least **15 stars** (GitHub, GitLab, Codeberg, or any Gitea/Forgejo host)
-  - Closed source: the app must be publicly available on an app store (e.g. Google Play, Apple App Store)
+  - Closed source: the app must be publicly available on an app store (e.g. Google Play, Apple App Store) for at least **2 months**, and have at least **10 ratings** there (ratings, not written reviews). The Microsoft Store needs only the 2 months, because Windows users rarely rate apps
 - Images must be in WebP format, max 1200px (PNG/JPEG needs to be [converted](https://www.navidrome.org/docs/developers/adding-apps/#processing-images))
 - You'll need a GitHub account to submit a pull request
 
@@ -189,6 +189,7 @@ The validation checks:
 - Image files exist and are WebP, max 1200px, and under 500KB
 - App Store links for macOS and Apple TV select the right platform
 - URLs are valid and reachable
+- Closed source apps have an App Store or Google Play listing that is at least 2 months old and has at least 10 ratings, or a Microsoft Store listing that is at least 2 months old
 
 ## Updating an Existing App
 
