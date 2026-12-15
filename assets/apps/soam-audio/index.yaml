@@ -1,0 +1,31 @@
+name: SoAm Audio
+
+url: https://audio.soam.uk
+
+platforms:
+  ios:
+    store: https://testflight.apple.com/join/PgDv5aXB
+  tvos:
+    store: https://testflight.apple.com/join/PgDv5aXB
+
+api: OpenSubsonic
+
+description: "A native iPhone, iPad, CarPlay and Apple TV player with daily mixes built on the device from your own library, lossless files streamed untouched, synced lyrics, gapless playback with an equaliser, offline downloads with an automatic offline mode, song identification that finds the track in your library, and optional looping motion artwork. No account, no ads, no tracking."
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - home.webp
+    - now-playing.webp
+    - mixes.webp
+    - album.webp
+
+pricing: free
+
+keywords:
+  - carplay
+  - apple tv
+  - lossless
+  - offline
+  - lyrics
+  - mixes

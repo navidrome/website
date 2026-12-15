@@ -9,10 +9,11 @@ repoUrl: https://github.com/vicrodh/chilpa
 platforms:
   linux: true
   macos: true
+  windows: true
 
 api: OpenSubsonic
 
-description: "A native Hi-Fi music player for Linux and macOS, written in Rust and Qt, that plays bit-perfect to your DAC. It brings local files, self-hosted servers like Navidrome and streaming services (through plugins) into one library whose database is optimized to stay fast with large collections, and Refine narrows it by artist, genre, year, label, rating, quality or source, with saved queries."
+description: "A native Hi-Fi music player for Linux, macOS and Windows, written in Rust and Qt, that plays bit-perfect to your DAC. It brings local files, self-hosted servers like Navidrome and streaming services (through plugins) into one library whose database is optimized to stay fast with large collections, and Refine narrows it by artist, genre, year, label, rating, quality or source, with saved queries."
 
 screenshots:
   thumbnail: thumbnail.webp

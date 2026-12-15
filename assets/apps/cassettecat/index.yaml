@@ -1,0 +1,23 @@
+name: CassetteCat
+url: https://cassettecat.caffeinelabs.in/
+repoUrl: https://github.com/samyyy2311/CassetteCat
+platforms:
+  android:
+    store: https://play.google.com/store/apps/details?id=in.caffeinelabs.cassettecat
+  windows: true
+  linux: true
+api: Subsonic
+description: "A free, open-source music player for Android, Windows and Linux that plays your local library or streams from Navidrome and other Subsonic-compatible servers. Includes offline downloads, synced lyrics, an equalizer and Android Auto."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+pricing: free
+keywords:
+  - offline
+  - android auto
+  - lyrics
+  - equalizer
+  - scrobbling

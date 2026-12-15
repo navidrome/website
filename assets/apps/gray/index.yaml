@@ -1,0 +1,25 @@
+name: Gray
+url: https://nkvry.com/gray
+isOpenSource: false
+platforms:
+  ios:
+    store: https://apps.apple.com/app/gray-for-the-music-you-own/id6760627274
+api: Subsonic
+description: >-
+  A calm iPhone and iPad music player for Navidrome, Subsonic, Plex and Jellyfin.
+  Explore your collection with Pulse and personalised Blends, get to know an
+  artist's albums with Deep Dive, and download music for offline listening.
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - blends.webp
+    - now-playing.webp
+    - downloads.webp
+pricing: freemium
+keywords:
+  - offline
+  - discovery
+  - blends
+  - pulse
+  - plex
+  - jellyfin

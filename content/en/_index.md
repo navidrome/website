@@ -56,8 +56,8 @@ Compatible with the de facto standard Music API, supporting all its clients and 
 New releases on a regular basis, adding features and bug fixes
 {{% /blocks/feature %}}
 
-{{% blocks/feature icon="fab fa-github" title="Contributions welcome!" url="https://github.com/navidrome/navidrome" %}}
-We do a [Pull Request](https://github.com/navidrome/navidrome/pulls) contributions workflow on **GitHub**. New users are always welcome!
+{{% blocks/feature icon="fab fa-github" title="Open source!" url="https://github.com/navidrome/navidrome" %}}
+Developed in the open on **GitHub**. Want to help? Share your idea first, then read the [Contribution Guide](https://github.com/navidrome/navidrome/blob/master/CONTRIBUTING.md)
 {{% /blocks/feature %}}
 
 {{% blocks/feature icon="fas fa-comments" title="Join the conversation!" url="/community" %}}
