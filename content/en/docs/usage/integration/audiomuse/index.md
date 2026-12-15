@@ -18,6 +18,8 @@ It integrates with Navidrome through a [plugin](/docs/usage/features/plugins/), 
 AudioMuse-AI and its Navidrome plugin are developed and maintained by the community, **not** by the Navidrome team. Review their documentation and source code before installing, and report issues with them in their own repositories.
 {{% /alert %}}
 
+To compare AudioMuse-AI with other community tools for finding music in your library, see [Discover and Rediscover Your Music](/docs/usage/integration/discover-music/).
+
 ## Requirements
 
 - The **latest** versions of all three components, kept aligned: Navidrome, the AudioMuse-AI core, and the Navidrome plugin. A version mismatch is the most common cause of problems, so always update the three together.

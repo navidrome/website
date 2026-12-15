@@ -1,0 +1,29 @@
+name: Macissimo
+url: https://macissimo.com/
+repoUrl: https://github.com/jeroentissink/macissimo-releases
+isOpenSource: false
+
+platforms:
+  ios:
+    store: https://apps.apple.com/us/app/macissimo/id6826908773
+  macos:
+    store: https://apps.apple.com/us/app/macissimo/id6826908773?platform=mac
+  tvos:
+    store: https://apps.apple.com/us/app/macissimo/id6826908773?platform=tv
+
+api: OpenSubsonic
+description: >-
+  A fast, native, ad-free Navidrome player for Mac, iPhone, iPad, and Apple TV, with an Apple Watch companion.
+  Search your synced library as you type (even offline), stream lossless FLAC with instant seeking, play Opus and Ogg Vorbis,
+  build rule-based smart playlists, follow synced lyrics, and fine-tune audio with AutoEq presets and a 16-band parametric EQ.
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - mac-home.webp
+    - iphone-library.webp
+    - apple-tv.webp
+    - iphone-now-playing.webp
+    - ipad-library.webp
+
+pricing: free

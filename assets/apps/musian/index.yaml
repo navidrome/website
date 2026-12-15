@@ -1,0 +1,21 @@
+name: Musian
+url: https://musian.ctmcapital.fr
+isOpenSource: false
+platforms:
+  android:
+    store: https://play.google.com/store/apps/details?id=com.musian.app
+api: OpenSubsonic
+pricing: freemium
+description: "Mood music player for your own library: tap the colour disc to queue tracks that match the genre and mood tags already in your files, with genre and era filters. Works with Jellyfin, Plex, Navidrome and other Subsonic-compatible servers."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+keywords:
+  - mood
+  - subsonic
+  - jellyfin
+  - plex
+  - android auto
+  - genre

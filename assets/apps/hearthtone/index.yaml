@@ -1,0 +1,22 @@
+name: Hearthtone
+url: https://hearthtone.app/
+platforms:
+  ios:
+    store: https://apps.apple.com/app/id6823359629
+  macos:
+    store: https://apps.apple.com/app/id6823359629?platform=mac
+  tvos:
+    store: https://apps.apple.com/app/id6823359629?platform=tv
+api: OpenSubsonic
+description: "Native Navidrome, Subsonic, and OpenSubsonic player with free single-server streaming on iPhone, iPad, and Mac, plus CarPlay and Apple Watch playback controls. A one-time Pro purchase adds offline downloads on iPhone, iPad, Mac, and Apple Watch, independent Watch streaming, Apple TV streaming, and multiple servers."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - iphone-album.webp
+    - iphone-downloads.webp
+pricing: freemium
+keywords:
+  - carplay
+  - offline
+  - downloads
+  - synced lyrics

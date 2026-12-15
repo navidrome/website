@@ -1,0 +1,27 @@
+name: Musicola
+url: https://musicola.app
+platforms:
+  ios:
+    store: https://apps.apple.com/app/musicola/id6817732175
+  macos:
+    store: https://apps.apple.com/app/musicola/id6817732175?platform=mac
+  tvos:
+    store: https://apps.apple.com/app/musicola/id6817732175?platform=tv
+api: OpenSubsonic
+description: "A free, native Navidrome player for iPhone, iPad, Mac and Apple TV, with synced lyrics, radio from any song, mixes from your own listening, CarPlay, widgets and an Apple TV app built for the Siri Remote. An optional one-off Musicola Plus (EUR 2.99 for everything, no subscription) adds downloads, the Mix Builder, lossless and Musicola DJ, a radio host voiced on your device."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
+    - screen5.webp
+pricing: freemium
+keywords:
+  - apple-tv
+  - carplay
+  - ipad
+  - synced-lyrics
+  - offline
+  - radio

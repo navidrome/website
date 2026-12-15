@@ -48,3 +48,21 @@ For example, if your `~/Music` folder is mounted to Navidrome then you could cre
 
 ## Technical Details
 - The `.ndignore` syntax utilizes the [go-gitignore](https://pkg.go.dev/github.com/sabhiram/go-gitignore) library. See documentation for additional syntax usage. 
+
+## Folders with a `.nomedia` file
+
+Kodi and Android use a `.nomedia` file to keep a folder out of media scans. If your library already uses these
+files, set the [`Scanner.RespectNoMedia`](/docs/usage/configuration/options/#advanced-configuration) option to `true`.
+Navidrome then skips each folder that contains a `.nomedia` file, and all its subfolders. This works like a blank
+`.ndignore` file. Navidrome does not read the contents of a `.nomedia` file.
+
+```toml
+Scanner.RespectNoMedia = true
+```
+
+This option is off by default. Some Android users put a `.nomedia` file in their music folders only to hide the cover
+art from gallery apps. With this option on, Navidrome would not show that music.
+
+{{% alert color="info" %}}
+After you add or remove a `.nomedia` file, start a scan manually.
+{{% /alert %}}

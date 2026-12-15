@@ -1,0 +1,40 @@
+name: Nocturne Player
+url: https://nocturne.razex.online/?lang=en
+repoUrl: https://github.com/RAZEX0LOL/nocturne-player
+# Source is available under PolyForm Noncommercial 1.0.0.
+isOpenSource: false
+
+platforms:
+  ios:
+    store: https://apps.apple.com/app/id6814215090
+  macos:
+    store: https://apps.apple.com/app/id6814215090?platform=mac
+  android: true
+  windows: true
+  linux: true
+
+api: OpenSubsonic
+
+description: >-
+  Stream your Navidrome library on iPhone, iPad, Android, macOS, Windows and
+  Linux, or download playlists for offline listening. Switch between album art
+  and a vinyl record, follow synced lyrics, and pick up your playback queue on
+  another device.
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - ios-player.webp
+    - ipad-queue.webp
+    - android-lyrics.webp
+    - desktop-settings-light.webp
+
+pricing: free
+
+keywords:
+  - ipad
+  - offline
+  - lyrics
+  - equalizer
+  - replaygain
+  - local files

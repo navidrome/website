@@ -33,6 +33,11 @@ The default is `cover.*, folder.*, front.*, embedded, external`, meaning:
 - If not found, try to fetch it from an [external service](/docs/usage/integration/external-services) (currently only Last.fm)
 - If not found, use the cover placeholder (blue record image)
 
+Each file entry is a glob pattern matched against the whole file name, ignoring case. `*` matches any run of
+characters and `?` matches a single character. Because the match covers the entire name, `cover.*` matches
+`Cover.JPG` but not `01 cover.jpg` or `Artist - Album cover.jpg`. To match those, put a wildcard in front,
+for example `CoverArtPriority = "*cover*, folder.*, embedded, external"`.
+
 ## Disc Cover Art
 
 Multi-disc albums can have disc-specific artwork. Navidrome uses the `DiscArtPriority` [config option][advanced-configuration] to find disc-level images.

@@ -1,0 +1,23 @@
+name: sonora-tui
+url: https://github.com/ColinTenaguillo/sonora-tui
+repoUrl: https://github.com/ColinTenaguillo/sonora-tui
+platforms:
+  linux: true
+  macos: true
+  windows: true
+api: OpenSubsonic
+description: "A terminal music player written in Rust that draws album art in the terminal and also plays Jellyfin, Plex and local files. It has gapless playback, an equaliser, synced lyrics, playlist and smart playlist editing, a pick between the server's libraries, media keys on Linux and macOS, and scrobbling to Last.fm and ListenBrainz with play counts kept on the server."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+pricing: free
+keywords:
+  - terminal
+  - tui
+  - rust
+  - ratatui
+  - gapless
+  - scrobbling

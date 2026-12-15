@@ -4,15 +4,19 @@ repoUrl: https://github.com/reactivepixels/eko
 platforms:
   macos: true
 api: OpenSubsonic
-description: "A bit-perfect audiophile player for macOS. A native Rust engine matches the output device to each file's sample rate (no OS resampling), with an honest SOURCE → OUTPUT signal-path display and a true bit-perfect seal, plus a 10-band graphic EQ, ReplayGain, gapless playback, a live FFT spectrum, lyrics, scrobbling, a sleep timer and media keys, in a neumorphic light/dark interface."
+description: "A bit-perfect music player for macOS: a Rust audio engine plays every track at its own sample rate and shows the real signal path. Gapless, ReplayGain, graphic and parametric EQ with AutoEQ, offline playback, smart playlists, lyrics, scrobbling, multiple servers, three skins and GPU visualizers, all free and MIT licensed."
 pricing: free
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
     - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
 keywords:
   - bit-perfect
   - gapless
-  - replaygain
+  - offline
   - equalizer
-  - lyrics
+  - autoeq
+  - visualizer

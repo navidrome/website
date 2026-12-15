@@ -1,0 +1,66 @@
+{
+  "source": "navidrome/navidrome",
+  "items": [
+    {
+      "id": "pr6207-1",
+      "pr": 6207,
+      "pr_title": "feat(ui): add played filter to album list",
+      "url": "https://github.com/user-attachments/assets/ab7cbd9a-b1f1-4f4e-b0d9-c52a3d681bab",
+      "alt": "image",
+      "context": "Screenshots / Demos (if applicable)",
+      "kind": "image"
+    },
+    {
+      "id": "pr6280-1",
+      "pr": 6280,
+      "pr_title": "feat(ui): add Solarized Light and Dark themes",
+      "url": "https://github.com/user-attachments/assets/1616a010-8643-456c-849b-9b9aa332493c",
+      "alt": "solarized-light-albums",
+      "context": "Screenshots / Demos (if applicable)",
+      "kind": "image",
+      "files": {
+        "main": {
+          "url": "https://github.com/navidrome/website/releases/download/blog-media-v0.65.0/pr6280-1-39676e2cba.jpg",
+          "name": "pr6280-1-39676e2cba.jpg",
+          "width": 1600,
+          "height": 942
+        }
+      }
+    },
+    {
+      "id": "pr6280-2",
+      "pr": 6280,
+      "pr_title": "feat(ui): add Solarized Light and Dark themes",
+      "url": "https://github.com/user-attachments/assets/b5f3cd02-b305-499f-bebf-bd41687938ef",
+      "alt": "solarized-light-album",
+      "context": "Screenshots / Demos (if applicable)",
+      "kind": "image"
+    },
+    {
+      "id": "pr6280-3",
+      "pr": 6280,
+      "pr_title": "feat(ui): add Solarized Light and Dark themes",
+      "url": "https://github.com/user-attachments/assets/3ac8a14a-7808-4a95-ae28-d6b0b7c6db52",
+      "alt": "solarized-dark-albums",
+      "context": "Screenshots / Demos (if applicable)",
+      "kind": "image"
+    },
+    {
+      "id": "pr6374-1",
+      "pr": 6374,
+      "pr_title": "feat(themes): add Cave theme",
+      "url": "https://raw.githubusercontent.com/tcarrondo/navidrome/68cc2e9532343ec1e85ce53ae090a4714a240579/desktop-albums.png",
+      "alt": "albums",
+      "context": "Screenshots / Demos (if applicable)",
+      "kind": "image",
+      "files": {
+        "main": {
+          "url": "https://github.com/navidrome/website/releases/download/blog-media-v0.65.0/pr6374-1-d9b6d55312.jpg",
+          "name": "pr6374-1-d9b6d55312.jpg",
+          "width": 1440,
+          "height": 900
+        }
+      }
+    }
+  ]
+}
