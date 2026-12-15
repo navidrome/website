@@ -714,8 +714,20 @@ class AppValidator {
 
     const urlChecks = [];
 
+    // For a closed source app, validateStoreListings already fetches each
+    // Google Play page and reports a missing app. A second request to the
+    // same page only spends Play's rate limit, so skip it here.
+    const playLookups = new Set();
+    if (!isOpenSource(data) && data.platforms) {
+      for (const platform of Object.values(data.platforms)) {
+        const listing = parseStoreUrl(platform?.store);
+        if (listing?.store === "Google Play") playLookups.add(listing.key);
+      }
+    }
+    const lookedUp = (url) => playLookups.has(parseStoreUrl(url)?.key);
+
     // Main app URL
-    if (data.url) {
+    if (data.url && !lookedUp(data.url)) {
       urlChecks.push(this.validateUrl(data.url, "App URL"));
     }
 
@@ -731,7 +743,8 @@ class AppValidator {
           data.platforms[platform] &&
           typeof data.platforms[platform] === "object"
         ) {
-          if (data.platforms[platform].store) {
+          const store = data.platforms[platform].store;
+          if (store && !lookedUp(store)) {
             urlChecks.push(
               this.validateUrl(
                 data.platforms[platform].store,
