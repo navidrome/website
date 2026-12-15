@@ -74,7 +74,7 @@ Example:
 ```toml
 Tags.discogs_release_id.Aliases = ['discogs_release_id']
 Tags.discogs_release_id.Album = true
-PID.Album = 'discogs_release_id|albumartistid,album,albumversion,releasedate'
+PID.Album = 'discogs_release_id|albumartistid,album,albumversion'
 ```
 
 See the [PID configuration][pid] for more information on how to configure album disambiguation.

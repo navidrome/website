@@ -91,8 +91,9 @@ navidrome backup prune --keep-count 0 --force
 
 ### `backup restore`
 
-Replaces the current database with a backup. It asks you to type `YES` first, unless you pass
-`--force`.
+Replaces the current database with a backup. On a new installation, start Navidrome once to
+create the database, then stop it before running this command. The command asks you to type
+`YES` first, unless you pass `--force`.
 
 ```bash
 navidrome backup restore --backup-file <file> [-f]

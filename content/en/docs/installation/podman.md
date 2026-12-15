@@ -6,7 +6,7 @@ description: >
   Using the official container images with Podman and Podman Quadlet
 ---
 
-[Container images](https://hub.docker.com/r/deluan/navidrome) are available for the
+[Container images](https://hub.docker.com/r/navidrome/navidrome) are available for the
 _linux/amd64_, _linux/arm/v7_ and _linux/arm64_ platforms. They include everything needed to
 run Navidrome.
 
@@ -22,8 +22,8 @@ Put `navidrome.container` in `/etc/containers/systemd/` for root user, OR `$HOME
 Description=Quadlet-Navidrome
 
 [Container]
-Environment=ND_DEFAULTDOWNSAMPLINGFORMAT=opus ND_AGENTS=lastfm
-Image=deluan/navidrome:latest
+Environment=ND_DEFAULTDOWNSAMPLINGFORMAT=opus
+Image=docker.io/navidrome/navidrome:latest
 Pull=always
 UserNS=keep-id
 PublishPort=4533:4533 #1st number is published port, can be change or set yourself
@@ -54,8 +54,7 @@ $ podman run --rm -d \
         -v /path/to/data:/data:z \
         -v /path/to/your/music/folder:/music:ro,z \
         --env ND_DEFAULTDOWNSAMPLINGFORMAT=opus \
-        --env ND_AGENTS=lastfm \
-        deluan/navidrome:latest
+        docker.io/navidrome/navidrome:latest
 ```
 
 ### Customization
