@@ -417,6 +417,21 @@ function parsePlayPage(html) {
   };
 }
 
+// The same day and time some months earlier, moved back to the last day of
+// that month when it is shorter: 2 months before April 30 is February 28, not
+// March 2 as a plain setUTCMonth gives. UTC, so daylight saving cannot move it.
+function monthsBefore(date, months) {
+  const result = new Date(date);
+  const day = result.getUTCDate();
+  result.setUTCDate(1);
+  result.setUTCMonth(result.getUTCMonth() - months);
+  const lastDay = new Date(
+    Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  result.setUTCDate(Math.min(day, lastDay));
+  return result;
+}
+
 // List why a store listing falls short of the closed source rule. An empty
 // list means it meets it.
 function storeShortfalls(
@@ -425,8 +440,7 @@ function storeShortfalls(
 ) {
   const problems = [];
 
-  const cutoff = new Date(now);
-  cutoff.setUTCMonth(cutoff.getUTCMonth() - MIN_STORE_AGE_MONTHS);
+  const cutoff = monthsBefore(now, MIN_STORE_AGE_MONTHS);
   if (!releasedAt) {
     problems.push("its release date is unknown");
   } else if (releasedAt > cutoff) {
@@ -724,7 +738,16 @@ class AppValidator {
         if (listing?.store === "Google Play") playLookups.add(listing.key);
       }
     }
-    const lookedUp = (url) => playLookups.has(parseStoreUrl(url)?.key);
+    // Only a plain https://play.google.com link is the page the lookup
+    // fetches. Any other origin (http, a port) still gets its own check.
+    const lookedUp = (url) => {
+      try {
+        if (new URL(url).origin !== "https://play.google.com") return false;
+      } catch (err) {
+        return false;
+      }
+      return playLookups.has(parseStoreUrl(url).key);
+    };
 
     // Main app URL
     if (data.url && !lookedUp(data.url)) {
@@ -884,10 +907,19 @@ class AppValidator {
       return;
     }
 
+    // Look up every listing, even after one passes: validateUrls skips the
+    // Google Play links this fetches, so this is their only check
+    const results = await Promise.all(
+      [...listings.values()].map(async (listing) => ({
+        listing,
+        result: await this.lookUpListing(listing),
+      }))
+    );
+
+    let passed = false;
     const shortfalls = [];
     const failures = [];
-    for (const listing of listings.values()) {
-      const result = await this.lookUpListing(listing);
+    for (const { listing, result } of results) {
       if (result.failure) {
         failures.push(`${listing.url} - ${result.failure}`);
         continue;
@@ -896,8 +928,17 @@ class AppValidator {
         ...result,
         minRatings: listing.minRatings,
       });
-      if (problems.length === 0) return; // One good listing is enough
-      shortfalls.push(`${listing.url} - ${problems.join(", ")}`);
+      if (problems.length === 0) passed = true;
+      else shortfalls.push(`${listing.url} - ${problems.join(", ")}`);
+    }
+
+    // One good listing is enough, but a link that does not load is still
+    // worth a warning, as the URL check would have given
+    if (passed) {
+      for (const failure of failures) {
+        this.addWarning(`Store listing could not be loaded: ${failure}`);
+      }
+      return;
     }
 
     // A lookup that failed might have been the listing that passes, so the
