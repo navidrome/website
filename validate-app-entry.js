@@ -26,6 +26,7 @@ const MIN_STORE_RATINGS = 10;
 // Windows users rarely rate apps: every Microsoft Store app in the catalog
 // had 0 ratings when this rule was added. Only the age applies there.
 const MIN_MICROSOFT_STORE_RATINGS = 0;
+const STORE_RULE = `at least ${MIN_STORE_AGE_MONTHS} months on the store and at least ${MIN_STORE_RATINGS} ratings there (the Microsoft Store needs only the age)`;
 
 // Limits every catalog image must meet. convert-app-images.js produces
 // images within them. Keep in sync with content/en/docs/developers/adding-apps.md
@@ -310,7 +311,12 @@ function parseStoreUrl(store) {
   }
 
   if (APPLE_STORE_HOSTS.includes(url.hostname)) {
-    const id = url.pathname.match(/\/id(\d+)/)?.[1];
+    // The id is the last path segment. A slug such as "id3-tag-player" is not.
+    const id = url.pathname
+      .split("/")
+      .filter(Boolean)
+      .pop()
+      ?.match(/^id(\d+)$/)?.[1];
     if (!id) return null;
     // Ratings belong to one storefront. Without a country in the link, the
     // page and the lookup both default to the US one.
@@ -322,7 +328,8 @@ function parseStoreUrl(store) {
       lookupUrl: `https://itunes.apple.com/lookup?id=${id}&country=${country}`,
       json: true,
       parse: parseAppleLookup,
-      unreadable: "App Store has no such app in this storefront",
+      missing: `App Store has no such app in the "${country}" storefront (put the country the app is sold in into the link)`,
+      unreadable: "the App Store reply has changed, and this script cannot read it",
     };
   }
 
@@ -342,14 +349,15 @@ function parseStoreUrl(store) {
   }
 
   if (MICROSOFT_STORE_HOSTS.includes(url.hostname)) {
-    // Links end in the 12-character product id: /detail/<id>, or
-    // /store/apps/<id> and /p/<name>/<id> on the older microsoft.com pages
+    // Links end in the product id: /detail/<id>, or /store/apps/<id> and
+    // /p/<name>/<id> on the older microsoft.com pages. Store apps have
+    // 12-character ids, and Win32 apps have 14-character ids that start with XP.
     const id = url.pathname
       .split("/")
       .filter(Boolean)
       .pop()
       ?.toUpperCase();
-    if (!id || !/^[0-9A-Z]{12}$/.test(id)) return null;
+    if (!id || !/^([0-9A-Z]{12}|XP[0-9A-Z]{12})$/.test(id)) return null;
     return {
       store: "Microsoft Store",
       key: `microsoft:${id}`,
@@ -366,7 +374,8 @@ function parseStoreUrl(store) {
 }
 
 // Read the first release date and the rating count from a Microsoft Store
-// product reply. Returns null when the reply has no product in it.
+// product reply. Returns null when the reply has no product in it. Win32 (XP)
+// apps have no release date in it, so their releasedAt is null.
 function parseMicrosoftProduct(json) {
   const product = json?.Payload;
   if (!product || typeof product.RatingCount !== "number") return null;
@@ -380,10 +389,12 @@ function parseMicrosoftProduct(json) {
 }
 
 // Read the first release date and the rating count from an iTunes lookup
-// reply. Returns null when the reply has no app in it.
+// reply. Returns { missing: true } when the storefront has no such app, and
+// null when the reply cannot be read.
 function parseAppleLookup(json) {
-  const app = json?.results?.[0];
-  if (!app) return null;
+  if (!Array.isArray(json?.results)) return null;
+  const app = json.results[0];
+  if (!app) return { missing: true };
   const releasedAt = app.releaseDate ? new Date(app.releaseDate) : null;
   return {
     releasedAt: releasedAt && !isNaN(releasedAt) ? releasedAt : null,
@@ -440,10 +451,10 @@ function storeShortfalls(
 ) {
   const problems = [];
 
+  // An unknown release date is not a shortfall: the caller asks for a check
+  // by hand instead, since the listing might be old enough
   const cutoff = monthsBefore(now, MIN_STORE_AGE_MONTHS);
-  if (!releasedAt) {
-    problems.push("its release date is unknown");
-  } else if (releasedAt > cutoff) {
+  if (releasedAt && releasedAt > cutoff) {
     problems.push(
       `it was released on ${releasedAt.toISOString().slice(0, 10)}, less than ${MIN_STORE_AGE_MONTHS} months ago`
     );
@@ -918,34 +929,50 @@ class AppValidator {
 
     let passed = false;
     const shortfalls = [];
+    // Lookups that could not answer. One of them might be the listing that
+    // passes, so they turn a failing verdict into a warning. A store that
+    // says the app does not exist is an answer, not one of these: otherwise a
+    // dead link would be an easy way around the rule.
     const failures = [];
+    const deadLinks = [];
     for (const { listing, result } of results) {
       if (result.failure) {
         failures.push(`${listing.url} - ${result.failure}`);
+        continue;
+      }
+      if (result.missing) {
+        const reason = `${listing.url} - ${listing.missing || `${listing.store} has no such app`}`;
+        shortfalls.push(reason);
+        deadLinks.push(reason);
         continue;
       }
       const problems = storeShortfalls({
         ...result,
         minRatings: listing.minRatings,
       });
-      if (problems.length === 0) passed = true;
-      else shortfalls.push(`${listing.url} - ${problems.join(", ")}`);
+      if (problems.length > 0) {
+        shortfalls.push(`${listing.url} - ${problems.join(", ")}`);
+      } else if (!result.releasedAt) {
+        failures.push(
+          `${listing.url} - the store does not give its release date, so check its age by hand`
+        );
+      } else {
+        passed = true;
+      }
     }
 
     // One good listing is enough, but a link that does not load is still
     // worth a warning, as the URL check would have given
     if (passed) {
-      for (const failure of failures) {
-        this.addWarning(`Store listing could not be loaded: ${failure}`);
+      for (const problem of [...deadLinks, ...failures]) {
+        this.addWarning(`Store listing could not be loaded: ${problem}`);
       }
       return;
     }
 
-    // A lookup that failed might have been the listing that passes, so the
-    // run cannot say the app fails the rule
     if (failures.length > 0) {
       this.addWarning(
-        `Could not verify the store age and ratings (minimum ${MIN_STORE_AGE_MONTHS} months and ${MIN_STORE_RATINGS} ratings): ${[
+        `Could not verify that a store listing has ${STORE_RULE}: ${[
           ...failures,
           ...shortfalls,
         ].join("; ")}`
@@ -954,22 +981,25 @@ class AppValidator {
     }
 
     report(
-      `Closed source apps must be on an app store for at least ${MIN_STORE_AGE_MONTHS} months and have at least ${MIN_STORE_RATINGS} ratings there (the Microsoft Store needs only the age). No store listing meets this: ${shortfalls.join(
+      `Closed source apps need ${STORE_RULE}. No store listing meets this: ${shortfalls.join(
         "; "
       )}`
     );
   }
 
-  // Look up one store listing. Returns { releasedAt, ratings } or { failure }.
+  // Look up one store listing. Returns { releasedAt, ratings }, { missing }
+  // when the store has no such app, or { failure } when it could not answer.
   async lookUpListing(listing) {
     const host = new URL(listing.lookupUrl).hostname;
     const { status, json, text, error } = listing.json
       ? await fetchJson(listing.lookupUrl)
       : await fetchText(listing.lookupUrl);
 
-    if (status === 404) return { failure: `${listing.store} has no such app` };
+    if (status === 404) return { missing: true };
     const body = listing.json ? json : text;
     if (!body) {
+      // A 200 without a body here is a reply fetchJson could not parse
+      if (status >= 200 && status < 300) return { failure: listing.unreadable };
       return {
         failure:
           probeFailure(host, status, error) || `${host} returned ${status}`,
