@@ -854,13 +854,9 @@ class AppValidator {
 
     // iPhone and Mac links often point to the same listing, so look each up once
     const listings = new Map();
-    // Links to stores this script cannot read. One of them might meet the rule.
-    const unchecked = [];
     for (const store of stores) {
       const listing = parseStoreUrl(store);
-      if (!listing) {
-        unchecked.push(`${store} - check it by hand`);
-      } else if (!listings.has(listing.key)) {
+      if (listing && !listings.has(listing.key)) {
         listings.set(listing.key, { ...listing, url: store });
       }
     }
@@ -888,13 +884,12 @@ class AppValidator {
       shortfalls.push(`${listing.url} - ${problems.join(", ")}`);
     }
 
-    // A failed lookup or a store this script cannot read might hold the
-    // listing that passes, so the run cannot say the app fails the rule
-    if (failures.length > 0 || unchecked.length > 0) {
+    // A lookup that failed might have been the listing that passes, so the
+    // run cannot say the app fails the rule
+    if (failures.length > 0) {
       this.addWarning(
         `Could not verify the store age and ratings (minimum ${MIN_STORE_AGE_MONTHS} months and ${MIN_STORE_RATINGS} ratings): ${[
           ...failures,
-          ...unchecked,
           ...shortfalls,
         ].join("; ")}`
       );
