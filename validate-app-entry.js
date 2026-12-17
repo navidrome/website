@@ -38,7 +38,30 @@ const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Words an entry must not contain: tools that get music illegally. Matched
 // anywhere in index.yaml, case-insensitive. Keep in sync with
 // content/en/docs/developers/adding-apps.md
-const REJECTED_WORDS = ["lidarr", "aurral", "octo-fiesta", "octofiesta"];
+const REJECTED_WORDS = [
+  "lidarr",
+  "aurral",
+  "octo-fiesta",
+  "octofiesta",
+  "allstarr",
+  "musicseerr",
+  "tubifarry",
+  "soularr",
+  "slskd",
+  "soulseek",
+  "dromeport",
+  "spotiflac",
+  "soulbeet",
+  "soulsync",
+  "musicgrabber",
+  "musikat",
+  "navidrofm",
+  "deemix",
+  "spotdl",
+  "streamrip",
+  "zotify",
+  "yt-dlp",
+];
 
 // App Store pages pick the platform from the "platform" query param, and
 // show the iPhone version without it. Apple only knows iphone, ipad, mac
