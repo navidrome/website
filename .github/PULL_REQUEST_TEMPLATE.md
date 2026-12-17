@@ -28,6 +28,8 @@ Thanks for contributing to the Navidrome website! 🎉
 Guide: https://www.navidrome.org/docs/developers/adding-apps/
 
 - [ ] App supports the **OpenSubsonic**, **Subsonic**, or **Navidrome** API
+- [ ] App is **not part of another ecosystem** that includes its own music server
+- [ ] Entry does **not mention or link to piracy** or tools that get music illegally (e.g. Lidarr or other \*arr tools)
 - [ ] Folder under `assets/apps/` uses **kebab-case** (e.g. `my-awesome-app`)
 - [ ] `index.yaml` has all required fields: `name`, `url`, `platforms`, `api`, `description`, `screenshots.thumbnail`
 - [ ] Thumbnail is a **real screenshot of the app** (not a logo or icon)

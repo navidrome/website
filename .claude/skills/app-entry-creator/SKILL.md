@@ -137,6 +137,7 @@ Map discovered information to platforms:
    - `platforms`: At least one platform
    - `api`: One of `OpenSubsonic`, `Subsonic`, `Navidrome`
    - `description`: 1-2 sentences (max 500 chars)
+     Do not mention piracy or tools that get music illegally (Lidarr and other *arr tools, Aurral, Octo-Fiesta), in the description, keywords, links or screenshots. If the app is part of another ecosystem that includes its own music server, stop and tell the user: the catalog does not accept it.
    - `screenshots.thumbnail`: Filename of downloaded thumbnail
    - `pricing`: `free`, `freemium` (free + in-app purchases), `trial` (paid + free trial), or `paid`
 
