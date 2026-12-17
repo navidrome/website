@@ -191,6 +191,7 @@ The validation checks:
 - Image files exist and are WebP, max 1200px, and under 500KB
 - App Store links for macOS and Apple TV select the right platform
 - URLs are valid and reachable
+- `index.yaml` does not name a known piracy tool, such as Lidarr, Aurral or Octo-Fiesta
 - Closed source apps have an App Store or Google Play listing that is at least 2 months old and has at least 10 ratings, or a Microsoft Store listing that is at least 2 months old
 
 ## Updating an Existing App

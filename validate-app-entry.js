@@ -35,6 +35,11 @@ const MAX_IMAGE_KB = 500;
 
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+// Words an entry must not contain: tools that get music illegally. Matched
+// anywhere in index.yaml, case-insensitive. Keep in sync with
+// content/en/docs/developers/adding-apps.md
+const REJECTED_WORDS = ["lidarr", "aurral", "octo-fiesta", "octofiesta"];
+
 // App Store pages pick the platform from the "platform" query param, and
 // show the iPhone version without it. Apple only knows iphone, ipad, mac
 // and tv; any other value, such as "appleTV", also falls back to iPhone.
@@ -654,6 +659,26 @@ class AppValidator {
     }
   }
 
+  // Check that index.yaml does not mention a tool that gets music illegally
+  validateRejectedWords() {
+    let content;
+    try {
+      content = fs.readFileSync(this.yamlPath, "utf8").toLowerCase();
+    } catch {
+      return; // validateYaml already reported it
+    }
+
+    const found = REJECTED_WORDS.filter((word) => content.includes(word));
+    if (found.length === 0) return;
+
+    const message = `index.yaml mentions ${found.map((w) => `"${w}"`).join(", ")}. Entries must not mention piracy or tools that get music illegally`;
+    if (isNewApp(this.appName)) {
+      this.addError(message);
+    } else {
+      this.addWarning(`${message} (existing entry, not blocking)`);
+    }
+  }
+
   // Check for image files in the app folder that are not referenced in index.yaml
   validateDanglingImages(data) {
     if (!data) return;
@@ -1038,6 +1063,9 @@ class AppValidator {
 
     // Validate against schema
     await this.validateSchema(data);
+
+    // Check for piracy tools
+    this.validateRejectedWords();
 
     // Validate images
     await this.validateImages(data);
