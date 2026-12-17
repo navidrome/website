@@ -1,0 +1,16 @@
+name: Resonance
+url: https://github.com/AlanHuang99/resonance
+repoUrl: https://github.com/AlanHuang99/resonance
+platforms:
+  android: true
+api: Subsonic
+description: Resonance streams music from Navidrome and other Subsonic-compatible servers on Android. It supports offline downloads, Android Auto, editable queues, and synced lyrics.
+screenshots:
+  thumbnail: home.webp
+  gallery:
+    - player.webp
+    - downloads.webp
+pricing: free
+keywords:
+  - offline
+  - android auto
