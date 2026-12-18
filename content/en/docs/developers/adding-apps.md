@@ -15,7 +15,7 @@ Want to list your app in the [Compatible Client Apps](/apps/) catalog? This guid
   - Open source: the repository must have at least **15 stars** (GitHub, GitLab, Codeberg, or any Gitea/Forgejo host)
   - Closed source: the app must be publicly available on the Apple App Store, Google Play, the Microsoft Store or the Roku Channel Store for at least **2 months**, and have at least **10 ratings** there (ratings, not written reviews). The Microsoft Store and the Roku Channel Store need only the 2 months, because Windows and Roku users rarely rate apps. Apple counts ratings for each country on its own. The check uses the country in your App Store link, or the US when the link has no country
 - Your app must not be part of another ecosystem that includes its own music server. The catalog lists apps for people who run Navidrome
-- Your entry (description, keywords, links and screenshots) must not mention or link to piracy, or to tools that get music illegally. This includes the \*arr tools, such as Lidarr, Aurral or Octo-Fiesta
+- Your entry (description, keywords, links and screenshots) must not mention or link to piracy, or to tools that get music illegally. This includes the \*arr tools, such as Lidarr, Aurral or Octo-Fiesta. Our apologies to the authors of these projects, but Navidrome respects artists and encourages users to support the musicians they love
 - Images must be in WebP format, max 1200px (PNG/JPEG needs to be [converted](https://www.navidrome.org/docs/developers/adding-apps/#processing-images))
 - You'll need a GitHub account to submit a pull request
 
