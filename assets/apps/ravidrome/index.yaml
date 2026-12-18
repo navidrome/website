@@ -30,7 +30,6 @@ screenshots:
   # Optional: Gallery screenshots (max 5 images)
   gallery:
     - screen1.webp
-    - screen2.webp
 
 # Required: Pricing model. One of:
 #   free     - no cost at all
