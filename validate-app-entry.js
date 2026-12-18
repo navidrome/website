@@ -23,10 +23,10 @@ const MIN_REPO_STARS = 15;
 // content/en/docs/developers/adding-apps.md
 const MIN_STORE_AGE_MONTHS = 2;
 const MIN_STORE_RATINGS = 10;
-// Windows users rarely rate apps: every Microsoft Store app in the catalog
-// had 0 ratings when this rule was added. Only the age applies there.
-const MIN_MICROSOFT_STORE_RATINGS = 0;
-const STORE_RULE = `at least ${MIN_STORE_AGE_MONTHS} months on the store and at least ${MIN_STORE_RATINGS} ratings there (the Microsoft Store needs only the age)`;
+// Windows and Roku users rarely rate apps, so only the age applies on the
+// Microsoft Store and the Roku Channel Store.
+const MIN_AGE_ONLY_STORE_RATINGS = 0;
+const STORE_RULE = `at least ${MIN_STORE_AGE_MONTHS} months on the store and at least ${MIN_STORE_RATINGS} ratings there (the Microsoft Store and the Roku Channel Store need only the age)`;
 
 // Limits every catalog image must meet. convert-app-images.js produces
 // images within them. Keep in sync with content/en/docs/developers/adding-apps.md
@@ -393,8 +393,29 @@ function parseStoreUrl(store) {
       lookupUrl: `https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/${id}?market=US&locale=en-us&deviceFamily=Windows.Desktop`,
       json: true,
       parse: parseMicrosoftProduct,
-      minRatings: MIN_MICROSOFT_STORE_RATINGS,
+      minRatings: MIN_AGE_ONLY_STORE_RATINGS,
       unreadable: "the Microsoft Store reply has changed, and this script cannot read it",
+    };
+  }
+
+  if (url.hostname === "channelstore.roku.com") {
+    // Links are /details/<id>/<name>, where the id is two 32-digit hex numbers
+    // joined by a colon. The lookup refuses the short numeric ids of old links.
+    const id = url.pathname
+      .replace(/%3A/gi, ":")
+      .match(/\/details\/([0-9a-f]{32}:[0-9a-f]{32})(?:\/|$)/i)?.[1]
+      .toLowerCase();
+    if (!id) return null;
+    return {
+      store: "Roku Channel Store",
+      key: `roku:${id}`,
+      // Not a documented API, but the one the store's own pages use. It
+      // answers 500 for an unknown id, so a dead link only gets a warning.
+      lookupUrl: `https://channelstore.roku.com/api/v6/channels/detailsunion/${id}`,
+      json: true,
+      parse: parseRokuChannel,
+      minRatings: MIN_AGE_ONLY_STORE_RATINGS,
+      unreadable: "the Roku Channel Store reply has changed, and this script cannot read it",
     };
   }
 
@@ -413,6 +434,22 @@ function parseMicrosoftProduct(json) {
   return {
     releasedAt: releasedAt && !isNaN(releasedAt) ? releasedAt : null,
     ratings: product.RatingCount,
+  };
+}
+
+// Read the first release date and the rating count from a Roku Channel Store
+// reply. Returns null when the reply has no channel in it. An update
+// moves modifiedDate and leaves publishedDate alone.
+function parseRokuChannel(json) {
+  const channel = json?.details;
+  if (!channel || typeof channel.starRatingCount !== "number") return null;
+  // The dates are in UTC, but do not say so
+  const releasedAt = channel.publishedDate
+    ? new Date(`${channel.publishedDate}Z`)
+    : null;
+  return {
+    releasedAt: releasedAt && !isNaN(releasedAt) ? releasedAt : null,
+    ratings: channel.starRatingCount,
   };
 }
 
@@ -933,9 +970,10 @@ class AppValidator {
   }
 
   // A closed source app must have one store listing that is old enough and
-  // has enough ratings. Only the App Store, Google Play and the Microsoft
-  // Store count, because only they can be looked up. Links to other stores
-  // (TestFlight is a beta, not a store) cannot make an app pass.
+  // has enough ratings. Only the App Store, Google Play, the Microsoft Store
+  // and the Roku Channel Store count, because only they can be looked up.
+  // Links to other stores (TestFlight is a beta, not a store) cannot make an
+  // app pass.
   async validateStoreListings(data) {
     if (!data || !data.platforms || isOpenSource(data)) return;
 
@@ -967,7 +1005,7 @@ class AppValidator {
 
     if (listings.size === 0) {
       report(
-        `Closed source apps must be on the App Store, Google Play or the Microsoft Store, so their age and ratings can be checked. Found only: ${stores.join(
+        `Closed source apps must be on the App Store, Google Play, the Microsoft Store or the Roku Channel Store, so their age and ratings can be checked. Found only: ${stores.join(
           ", "
         )}`
       );
