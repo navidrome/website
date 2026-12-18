@@ -1,0 +1,21 @@
+name: Mizu
+url: https://github.com/wische787/Mizu
+repoUrl: https://github.com/wische787/Mizu
+description: A Navidrome / Subsonic client for Android and Linux with a 10-band equalizer, spectrum-line visualizer and offline downloads.
+platforms:
+  android: true
+  ios: false
+  linux: true
+  macos: false
+  windows: false
+  web: false
+api: Subsonic
+screenshots:
+  thumbnail: desktop-albums.webp
+  gallery:
+    - desktop-player.webp
+    - desktop-equalizer.webp
+    - desktop-design.webp
+    - mobile-player.webp
+pricing: free
+isOpenSource: true
