@@ -497,7 +497,7 @@ Here's a complete example of a Smart Playlist that includes all tracks from anot
 ```
 
 Alternatively, the `inPlaylist` and `notInPlaylist` operators can take a `path` argument, which can either be 
-absolute or relative to your playlist. This allows your smart playlists to be tranferrable between servers.
+absolute or relative to your playlist. This allows your smart playlists to be transferable between servers.
 
 ```json
 { "inPlaylist": { "path": "../other_playlist.nsp" } }

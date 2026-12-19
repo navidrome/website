@@ -132,7 +132,7 @@ Jukebox.Default = "dac"
 
 ### The `MPVCmdTemplate` / Snapcast integration
 
-There might be cases, where you want to control the call of the `mpv` binary. Noteable mentions would be the integration with Snapcast
+There might be cases, where you want to control the call of the `mpv` binary. Notable mentions would be the integration with Snapcast
 for multi room audio. You can use the `MPVCmdTemplate` for this.
 
 The default value is `mpv --audio-device=%d --no-audio-display --pause %f --input-ipc-server=%s`.

@@ -51,7 +51,7 @@ sysrc navidrome_enable="YES"
 ```
 ## Customizing your Installation
 
-The defaults provided out of the box by the port and package are sufficient to get your started.  You can customize these settings if required by using a combonation of `/etc/rc.conf` and the Navidrome configuration file.
+The defaults provided out of the box by the port and package are sufficient to get you started.  You can customize these settings if required by using a combination of `/etc/rc.conf` and the Navidrome configuration file.
 
 ### Run as a Different User
 
@@ -78,7 +78,7 @@ For additional configuration options see the [configuration options page](https:
 
 ### Data Folder
 
-The data folder is located under `/var/db/navidrome`.  The prefered way to change this is by using `/etc/rc.conf`
+The data folder is located under `/var/db/navidrome`.  The preferred way to change this is by using `/etc/rc.conf`
 You can easily adjust this using the `sysrc` tool:
 
 ```
