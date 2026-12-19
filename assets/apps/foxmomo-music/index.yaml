@@ -1,0 +1,21 @@
+name: Foxmomo Music
+url: https://foxmomo.com
+platforms:
+  ios:
+    store: https://apps.apple.com/app/id6831854224
+api: OpenSubsonic
+description: "An iPhone and iPad client that merges Navidrome, Jellyfin, Emby, Plex, SMB, WebDAV and cloud drives into one library, with offline cache, lyrics, gapless playback and cross-server duplicate detection."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+pricing: freemium
+keywords:
+  - subsonic
+  - open-subsonic
+  - ios
+  - offline
+  - webdav
+  - jellyfin
