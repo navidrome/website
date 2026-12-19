@@ -139,8 +139,7 @@ Navidrome organizes music by tags and does not support browsing by folder. [`get
 simulate a directory tree with artists, albums, and songs. Prefer the ID3 endpoints: [`getArtists`], [`getArtist`], and
 [`getAlbum`].
 
-- [`getIndexes`] and [`getArtists`] return only album artists. When there are none, for example on a new server, they
-  return error `70` and not an empty list.
+- [`getIndexes`] and [`getArtists`] return only album artists.
 - [`getArtist`] returns only the albums where the artist is an album artist. The server can also include the albums
   where the artist is a track artist, with the [`Subsonic.ArtistParticipations`][options] option.
 - The `path` of a song is simulated too, for example `Artist/Album/01-02 - Song.mp3`. To get the real path, the user must
