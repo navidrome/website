@@ -107,13 +107,13 @@ This approach maintains Navidrome's security model while providing flexible uplo
 To achieve maximum compatibility with a great number of platforms, Navidrome follows the [Twelve Factor App](https://12factor.net/) methodology
 as much as possible. Specifically in the case of [logs](https://12factor.net/logs), Navidrome does not try to do any storage or routing of
 any log files, it only outputs all information to `stdout`, making it easy for the proper logging tools in each platform to handle them.
-Some examples bellow:
+Some examples below:
 
 - **Linux**: if you installed Navidrome using the Systemd unit (as explained in the [install instructions](/docs/installation/linux/#create-a-systemd-unit)), you can see the logs using the [journalctl](https://manpages.debian.org/stretch/systemd/journalctl.1.en.html) tool: `journalctl -u navidrome.service`.
 
 - **Docker**: you can use `docker logs` or `docker-compose logs` to retrieve/follow the logs.
 
-- **FreeBSD** by default logs are writen to `/var/log/debug.log`
+- **FreeBSD** by default logs are written to `/var/log/debug.log`
 
 - **Windows**: depending on what you used to install Navidrome as a service, the logs will be in different locations by default:
   - if you used the **MSI installer**, logs are written to `C:\ProgramData\Navidrome\navidrome.log` by default (configurable via the `DataFolder` setting).
