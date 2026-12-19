@@ -1,0 +1,23 @@
+name: Plin Music
+url: https://www.plinmusic.com/
+platforms:
+  ios:
+    store: https://apps.apple.com/app/plin-music/id6840854786
+api: OpenSubsonic
+description: "A native player for Navidrome and other OpenSubsonic servers on iPhone, iPad and Apple Watch, with gapless lossless playback, synced lyrics, CarPlay, Siri, internet radio, and browsing and search that work offline. It plays to Sonos speakers without AirPlay, shows several servers as one library, and supports multiple addresses per server. Free to use; Pro adds downloads and music stored on Apple Watch."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
+    - screen5.webp
+pricing: freemium
+keywords:
+  - sonos
+  - carplay
+  - apple-watch
+  - ipad
+  - offline
+  - radio
