@@ -98,7 +98,7 @@ ND_SCANNER_PURGEMISSING=always
 ## How to permanently delete Missing Files
 
 If you are sure that the missing files are not coming back, you can permanently delete them from the database.
-Log in as an admin, click on the `Settings` meu, and click on the `Missing Files` option. 
+Log in as an admin, click on the `Settings` menu, and click on the `Missing Files` option. 
 
 {{< imgproc missing_files_menu Fit "2000x2000" />}}
 
