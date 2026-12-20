@@ -4,7 +4,7 @@ platforms:
   ios:
     store: https://apps.apple.com/app/id6831854224
 api: OpenSubsonic
-description: "An iPhone and iPad client that merges Navidrome, Jellyfin, Emby, Plex, SMB, WebDAV and cloud drives into one library, with offline cache, lyrics, gapless playback and cross-server duplicate detection."
+description: "An OpenSubsonic iPhone and iPad client that merges Navidrome, Jellyfin, Emby, Plex, SMB, WebDAV and cloud drives into one library, with offline cache, lyrics, gapless playback, CarPlay and cross-server duplicate detection."
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
@@ -14,8 +14,8 @@ screenshots:
 pricing: freemium
 keywords:
   - subsonic
+  - opensubsonic
   - open-subsonic
   - ios
+  - carplay
   - offline
-  - webdav
-  - jellyfin
