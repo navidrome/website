@@ -8,7 +8,7 @@ platforms:
   android:
     store: https://play.google.com/store/apps/details?id=com.labarchitect.musiclab_plus
 api: OpenSubsonic
-description: "A player for your own Navidrome or Subsonic server on iPhone, iPad, Apple TV and Android. Daily Mixes and Song/Artist Radio built from your own library, synced lyrics (server or LRCLIB), CarPlay on iPhone, Home Screen widgets, a 10-band equalizer and an animated Vivid Mode. Also plays Emby, WebDAV and files on the device."
+description: "A player for your own Navidrome or OpenSubsonic server on iPhone, iPad, Apple TV, Apple Watch and Android, with thousands of live radio stations. Daily Mixes and Song/Artist Radio built from your own library, synced lyrics (server or LRCLIB) that also follow live radio, CarPlay, Android Auto, Wear OS, Chromecast and offline downloads. Also plays Emby, WebDAV and files on the device."
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
@@ -20,7 +20,8 @@ screenshots:
 pricing: freemium
 keywords:
   - carplay
-  - apple tv
+  - android auto
+  - chromecast
+  - live radio
   - daily mix
   - lyrics
-  - radio
