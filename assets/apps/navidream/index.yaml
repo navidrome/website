@@ -1,0 +1,24 @@
+name: NaviDream
+url: https://navidream.farabi.tn/
+platforms:
+  android:
+    store: https://play.google.com/store/apps/details?id=app.navidream.musicplayer
+  macos: true
+api: OpenSubsonic
+description: "A music player for your own server on Android phones, tablets and Android TV, with gapless playback, crossfade, ReplayGain, synced lyrics, smart playlists, internet radio, offline downloads, Android Auto and Chromecast. Fire TV and Vega OS versions are on the Amazon Appstore, sold separately, and there is a native Mac app."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - phone-home.webp
+    - phone-now-playing.webp
+    - phone-library.webp
+    - tv-now-playing.webp
+    - android-auto.webp
+pricing: free
+keywords:
+  - subsonic
+  - equalizer
+  - sleep timer
+  - widgets
+  - multiple servers
+  - mac
