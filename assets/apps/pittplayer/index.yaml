@@ -1,0 +1,23 @@
+name: PittPlayer
+url: https://play.google.com/store/apps/details?id=com.serpitt.pittplayer
+platforms:
+  android:
+    store: https://play.google.com/store/apps/details?id=com.serpitt.pittplayer
+api: OpenSubsonic
+description: "Hi-Fi Android music player with a custom 32-bit float audio engine, USB bit-perfect output, 22-stage DSP chain (parametric EQ, AutoEQ, convolution, tube/tape, declipping), gapless playback, offline downloads, and synced lyrics. All audio and playback features are free, with optional cosmetic supporter perks."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
+    - screen5.webp
+pricing: freemium
+keywords:
+  - hifi
+  - bit-perfect
+  - equalizer
+  - offline
+  - dsp
+  - android auto
