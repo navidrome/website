@@ -3,7 +3,7 @@ title: "FreeBSD Install"
 linkTitle: "FreeBSD"
 date: 2017-01-03
 description: >
-  Steps to install on FreeBSD (using ports or package)
+  Steps to install on FreeBSD (using ports, package or release archive)
 ---
 
 
@@ -31,6 +31,18 @@ make install
 ```
 
 The build process could take several minutes depending on the speed of your computer.  Follow any on screen instructions to complete your installation.
+
+### Install Using the Release Archive
+
+On FreeBSD 14 or newer, download the file ending in `freebsd_amd64.tar.gz` from the
+[releases page](https://github.com/navidrome/navidrome/releases). Extract it, then install ffmpeg and start Navidrome from that folder:
+
+```sh
+pkg install ffmpeg
+./navidrome --musicfolder <library_path> --datafolder <data_path>
+```
+
+The archive does not set up a service, so the rest of this page applies only to the package and ports.
 
 ### Start the Navidrome Service
 

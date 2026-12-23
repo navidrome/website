@@ -20,13 +20,13 @@ It can also work as a lightweight Subsonic-API compatible server, that can be us
 - Great support for **compilations** (Various Artists albums) and **box sets** (multi-disc albums)
 - **Multi-user**, each user has their own play counts, playlists, favorites, etc..
 - **Multi-library** support with user-specific access controls to separate different music collections
-- **Multi-platform**, runs on macOS, Linux and Windows. **Docker** images are also provided
+- **Multi-platform**, runs on macOS, Linux, Windows and FreeBSD. **Docker** images are also provided
 - Ready to use, official, **Raspberry Pi** binaries and Docker images available
 - Automatically **monitors your library** for changes, importing new files and reloading new metadata
 - **Themeable**, modern and responsive **Web interface** based on [Material UI](https://material-ui.com) and [React-Admin](https://marmelab.com/react-admin/)
 - **Compatible** with all Subsonic/Madsonic/Airsonic clients. See below for a list of tested clients
 - **Transcoding** on the fly. Can be set per user/player. **Opus encoding is supported**
-- Translated to **34 languages** ([and counting](/docs/developers/translations/))
+- Translated to **37 languages** ([and counting](/docs/developers/translations/))
 - Full support for **playlists**, with option to auto-import `.m3u` files and to keep them in sync
 - **Smart**/dynamic playlists (similar to iTunes). More info [here](https://github.com/navidrome/navidrome/issues/1417)
 - Scrobbling to **Last.fm**, **ListenBrainz** and **Maloja** (via custom ListenBrainz URL)
@@ -47,7 +47,8 @@ It can also work as a lightweight Subsonic-API compatible server, that can be us
 - Last.fm and ListenBrainz scrobbling
 - Artist Bio from [Last.fm](/docs/usage/integration/external-services/#lastfm)
 - Artist Images from [Last.fm](/docs/usage/integration/external-services/#lastfm) and [Deezer](/docs/usage/integration/external-services/#deezer)
-- Album images and description from [Last.fm](/docs/usage/integration/external-services/#lastfm)
+- Album images from [Last.fm](/docs/usage/integration/external-services/#lastfm) and [Deezer](/docs/usage/integration/external-services/#deezer)
+- Album description from [Last.fm](/docs/usage/integration/external-services/#lastfm)
 - Lyrics (from embedded tags and external files)
 - Internet Radios
 - [Jukebox mode](/docs/usage/features/jukebox)

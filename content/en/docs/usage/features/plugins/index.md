@@ -23,6 +23,7 @@ Plugins can extend Navidrome in several ways:
 - **Scrobblers**: Send your listening history to external services beyond the built-in Last.fm and ListenBrainz support
 - **Scheduled Tasks**: Run periodic background tasks
 - **Event Handlers**: React to events like playback or websocket events
+- **Login**: [Sign in with a plugin](/docs/usage/features/plugins/#signing-in-with-a-plugin)
 
 Each plugin declares which capabilities it provides, and you can enable only the plugins you need.
 
@@ -137,6 +138,28 @@ Plugins that interact with your music library may need library access configured
 
 {{< imgproc plugins-library-permission Fit "700x700" />}}
 
+### Signing In With a Plugin
+
+A login plugin adds a "Sign in with ..." button to the login page.
+See the [OIDC Login plugin README](https://github.com/navidrome/oidc-plugin#readme) for setup instructions.
+Plugin login works only in the web UI. Other clients still need a Navidrome password.
+To hide the password form, set [`HidePasswordLogin`](/docs/usage/configuration/options/#advanced-configuration) to `true`.
+
+Both **Login Permission** settings are off by default:
+
+- **Link existing users**: Use the existing account with the same username.
+- **Create new users**: Create an account at first login. Requires **Allow all users**.
+
+{{% alert color="warning" title="Link existing users" %}}
+Turn this on only if you trust the usernames of every account at the login provider.
+Anyone who can choose a username there can take over the Navidrome account with that name, including an admin account.
+{{% /alert %}}
+
+### Limiting Network Access
+
+To limit which hosts a plugin can contact, turn on **Limit network access** in the **Network Permission** card.
+Enter one host per line, such as `api.example.com` or `*.example.com`.
+
 ## Security
 
 ### WebAssembly Sandbox
@@ -155,6 +178,8 @@ Each plugin declares the permissions it needs in its manifest:
 - **Storage**: Whether the plugin can store persistent data
 - **Library access**: Whether the plugin needs to read your music files
 - **User access**: Whether the plugin operates on a per-user basis
+- **Login**: Whether users can sign in with the plugin
+- **Database**: Whether the plugin needs a private SQLite database
 
 Review these permissions before enabling a plugin to understand what it can access.
 
@@ -162,7 +187,7 @@ Review these permissions before enabling a plugin to understand what it can acce
 
 A plugin can only open HTTP and WebSocket connections to the hosts listed in its manifest. Starting with version 0.64.0,
 Navidrome checks the IP address when the connection opens, not only the host name. A host name in the manifest, like
-`api.example.com`, never allows a connection to a private, loopback or link-local address, even if that name resolves
+`api.example.com`, never allows a connection to a private, loopback, link-local or Tailscale address, even if that name resolves
 to one. This blocks a plugin from reaching your local network through DNS tricks or redirects.
 
 To reach a service on your local network, the plugin manifest must list its IP address or a CIDR range, like

@@ -33,7 +33,7 @@ ListenBrainz also supports [scrobbling](/docs/usage/features/scrobbling#listenbr
 
 Deezer's public API doesn't require API keys or authentication, making it the simplest external integration.
 
-**Provides:** Artist images, artist biographies, similar artists, top songs
+**Provides:** Artist images, artist biographies, similar artists, top songs, album covers
 
 **Configuration:** Enabled by default, no setup required. To disable it, set `Deezer.Enabled` to `false` in your [configuration file](/docs/usage/configuration/options#configuration-file) or set the environment variable `ND_DEEZER_ENABLED` to `false`.
 

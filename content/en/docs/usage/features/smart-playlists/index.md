@@ -187,6 +187,7 @@ configuration option must be `true`, which is the default.
 An imported Smart Playlist has its **Auto-import** option enabled. While it is enabled, the library scan imports the
 `.nsp` file again after you change it. If you turn off **Auto-import** for the playlist in the Playlists list, scans
 ignore changes to its file.
+Only admins see this toggle.
 
 ## Managing Smart Playlists
 

@@ -300,7 +300,6 @@ and artist biographies are not available in this API.
 These fields can be different from what you expect:
 
 - `AlbumArtists` in songs and albums has only one artist. `Artists` and `ArtistItems` in songs have all the track artists.
-- `Codec` in `MediaStreams` can be missing or in uppercase, for example `MP3`. Use `Container` to know the file type.
 - `HasLyrics` in lists is `true` only for lyrics in the file tags. See [Lyrics](#lyrics).
 - `NormalizationGain` is the ReplayGain track gain in songs, and the album gain in albums. Songs also have the album gain in
   `AlbumNormalizationGain`. The values are in dB.

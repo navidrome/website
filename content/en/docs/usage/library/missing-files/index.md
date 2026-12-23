@@ -79,6 +79,9 @@ Navidrome lets you control when missing files are automatically removed from the
 - `"always"`: Purge any missing files, albums, and artists from the database after every scan.
 - `"full"`: Purge missing files, albums, and artists only after a full scan (not after quick/incremental scans).
 
+A purge also deletes playlists imported from a file if the file is gone.
+If you rename the file, Navidrome imports it as another playlist and purges the old one.
+
 To set this option, add to your config file:
 
 ```toml

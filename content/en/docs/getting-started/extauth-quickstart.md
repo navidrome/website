@@ -103,6 +103,7 @@ When using externalized authentication:
 
 * The first user authenticated through the proxy will be granted admin privileges (just like the first user in a fresh installation)
 * New users are created automatically with random passwords
+* To create users yourself, set `AutoCreateUsers=false`
 
 You can also consider setting `EnableUserEditing=false` to prevent users from changing their Navidrome passwords (since they’re managed by your auth service):
 

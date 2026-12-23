@@ -146,7 +146,7 @@ navidrome plugin disable my-plugin
 ### `plugin edit`
 
 Changes a plugin's config, the users and libraries it can access, and whether it can write to
-libraries. Pass at least one flag. The flags come in pairs, and you can't use both flags of a pair
+libraries. Pass at least one flag. Some flags come in pairs, and you can't use both flags of a pair
 in one call.
 
 ```bash
@@ -165,6 +165,11 @@ navidrome plugin edit <id> [flags]
 | `--all-libraries`   | `false` | Give the plugin access to all libraries                                     |
 | `--write-access`    | `false` | Let the plugin write to libraries                                           |
 | `--no-write-access` | `false` | Don't let the plugin write to libraries                                     |
+| `--link-by-username` |         | Turn on **Link existing users** for a login plugin                          |
+| `--create-users`    |         | Turn on **Create new users** (requires access to all users)                 |
+| `--allowed-hosts`   |         | Limit the hosts the plugin can contact, e.g. `api.example.com,*.example.org` |
+| `--restrict-hosts`  |         | Turn the host limit on, or off with `--restrict-hosts=false`                |
+| `--sqlite-max-size` |         | Set the plugin database size limit, e.g. `10MB`                             |
 
 The pairs are `--config` and `--config-file`, `--users` and `--all-users`, `--libraries` and
 `--all-libraries`, and `--write-access` and `--no-write-access`.

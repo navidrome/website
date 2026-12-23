@@ -16,7 +16,7 @@ If you prefer a managed hosting solution in the cloud, you can use [PikaPods](/d
 {{% /pageinfo %}}
 
 
-Visit our [releases page](https://github.com/navidrome/navidrome/releases) in GitHub and download the latest version for your platform. There are builds available for Linux (Intel and ARM, 32 and 64 bits), Windows (Intel 32 and 64 bits) and macOS (Intel 64 bits).
+Visit our [releases page](https://github.com/navidrome/navidrome/releases) in GitHub and download the latest version for your platform. There are builds available for Linux (Intel and ARM, 32 and 64 bits, and RISC-V 64 bits), Windows (Intel 32 and 64 bits), macOS (Intel and Apple silicon) and FreeBSD (Intel/AMD, 64 bits).
 
 For ARM-Based systems (ex: [Raspberry Pi](https://www.raspberrypi.org)), check which ARM build is the correct one for your platform using `cat /proc/cpuinfo`.
 
