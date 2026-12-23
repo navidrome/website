@@ -1,0 +1,44 @@
+# Navidrome Client App Entry Template
+# See: https://www.navidrome.org/docs/developers/adding-apps/
+
+# Required: Display name of the app
+name: Ravidrome
+
+# Required: Official app website or homepage
+url: https://larios.dev/products/ravidrome
+
+
+# Required: At least one platform must be specified
+# Platforms can be boolean (true) or object with store URL
+platforms:
+  # CLI tools or other platforms
+  other: 
+    store: https://channelstore.roku.com/details/bb64c2405f8d57c6a32b10a9f9744747:34a407bac72f3ca7cc7748d9c704ffb7/ravidrome
+
+# Required: API compatibility
+# Use "OpenSubsonic" for modern API support, "Subsonic" for legacy API, or "Navidrome" for Navidrome-specific features
+api: OpenSubsonic
+
+# Required: Brief description (1-2 sentences, max 500 characters)
+# Highlight key features that make this app unique
+description: "Native Navidrome music streaming client crafted for Roku TV with clean living-room navigation, connecting directly to your self-hosted music library."
+
+# Required: Screenshots configuration
+screenshots:
+  # Required: Thumbnail image filename (must exist in app folder). This is the image that will show in the main catalog page, it is NOT a logo or icon.
+  thumbnail: thumbnail.webp
+  # Optional: Gallery screenshots (max 5 images)
+  gallery:
+    - screen1.webp
+
+# Required: Pricing model. One of:
+#   free     - no cost at all
+#   freemium - free to download, has in-app purchases / subscriptions
+#   trial    - purchase required, but a free trial is available
+#   paid     - purchase required
+pricing: free
+
+# Optional: Additional search terms (max 6, not displayed on app card)
+# Use for alternative names, abbreviations, or key features
+keywords:
+  - roku
