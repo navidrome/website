@@ -1,0 +1,29 @@
+name: Cadence Hi-Fi
+url: https://www.cadencehifi.com/
+
+platforms:
+  ios:
+    store: https://apps.apple.com/us/app/cadence-hi-fi/id6843521524
+
+api: OpenSubsonic
+
+description: "A free, native SwiftUI iOS music player for Navidrome and OpenSubsonic servers featuring gapless lossless audio streaming, offline downloads, synced lyrics, instant Home discovery mixes, AirPlay, and fast library search."
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - screen1.webp
+    - screen2.webp
+    - screen3.webp
+    - screen4.webp
+    - screen5.webp
+
+pricing: free
+
+keywords:
+  - iphone
+  - flac
+  - alac
+  - bonjour
+  - tailscale
+  - transcoding
