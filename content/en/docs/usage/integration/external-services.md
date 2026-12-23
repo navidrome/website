@@ -35,8 +35,6 @@ Deezer's public API doesn't require API keys or authentication, making it the si
 
 **Provides:** Artist images, artist biographies, similar artists, top songs, album covers
 
-Navidrome uses a Deezer cover only if the album title and artist name match those in your library, ignoring case.
-
 **Configuration:** Enabled by default, no setup required. To disable it, set `Deezer.Enabled` to `false` in your [configuration file](/docs/usage/configuration/options#configuration-file) or set the environment variable `ND_DEEZER_ENABLED` to `false`.
 
 ## Last.fm

@@ -141,22 +141,14 @@ Plugins that interact with your music library may need library access configured
 ### Signing In With a Plugin
 
 A login plugin adds a "Sign in with ..." button to the login page.
-The [OIDC Login plugin](https://github.com/navidrome/oidc-plugin) works with any OpenID Connect provider,
-including Authelia, Authentik, Keycloak and Nextcloud. See its README for setup instructions.
+See the [OIDC Login plugin README](https://github.com/navidrome/oidc-plugin#readme) for setup instructions.
+Plugin login works only in the web UI. Other clients still need a Navidrome password.
+To hide the password form, set [`HidePasswordLogin`](/docs/usage/configuration/options/#advanced-configuration) to `true`.
 
-Create the first admin on the first-time setup page. A login plugin cannot create the first user.
-Only users on the plugin's user list can sign in with it, unless you select **Allow all users**.
-To hide the password form, set `HidePasswordLogin = true`.
+Both **Login Permission** settings are off by default:
 
-Plugin logins work only in the web UI. Subsonic and Jellyfin clients still need a Navidrome username and password.
-Users whose accounts the plugin creates get a random password. They can set their own password on their user page.
-
-On the installed plugin's page, the **Login Permission** card has two settings. Both are off by default.
-With both off, only users already linked to the plugin can sign in with it.
-
-- **Link existing users**: On the first login, Navidrome uses the existing account with the same username.
-- **Create new users**: On the first login, Navidrome creates a user if the username is available.
-  This user is never an admin. This setting requires **Allow all users** and has no effect if `AutoCreateUsers` is `false`.
+- **Link existing users**: Use the existing account with the same username.
+- **Create new users**: Create an account at first login. Requires **Allow all users**.
 
 {{% alert color="warning" title="Link existing users" %}}
 Turn this on only if you trust the usernames of every account at the login provider.
@@ -165,24 +157,8 @@ Anyone who can choose a username there can take over the Navidrome account with 
 
 ### Limiting Network Access
 
-For plugins with HTTP or WebSocket access, open the **Network Permission** card on the plugin page.
-Turn on **Limit network access** (off by default) and enter **Allowed hosts (one per line)**.
-Use a host name, a wildcard such as `*.example.com`, an IP address or a CIDR range. Omit the scheme and port.
-If any entry is invalid, Navidrome refuses the change.
-
-Both the list and the plugin's manifest must allow the host. This applies to HTTP requests, redirects and
-WebSocket connections. An empty list blocks all network access while the limit is on.
-Turning the limit off keeps the list.
-
-### Database Size Limit
-
-A plugin can request a private SQLite database at `<DataFolder>/plugins/<plugin id>/sqlite.db`.
-Other plugins cannot read it. The plugin specifies the size it needs. The default is `1MB` if it does not specify a size.
-
-On the plugin page, admins can set a lower or higher **Size limit** in the **Database Permission** card,
-for example `512KB` or `2GB`. Leave it empty to use the plugin's limit.
-At the limit, the plugin can still read and delete data but cannot write more.
-Lowering the limit below the current size does not delete data.
+To limit which hosts a plugin can contact, turn on **Limit network access** in the **Network Permission** card.
+Enter one host per line, such as `api.example.com` or `*.example.com`.
 
 ## Security
 
@@ -211,7 +187,7 @@ Review these permissions before enabling a plugin to understand what it can acce
 
 A plugin can only open HTTP and WebSocket connections to the hosts listed in its manifest. Starting with version 0.64.0,
 Navidrome checks the IP address when the connection opens, not only the host name. A host name in the manifest, like
-`api.example.com`, never allows a connection to a non-public address (private, loopback, link-local or shared, including the `100.64.0.0/10` range used by Tailscale), even if that name resolves
+`api.example.com`, never allows a connection to a private, loopback, link-local or Tailscale address, even if that name resolves
 to one. This blocks a plugin from reaching your local network through DNS tricks or redirects.
 
 To reach a service on your local network, the plugin manifest must list its IP address or a CIDR range, like

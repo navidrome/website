@@ -207,9 +207,7 @@ or a library. Without any parameters, Navidrome returns the libraries. When `Par
 with `Recursive=true`.
 
 With more than one type in `IncludeItemTypes`, Navidrome sorts each type on its own. With `Limit`, it takes one item of each
-type in turn. With `Limit`, only the first 10,000 items are available, even with `StartIndex`, and `TotalRecordCount`
-is at most 10,000. Without `Limit`, it returns all items of the first type, then all items of the next.
-There is no maximum in that case. A [search](#search) has a lower maximum.
+type in turn. Without `Limit`, it returns all items of the first type, then all items of the next.
 
 `ParentId` has these limits:
 
@@ -613,7 +611,7 @@ Some clients use older paths that start with `/Users/{userId}`. Navidrome accept
 | [`GET /Items`] | See [Browsing](#browsing) and [Search](#search) |
 | [`GET /Items/{itemId}`] | Returns libraries, albums, artists, songs, playlists, genres, and radio stations. See [Item fields](#item-fields) |
 | [`DELETE /Items/{itemId}`] | Only for [playlists](#playlists) |
-| [`GET /Items/Latest`] | Always returns albums, and ignores `IncludeItemTypes` and `GroupItems`. `ParentId` can be a library or an artist. `Limit` defaults to 20 and is at most 2,000 |
+| [`GET /Items/Latest`] | Always returns albums, and ignores `IncludeItemTypes` and `GroupItems`. `ParentId` can be a library or an artist |
 | [`GET /Items/Filters`] | Returns genres and years. `Tags` and `OfficialRatings` are always empty |
 | [`GET /Artists`] | Returns the track artists. Supports `ParentId` (a library), `GenreIds`, `SearchTerm`, `Filters`, `IsFavorite`, `IsPlayed`, and sorting |
 | [`GET /Artists/AlbumArtists`] | Returns the album artists. Supports the same parameters as [`GET /Artists`] |

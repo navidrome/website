@@ -176,7 +176,7 @@ Pick one of these two ways to change the tracks:
   playlist. You can then add, remove and reorder its tracks in Navidrome or in any client. Navidrome stops reading
   the M3U file for this playlist, and it never writes your changes back to the file. If you enable Auto-import
   again later, the next scan replaces the playlist's tracks with the contents of the file.
-  Only admins see this toggle. If you are not an admin, you must ask one to turn it off, even for your own playlists.
+  Only admins see this toggle.
 
 The [`AutoImportPlaylists`](/docs/usage/configuration/options/) configuration option is a different setting. It
 controls whether scans import playlist files at all. Setting it to `false` does not make playlists that were

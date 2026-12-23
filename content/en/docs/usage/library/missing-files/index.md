@@ -79,13 +79,8 @@ Navidrome lets you control when missing files are automatically removed from the
 - `"always"`: Purge any missing files, albums, and artists from the database after every scan.
 - `"full"`: Purge missing files, albums, and artists only after a full scan (not after quick/incremental scans).
 
-With `"always"`, or `"full"` during a full scan, Navidrome also deletes imported playlists if the `.m3u` or
-`.nsp` file is gone and **Auto-import** is still on. The folder must still exist. If the whole folder is gone,
-for example because a disk is not mounted, the playlist stays. Navidrome keeps these playlists with
-`"never"` (the default) or when `AutoImportPlaylists` is `false`.
-
-If you rename a playlist file, Navidrome imports it as another playlist. A purge deletes the old playlist,
-including its star and uploaded cover.
+A purge also deletes playlists imported from a file if the file is gone.
+If you rename the file, Navidrome imports it as another playlist and purges the old one.
 
 To set this option, add to your config file:
 

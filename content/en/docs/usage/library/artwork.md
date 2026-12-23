@@ -93,11 +93,9 @@ Playlist artwork is resolved in the following order:
 
 1. **Uploaded image**: A custom image uploaded via the web UI (see [Artwork Uploads](#artwork-uploads) below)
 2. **Sidecar image**: An image file with the same base name as the playlist file, placed alongside it
-3. **M3U directive**: An image URL specified via the `#EXTALBUMARTURL` directive inside the M3U file. To allow HTTP/HTTPS URLs, set `EnableM3UExternalAlbumArt` to `true` in your [configuration][advanced-configuration]. The URL must use a public address. Navidrome does not download images from your local network or Tailscale addresses. Local file paths work regardless of this setting if the image is inside a library.
+3. **M3U directive**: An image URL specified via the `#EXTALBUMARTURL` directive inside the M3U file. To allow HTTP/HTTPS URLs, set `EnableM3UExternalAlbumArt` to `true` in your [configuration][advanced-configuration]. Local file paths are accepted only if the image is inside a library.
 4. **Tiled image**: An auto-generated mosaic of up to 4 album covers from the playlist
 5. If none of the above are available, the album cover placeholder is used
-
-If a sidecar image or a local image in `#EXTALBUMARTURL` is a symbolic link, it must point to an image inside the library. Navidrome ignores other links.
 
 Example of a playlist with a sidecar image:
 

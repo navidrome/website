@@ -51,8 +51,6 @@ Once you have configured your share as desired, click the "Share" button. This w
 
 The generated sharable links will be in the following format: `http://yourserver.com/share/XXXXXXXXXX`. If you have Navidrome behind a reverse proxy, ensure you allow traffic to `/share`.
 
-The player on a share page starts at the volume set by `DefaultUIVolume`. If a visitor changes the volume, their browser remembers it for the next visit.
-
 ### Subsonic API Endpoints
 The Sharing feature also implements the related Subsonic API endpoints. 
 See the <a href="https://opensubsonic.netlify.app/categories/sharing/" target="_blank">API docs for implemented endpoints</a>
