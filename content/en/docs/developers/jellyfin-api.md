@@ -207,7 +207,9 @@ or a library. Without any parameters, Navidrome returns the libraries. When `Par
 with `Recursive=true`.
 
 With more than one type in `IncludeItemTypes`, Navidrome sorts each type on its own. With `Limit`, it takes one item of each
-type in turn. Without `Limit`, it returns all items of the first type, then all items of the next.
+type in turn. With `Limit`, only the first 10,000 items are available, even with `StartIndex`, and `TotalRecordCount`
+is at most 10,000. Without `Limit`, it returns all items of the first type, then all items of the next.
+There is no maximum in that case. A [search](#search) has a lower maximum.
 
 `ParentId` has these limits:
 
@@ -300,7 +302,6 @@ and artist biographies are not available in this API.
 These fields can be different from what you expect:
 
 - `AlbumArtists` in songs and albums has only one artist. `Artists` and `ArtistItems` in songs have all the track artists.
-- `Codec` in `MediaStreams` can be missing or in uppercase, for example `MP3`. Use `Container` to know the file type.
 - `HasLyrics` in lists is `true` only for lyrics in the file tags. See [Lyrics](#lyrics).
 - `NormalizationGain` is the ReplayGain track gain in songs, and the album gain in albums. Songs also have the album gain in
   `AlbumNormalizationGain`. The values are in dB.
@@ -612,7 +613,7 @@ Some clients use older paths that start with `/Users/{userId}`. Navidrome accept
 | [`GET /Items`] | See [Browsing](#browsing) and [Search](#search) |
 | [`GET /Items/{itemId}`] | Returns libraries, albums, artists, songs, playlists, genres, and radio stations. See [Item fields](#item-fields) |
 | [`DELETE /Items/{itemId}`] | Only for [playlists](#playlists) |
-| [`GET /Items/Latest`] | Always returns albums, and ignores `IncludeItemTypes` and `GroupItems`. `ParentId` can be a library or an artist |
+| [`GET /Items/Latest`] | Always returns albums, and ignores `IncludeItemTypes` and `GroupItems`. `ParentId` can be a library or an artist. `Limit` defaults to 20 and is at most 2,000 |
 | [`GET /Items/Filters`] | Returns genres and years. `Tags` and `OfficialRatings` are always empty |
 | [`GET /Artists`] | Returns the track artists. Supports `ParentId` (a library), `GenreIds`, `SearchTerm`, `Filters`, `IsFavorite`, `IsPlayed`, and sorting |
 | [`GET /Artists/AlbumArtists`] | Returns the album artists. Supports the same parameters as [`GET /Artists`] |

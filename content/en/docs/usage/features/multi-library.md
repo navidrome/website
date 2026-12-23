@@ -53,7 +53,7 @@ When Navidrome starts, it automatically creates a default library using your `Mu
 2. **Create a New Library**
 
    - Click the **"+"** button to add a new library
-   - Provide a **Name** for the library (e.g., "Audiobooks", "FLAC Collection")
+   - Provide a **Name** for the library (e.g., "Audiobooks", "FLAC Collection"). The web UI and clients list libraries by name, ignoring case.
    - Set the **Path** to the folder containing your music files
    - Optionally set the library as default for new users
    - Optionally change how albums and tracks are identified in the **Persistent IDs** section. See

@@ -187,6 +187,7 @@ configuration option must be `true`, which is the default.
 An imported Smart Playlist has its **Auto-import** option enabled. While it is enabled, the library scan imports the
 `.nsp` file again after you change it. If you turn off **Auto-import** for the playlist in the Playlists list, scans
 ignore changes to its file.
+Only admins see this toggle. If you are not an admin, you must ask one to turn it off, even for your own playlists.
 
 ## Managing Smart Playlists
 
@@ -300,6 +301,13 @@ Examples:
 - `"sort": "-lastplayed,title"` - Sort by last played date (descending), then by title (ascending)
 
 The global `order` field can still be used and will reverse the direction of all sort fields.
+
+`title`, `album`, `artist`, `albumartist` and `dateadded` sort the same way as in the song list in the web UI.
+Upper and lower case do not matter. With `PreferSortTags = true`, Navidrome uses the sort tags in the files.
+`dateadded` uses the date set by `RecentlyAddedBy`.
+
+When `album`, `artist` or `albumartist` is the last or only sort field, songs on the same album stay in disc and
+track order. A `-` before that field reverses disc and track order too.
 
 ### Deleting Users with Shared Smart Playlists
 

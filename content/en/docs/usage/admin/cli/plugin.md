@@ -146,7 +146,7 @@ navidrome plugin disable my-plugin
 ### `plugin edit`
 
 Changes a plugin's config, the users and libraries it can access, and whether it can write to
-libraries. Pass at least one flag. The flags come in pairs, and you can't use both flags of a pair
+libraries. Pass at least one flag. Some flags come in pairs, and you can't use both flags of a pair
 in one call.
 
 ```bash
@@ -159,15 +159,27 @@ navidrome plugin edit <id> [flags]
 | ------------------- | ------- | --------------------------------------------------------------------------- |
 | `--config`          |         | Plugin config as a JSON string                                              |
 | `--config-file`     |         | File to read the plugin config JSON from. Use `-` to read from stdin        |
-| `--users`           |         | Usernames the plugin can access, as `alice,bob` or `["alice","bob"]`        |
+| `--users`           |         | Usernames or user IDs the plugin can access, as `alice,bob` or `["alice","bob"]` |
 | `--all-users`       | `false` | Give the plugin access to all users                                         |
 | `--libraries`       |         | Library IDs the plugin can access, as `1,2` or `[1,2]`                      |
 | `--all-libraries`   | `false` | Give the plugin access to all libraries                                     |
 | `--write-access`    | `false` | Let the plugin write to libraries                                           |
 | `--no-write-access` | `false` | Don't let the plugin write to libraries                                     |
+| `--link-by-username` |         | Turn on **Link existing users** for a login plugin                          |
+| `--create-users`    |         | Turn on **Create new users** for a login plugin. Add `--all-users` if the plugin does not have access to all users |
+| `--allowed-hosts`   |         | Turn on the host limit. Pass a list such as `api.example.com,*.example.org` or a JSON array. An empty value blocks all network access |
+| `--restrict-hosts`  |         | Turn on the host limit with the saved list. `--restrict-hosts=false` turns it off and keeps the list |
+| `--sqlite-max-size` |         | Set the plugin database size limit, for example `10MB` or `2GB`. An empty value restores the plugin's limit |
 
 The pairs are `--config` and `--config-file`, `--users` and `--all-users`, `--libraries` and
 `--all-libraries`, and `--write-access` and `--no-write-access`.
+
+If any user in `--users` does not exist, the command fails and saves nothing.
+Use `--link-by-username=false` or `--create-users=false` to turn off the corresponding login setting.
+
+See [Signing In With a Plugin](/docs/usage/features/plugins/#signing-in-with-a-plugin),
+[Limiting Network Access](/docs/usage/features/plugins/#limiting-network-access) and
+[Database Size Limit](/docs/usage/features/plugins/#database-size-limit) for details.
 
 #### Examples
 
@@ -183,6 +195,12 @@ navidrome plugin edit my-plugin --all-users --write-access
 
 # Limit the plugin to two libraries
 navidrome plugin edit my-plugin --libraries 1,2
+
+# Limit the plugin to two hosts
+navidrome plugin edit my-plugin --allowed-hosts api.example.com,images.example.com
+
+# Let a login plugin create users
+navidrome plugin edit my-plugin --all-users --create-users
 ```
 
 ### `plugin rescan`

@@ -46,6 +46,11 @@ Custom tags are defined under the `Tags` configuration section. A custom tag con
    into multiple entries.  
 - **Ignore**: A boolean flag indicating whether this tag should be ignored. Default is `false`. Useful for disabling tags
   that are imported by [default][mappings]. See example [below](#disabling-tags).
+- **Browsable**: A boolean flag that controls whether the [Navidrome API v1](/docs/developers/api-v1/) lists the
+  values of this tag. The API is still in development. The default is `true` for `mood`, `releasetype`, `grouping`,
+  `language`, `media`, `recordlabel`, `releasecountry` and `releasestatus`. It is `false` for all other tags, including
+  custom tags. This setting does not affect filters, sorting or which tags Navidrome reads.
+  Restart Navidrome after changing it. No full scan is needed.
 
 Note that tags are case-insensitive, so you don't need to specify all possible case variations in the `Aliases` list.
 

@@ -146,6 +146,7 @@ simulate a directory tree with artists, albums, and songs. Prefer the ID3 endpoi
 - The `path` of a song is simulated too, for example `Artist/Album/01-02 - Song.mp3`. To get the real path, the user must
   turn on **Report Real Path** in the [player](#players) settings. The server can turn it on for new players with the
   [`Subsonic.DefaultReportRealPath`][options] option.
+  With [`EnableReportRealPaths`][options] set to `false`, non-admins cannot see this setting.
 
 ### Cover art
 
@@ -246,6 +247,7 @@ The administrator of the server can change these [options]:
 | --- | --- | --- |
 | `AutoTranscodeDownload` | `false` | When `true`, [`download`] without `format` uses the transcoding format in the [player](#players) settings, if there is one |
 | `EnableDownloads` | `true` | When `false`, [`download`] returns error `50` and `downloadRole` is `false` |
+| `EnableReportRealPaths` | `true` | When `false`, `path` is always simulated for non-admins, even with **Report Real Path** on in the player |
 | `EnableSharing` | `true` | When `false`, the sharing endpoints return the HTTP status `501` and `shareRole` is `false` |
 | `Jukebox.Enabled` | `false` | When `false`, [`jukeboxControl`] returns the HTTP status `501` and `jukeboxRole` is `false` |
 | `PreferSortTags` | `false` | When `true`, `sortName` has the value of the sort tags in the files, if they exist. This also changes the order of artists and albums in lists, and the index letter of each artist in [`getArtists`] and [`getIndexes`] |
@@ -303,7 +305,7 @@ These are the main fields that Navidrome returns and that are not in the OpenSub
 | --- | --- |
 | [`AlbumID3`] | `averageRating` |
 | [`ArtistID3`] | `averageRating`, `userRating`. Also, `roles` can have the value `maincredit`, for an artist that is an album artist or a track artist |
-| [`scanStatus`] | `lastScan` (date of the last scan), `folderCount`, `scanType`, `elapsedTime` (in nanoseconds), and `error` (message from the last scan, if it failed) |
+| [`scanStatus`] | `lastScan` (date of the last scan), `folderCount`, `scanType`, `elapsedTime` (in nanoseconds), and `error` (message from the last scan, if it failed, admins only) |
 
 ## Endpoints
 
@@ -334,7 +336,7 @@ works as the OpenSubsonic documentation describes.
 | [`getArtistInfo`], [`getArtistInfo2`] | The data comes from [external services][agents]. With `includeNotPresent=true`, similar artists that are not in the library have the ID `-1` |
 | [`getAlbumInfo`], [`getAlbumInfo2`] | The data comes from [external services][agents]. The two endpoints return the same response |
 | [`getSimilarSongs`], [`getSimilarSongs2`] | Accept the ID of a song, album, artist, or playlist. When [external services][agents] do not return enough songs, Navidrome adds songs from the library. `count` is at most 500 |
-| [`getTopSongs`] | Without results from [external services][agents], it returns the songs of the artist that the user starred or rated with 5 stars, sorted by play count |
+| [`getTopSongs`] | Without results from [external services][agents], it returns the songs of the artist that the user starred or rated with 5 stars, sorted by play count. `count` is at most 500 |
 | [`getSonicSimilarTracks`] | Only when the [`sonicSimilarity`](#extensions) extension is available |
 | [`findSonicPath`] | Only when the [`sonicSimilarity`](#extensions) extension is available |
 
@@ -347,6 +349,8 @@ works as the OpenSubsonic documentation describes.
 | [`getSongsByGenre`] | `count` is at most 500 |
 | [`getNowPlaying`] | Returns what all users are playing, but only songs from the libraries that the user can access |
 | [`getStarred`], [`getStarred2`] | Do not return starred playlists |
+
+For `getAlbumList`, `getAlbumList2`, `getRandomSongs` and `getSongsByGenre`, a `size` or `count` of 0 or less returns an empty list.
 
 ### Searching
 

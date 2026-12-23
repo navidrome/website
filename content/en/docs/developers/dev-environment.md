@@ -22,7 +22,7 @@ Keep in mind that the overall experience when using Docker Desktop for developme
 
 ### Unix-based systems (Linux, macOS, BSD, …)
 
-1. Install [GoLang 1.26+](https://golang.org/doc/install)
+1. Install [GoLang 1.27+](https://golang.org/doc/install)
 2. Install [Node 24](http://nodejs.org/)
 3. Clone the project from https://github.com/navidrome/navidrome
 4. Install development tools: `make setup`. This may take a while to complete

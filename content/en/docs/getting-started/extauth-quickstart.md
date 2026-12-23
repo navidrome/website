@@ -52,7 +52,7 @@ In other cases, enabling the feature without securing the reverse proxy configur
 2. The proxy adds a header with the username (e.g., `Remote-User: john`) to the request, then forwards it to Navidrome
 3. Navidrome checks that the request comes from a trusted IP (using `ExtAuth.TrustedSources`, more on that below)
 4. If trusted, Navidrome uses the username from the header to identify the user
-5. If the user doesn't exist in Navidrome's database, a new account is created automatically
+5. If the user doesn't exist in Navidrome's database, Navidrome creates an account automatically if `AutoCreateUsers` is `true` (the default)
 
 ## Quick Start
 
@@ -101,8 +101,9 @@ ND_EXTAUTH_TRUSTEDSOURCES=@
 
 When using externalized authentication:
 
-* The first user authenticated through the proxy will be granted admin privileges (just like the first user in a fresh installation)
-* New users are created automatically with random passwords
+* With `AutoCreateUsers = true`, the first user on a fresh installation can sign in through the proxy and will be granted admin privileges. Navidrome creates accounts with random passwords.
+* With `AutoCreateUsers = false`, create the first admin on the first-time setup page. An admin must create other accounts before users can log in through the proxy.
+* Users can set a password on their own user page without entering the random password. After that, they must enter their current password. This requires `EnableUserEditing`, which is on by default.
 
 You can also consider setting `EnableUserEditing=false` to prevent users from changing their Navidrome passwords (since they’re managed by your auth service):
 

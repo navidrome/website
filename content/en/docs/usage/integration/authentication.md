@@ -21,6 +21,8 @@ You only need to enable externalized authentication if you want the proxy to han
 In other cases, enabling the feature without securing the reverse proxy configuration **can leave your Navidrome setup vulnerable** to impersonation attacks.
 {{% /alert %}}
 
+To show a "Sign in with ..." button on the login page without a proxy that authenticates users, use a [login plugin](/docs/usage/features/plugins/#signing-in-with-a-plugin) such as OIDC Login.
+
 ## Configuration
 
 Externalized authentication is disabled by default. To enable the feature, configure a trusted authentication source (your reverse proxy) with the `ExtAuth.TrustedSources` option. This option takes a comma-separated list of either:
@@ -33,9 +35,15 @@ With externalized authentication enabled, Navidrome gets the username of the aut
 
 When using external authentication, you can configure `ExtAuth.LogoutURL` to redirect users to your authentication provider's logout endpoint after they log out of Navidrome. This ensures users are fully logged out of both Navidrome and the external auth provider (SSO, OIDC, etc.).
 
-If a user is successfully authenticated by the proxy but does not exist in the Navidrome database, it will be created with a random password. The first user created in a fresh installation (whether through externalized authentication or direct login) will always be an admin user.
+With `ExtAuth.LogoutURL` set, if the session at the proxy expires, the web UI reloads the page on the next request. The proxy can then send the user to its login page. This applies only to users who logged in through the proxy.
+
+If a user is successfully authenticated by the proxy but does not exist in the Navidrome database, it will be created with a random password if `AutoCreateUsers` is `true` (the default). The first user created in a fresh installation (whether through externalized authentication or direct login) will always be an admin user.
+
+With `AutoCreateUsers = false`, Navidrome does not create or log in a user who has no account. The user sees the Navidrome login page and Navidrome logs a warning. On a fresh installation, create the first admin on the first-time setup page.
 
 You might also be interested in the `EnableUserEditing` option, which allows disabling the User page that lets users change their Navidrome password.
+
+With `EnableUserEditing` on (the default), users can set a password on their own user page in the web UI. Navidrome skips the current password prompt for a random password the user has never seen. After that, it asks for the current password as usual.
 
 ### Sharing endpoint
 
