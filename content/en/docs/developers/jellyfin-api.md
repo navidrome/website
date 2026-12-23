@@ -148,13 +148,13 @@ Error responses use the HTTP status. Most of them have a plain text body, not JS
 | --- | --- |
 | `400` | The JSON body is missing or not valid, a value is not valid, or the image is too large |
 | `401` | The token is missing or no longer valid, the username or password is wrong, or Quick Connect is turned off |
-| `403` | The user cannot change the playlist or the data of another user, or cannot upload images |
+| `403` | The user cannot change the playlist or the data of another user, or cannot upload images. Also when downloads are [turned off](#server-options-that-change-responses) |
 | `404` with the body `{}` | Navidrome does not have this endpoint, or does not accept this method |
 | `404` with another body | The item does not exist, the ID is not valid, or the user cannot access the item |
 | `409` | The Quick Connect code is already approved |
 | `413` | The request has too many songs for a playlist, or the JSON body is too large |
-| `429` | Too many [login requests](#login-limit), or too many image or list requests at the same time. Only the login and Quick Connect limits send the `Retry-After` header |
-| `500` | Internal error. Navidrome also returns `500` when it reaches its [transcoding limit][limit-transcoding], so you can try again later |
+| `429` | Too many [login requests](#login-limit), too many image or list requests at the same time, or the server reached its [transcoding limit][limit-transcoding]. Image and list responses do not have the `Retry-After` header |
+| `500` | Internal error |
 | `501` | You tried to change the image of an item that is not a playlist |
 
 Navidrome sends long lists while it reads them from the database. If an error occurs in the middle, the status is still
@@ -329,7 +329,7 @@ These fields can be different from what you expect:
 
 | Endpoint | Use it to |
 | --- | --- |
-| [`GET /Items/{itemId}/File`], [`GET /Items/{itemId}/Download`] | Get the original file. The player settings have no effect |
+| [`GET /Items/{itemId}/File`], [`GET /Items/{itemId}/Download`] | Get the original file. The player settings have no effect. To play a song, use `File`, because the administrator can turn off `Download` |
 | [`GET /Audio/{itemId}/universal`] | Tell Navidrome which formats your client can play, and let it decide |
 | [`GET /Audio/{itemId}/stream`], [`GET /Audio/{itemId}/stream.{container}`] | Get a specific format |
 | `GET /Audio/{itemId}/main.m3u8` | Get a transcoded song in an HLS playlist |
@@ -475,8 +475,8 @@ playlists. Other users can change only their own playlists.
 - **Read-only songs.** You cannot change the songs of a [smart playlist](/docs/usage/features/smart-playlists/), or of a
   playlist that Navidrome keeps in sync with a file, such as an `.m3u` file. The response is `403`. You can change the name.
 
-`CanEdit` in [`GET /Playlists/{playlistId}/Users`] is `false` for these playlists. It can be `true` for a playlist of another
-user, and then a change returns `403` or `404`, or `500` when you change the cover.
+`CanEdit` in [`GET /Playlists/{playlistId}/Users`] is `true` only when the user can change the songs of the playlist. It is
+`false` for these playlists, and for the playlists of other users, unless the user is an administrator.
 
 ### Lyrics
 
@@ -566,12 +566,10 @@ The administrator of the server can change these [options]:
 | `Jellyfin.MaxConcurrentStreams` | Half the database connections, at least `2` | How many [lists](#pages-and-full-sync) Navidrome sends at the same time |
 | `AuthRequestLimit` and `AuthWindowLength` | `5` and `20s` | The [login limit](#login-limit) |
 | `DefaultDownsamplingFormat` | `"opus"` | The default transcoding format. See [Stream](#stream) |
+| `EnableDownloads` | `true` | When `false`, [`GET /Items/{itemId}/Download`] returns `403` for all users, and `EnableContentDownloading` in the user policy is `false`. `File` and the streams still work. `CanDownload` in songs is always `true` |
 | `PreferSortTags` | `false` | When `true`, `SortName` and the order of lists use the sort tags in the files, if they exist |
 | `RecentlyAddedBy` | `"scan"` | The date in `DateCreated` |
-| `Transcoding.MaxConcurrent` and `Transcoding.MaxConcurrentPerUser` | `0` | When set, Navidrome limits how many transcodes can run at the same time. Above the limit, a stream returns `500` |
-
-`EnableDownloads` has no effect on this API. [`GET /Items/{itemId}/Download`] always works, and `EnableContentDownloading` in
-the user policy is always `true`.
+| `Transcoding.MaxConcurrent` and `Transcoding.MaxConcurrentPerUser` | `0` | When set, Navidrome limits how many transcodes can run at the same time. Above the limit, a stream returns `429` with the `Retry-After` header |
 
 ## Endpoints
 

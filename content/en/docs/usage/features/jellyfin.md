@@ -161,7 +161,8 @@ Each client supports only some of these features.
 - The list of genres shows the genres of all your libraries, even when you open only one library.
 - Ratings have 5 stars. If a client uses a scale from 0 to 10, Navidrome rounds the value.
 - Clients do not see changes in the library immediately. You may need to refresh the client.
-- The `EnableDownloads` option does not block downloads in Jellyfin clients.
+- If you set `EnableDownloads = false`, Feishin cannot play songs through the Jellyfin API, unless you turn on transcoding in
+  Feishin. Some clients, like Finamp, can still save songs, because they use the same address to play and to save.
 
 ## Configuration options
 
