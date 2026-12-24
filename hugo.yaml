@@ -201,6 +201,19 @@ caches:
   getresource:
     maxAge: "20h"
 
+# Remote requests made at build time (resources.GetRemote)
+# Some GitHub Actions runners send api.github.com through a local proxy on 127.0.0.2:
+# https://github.com/actions/runner-images/issues/15583
+# With the default urls list, Hugo also blocks hosts that resolve to a local address, and the
+# app dates are lost. A custom list turns that check off. This is the default one, but https only.
+security:
+  http:
+    urls:
+      - '(?i)^https://[a-z0-9]'
+      - '! (?i)^https?://\d+\.'
+      - '! (?i)localhost'
+      - '! (?i)^https?://[^/?#]*@'
+
 # hugo module configuration
 module:
   # uncomment line below for temporary local development of module
