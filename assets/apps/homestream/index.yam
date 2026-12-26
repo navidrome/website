@@ -1,0 +1,16 @@
+name: HomeStream
+url: https://github.com/PWN1SH3R/HomeStream
+repoUrl: https://github.com/PWN1SH3R/HomeStream
+platforms:
+  android: true
+api: Subsonic
+description: "A local-first Android music client for Navidrome featuring auto-generated Supermixes, a 15-band EQ with AutoEq import, live visualisers, and local listening stats and recaps."
+screenshots:
+  thumbnail: thumbnail.webp
+pricing: free
+keywords:
+  - navidrome
+  - android
+  - equalizer
+  - stats
+  - mixes
