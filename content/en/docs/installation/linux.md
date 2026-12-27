@@ -74,6 +74,8 @@ If the MusicFolder is not set, that the default music path is `/opt/navidrome/mu
 
 For additional configuration options see the [configuration options page](https://www.navidrome.org/docs/usage/configuration/options/).
 
+To change the systemd unit, see [Customize the systemd Unit](#customize-the-systemd-unit).
+
 **Start the Navidrome Service**: Use systemctl to start the Navidrome service and set it to run on startup.
 
 ```bash
@@ -166,75 +168,97 @@ MusicFolder = "<library_path>"
 
 For additional configuration options see the [configuration options page](https://www.navidrome.org/docs/usage/configuration/options/).
 
-### Create a systemd Unit
+### Install the Service
 
-Create a new file under `/etc/systemd/system/` named `navidrome.service` with the following data. Make sure you replace
-`<user>` and `<group>` with the user and group you want to run Navidrome under. If you use the [backup feature](/docs/usage/admin/backup/), you will also need to add the backup path to the `ReadWritePaths` allow-list in the unit below, so Navidrome can write backups there.
+{{% alert title="Note" color="info" %}}
+Running Navidrome as a regular user with `--user` is preferred: the unit then sandboxes it better
+than when it runs as `root`.
+{{% /alert %}}
 
-```systemd
-[Unit]
-Description=Navidrome Music Server and Streamer compatible with Subsonic/Airsonic
-After=remote-fs.target network.target
-AssertPathExists=/var/lib/navidrome
-
-[Install]
-WantedBy=multi-user.target
-
-[Service]
-User=<user>
-Group=<group>
-Type=simple
-ExecStart=/opt/navidrome/navidrome --configfile "/etc/navidrome/navidrome.toml"
-WorkingDirectory=/var/lib/navidrome
-TimeoutStopSec=20
-KillMode=process
-Restart=on-failure
-
-# See https://www.freedesktop.org/software/systemd/man/systemd.exec.html
-DevicePolicy=closed
-NoNewPrivileges=yes
-PrivateTmp=yes
-PrivateUsers=yes
-ProtectControlGroups=yes
-ProtectKernelModules=yes
-ProtectKernelTunables=yes
-RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
-RestrictNamespaces=yes
-RestrictRealtime=yes
-SystemCallFilter=~@clock @debug @module @mount @obsolete @reboot @setuid @swap
-ReadWritePaths=/var/lib/navidrome
-
-# You can uncomment the following line if you're not using the jukebox This
-# will prevent navidrome from accessing any real (physical) devices
-#PrivateDevices=yes
-
-# You can change the following line to `strict` instead of `full` if you don't
-# want navidrome to be able to write anything on your filesystem outside of
-# /var/lib/navidrome.
-ProtectSystem=full
-
-# You can uncomment the following line if you don't have any media in /home/*.
-# This will prevent navidrome from ever reading/writing anything there.
-#ProtectHome=true
-
-# You can customize some Navidrome config options by setting environment variables here. Ex:
-#Environment=ND_BASEURL="/navidrome"
-```
-
-### Start the Navidrome Service
-
-Reload the service daemon, start the newly create service, and verify it has started correctly.
+Create the systemd unit, run by your user, and start it:
 
 ```bash
-sudo systemctl daemon-reload
-sudo systemctl start navidrome.service
-sudo systemctl status navidrome.service
+sudo /opt/navidrome/navidrome service install --user <user> --working-directory /var/lib/navidrome --configfile /etc/navidrome/navidrome.toml
+sudo systemctl start navidrome
 ```
+
+Check its status and logs:
+
+```bash
+sudo systemctl status navidrome
+sudo journalctl -u navidrome -f
+```
+
+`service install` also enables the unit, so Navidrome starts on boot. The .deb and .rpm packages
+create the same unit.
 
 If the service has started correctly verify you can access [http://localhost:4533](http://localhost:4533).
 
-### Start Navidrome on Startup
+## Customize the systemd Unit
+
+Don't edit `/etc/systemd/system/navidrome.service`: reinstalling the service replaces it. Use a
+drop-in file, which stays:
 
 ```bash
-sudo systemctl enable navidrome.service
+sudo systemctl edit navidrome
+sudo systemctl restart navidrome
+```
+
+For example, to set a [configuration option](/docs/usage/configuration/options/):
+
+```systemd
+[Service]
+Environment=ND_BASEURL=/navidrome
+```
+
+If you use the [backup feature](/docs/usage/admin/backup/), add the backup path to the
+`ReadWritePaths` allow-list, so Navidrome can write backups there:
+
+```systemd
+[Service]
+ReadWritePaths=/path/to/backups
+```
+
+### Optional Hardening
+
+These are off by default because they break some setups. Copy this into your drop-in file and
+uncomment the lines that fit yours:
+
+```systemd
+[Service]
+# You can uncomment the following line if you don't have any media in /home/*.
+# This will prevent Navidrome from ever reading/writing anything there.
+#ProtectHome=yes
+
+# You can uncomment the following line if you're not using the jukebox. This
+# will prevent Navidrome from accessing any real (physical) devices.
+#PrivateDevices=yes
+
+# You can uncomment the following line if Navidrome doesn't need a supplementary
+# group to read your music (for example, a group that gives access to a NAS mount).
+# Navidrome will then see all other users and groups as `nobody`.
+#PrivateUsers=yes
+
+# You can uncomment the following line if you don't want Navidrome to be able to
+# write anything on your filesystem outside of /var/lib/navidrome. Add any other
+# folder it writes to (backups, LogFile) with ReadWritePaths.
+#ProtectSystem=strict
+```
+
+### Troubleshooting
+
+`code=killed, signal=SYS` in `systemctl status navidrome` means the unit blocked a system call. This
+happens with a 32-bit Navidrome on a 64-bit system: use the build for your architecture, or add
+`SystemCallArchitectures=` to your drop-in.
+
+### Get the Latest Unit
+
+Updating Navidrome doesn't update the unit. To get the new one, reinstall the service with the same
+options. Your drop-in files stay. For the .deb and .rpm packages:
+
+```bash
+sudo systemctl stop navidrome
+sudo navidrome service uninstall
+sudo navidrome service install --user navidrome --working-directory /var/lib/navidrome --configfile /etc/navidrome/navidrome.toml
+sudo systemctl start navidrome
 ```
