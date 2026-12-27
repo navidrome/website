@@ -211,8 +211,14 @@ For example, to set a [configuration option](/docs/usage/configuration/options/)
 Environment=ND_BASEURL=/navidrome
 ```
 
-If you use the [backup feature](/docs/usage/admin/backup/), add the backup path to the
-`ReadWritePaths` allow-list, so Navidrome can write backups there:
+If `/etc/sysconfig/navidrome` exists and sets the same variable, its value wins.
+
+If you use the [backup feature](/docs/usage/admin/backup/), create the backup folder and add it to
+the `ReadWritePaths` allow-list, so Navidrome can write backups there:
+
+```bash
+sudo install -d -o <user> -g <group> /path/to/backups
+```
 
 ```systemd
 [Service]
@@ -262,3 +268,5 @@ sudo navidrome service uninstall
 sudo navidrome service install --user navidrome --working-directory /var/lib/navidrome --configfile /etc/navidrome/navidrome.toml
 sudo systemctl start navidrome
 ```
+
+For a manual installation, use `/opt/navidrome/navidrome` and the options you installed it with.
