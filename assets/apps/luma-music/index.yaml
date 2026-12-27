@@ -1,0 +1,31 @@
+name: Luma Music
+
+url: https://gimgyumin.github.io/Luma-Music/en/
+
+repoUrl: https://github.com/GimGyumin/Luma-Music
+
+platforms:
+  ios: true
+
+api: OpenSubsonic
+
+description: "Luma Music is a native, open-source music player for iPhone and iPad that connects to your Navidrome or OpenSubsonic server. It offers word-timed lyrics, artwork that moves with the music, gapless playback, Crossfade, AirPlay 2, offline downloads, ReplayGain, and Siri, Shortcuts, widget and Lock Screen support."
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - ipad-wide.webp
+    - iphone-duo-pair.webp
+    - iphone-watch.webp
+    - iphone-artist.webp
+    - queue.webp
+
+pricing: free
+
+keywords:
+  - swiftui
+  - jellyfin
+  - lossless
+  - dolby-atmos
+  - ttml
+  - spotlight
