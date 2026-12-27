@@ -17,9 +17,11 @@ description: "A cross-platform music player with offline downloads and playlists
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
-    - library.webp
-    - album.webp
-    - compact.webp
+    - desktop-home.webp
+    - desktop-lyrics.webp
+    - android-tv-home.webp
+    - android-now-playing.webp
+    - ios-artist.webp
 keywords:
   - jellyfin
   - replaygain
