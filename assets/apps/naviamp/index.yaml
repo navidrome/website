@@ -13,7 +13,7 @@ platforms:
     store: https://apps.microsoft.com/detail/9PCFJ644LXLL
   linux: true
 api: Navidrome
-description: "A cross-platform music player with offline downloads and playlists, gapless playback, crossfade, ReplayGain, synced lyrics, smart playlists, internet radio, Android Auto, and Naviamp Connect (beta) to link your devices with one code and continue playback on any of them, all in your chosen language. Available on macOS, Windows, Linux (including an official signed Flatpak), Android and Android TV, with an iOS beta through TestFlight."
+description: "A cross-platform music player with offline downloads, gapless playback, crossfade, ReplayGain, synced lyrics, smart playlists and internet radio. Naviamp Connect (beta) links your devices so playback continues on any of them. Runs on macOS, Windows, Linux, Android and Android TV, with Android Auto and voice control, plus an iOS beta through TestFlight."
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
