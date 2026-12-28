@@ -1,23 +1,28 @@
-name: "Aura: Self-Hosted Music"
+name: "Aura: Navidrome Music Player"
 
 url: https://aura.adrbn.dev
+
+repoUrl: https://github.com/adrbn/aura
 
 platforms:
   ios:
     store: https://apps.apple.com/app/id6818241470
   macos: true
+  tvos:
+    store: https://apps.apple.com/app/id6818241470?platform=tv
 
 api: OpenSubsonic
 
-description: "A native SwiftUI player for iPhone, Apple Watch and Mac. Lossless playback, synced lyrics, a 5-band EQ with ReplayGain, Instant Mix radios and mixes built from your own listening, CarPlay, and full offline downloads."
+description: "A native SwiftUI player for iPhone, iPad, Apple Watch, CarPlay, Mac and Apple TV. Lossless playback, synced lyrics, a ten-band EQ with ReplayGain, Instant Mix radios and mixes built from your own listening, and full offline downloads. Album and playlist pages take the color of their artwork."
 
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
     - ios-home.webp
-    - ios-radio.webp
-    - ios-offline.webp
+    - ios-album.webp
+    - ios-now-playing.webp
     - watch-now-playing.webp
+    - mac-album.webp
 
 pricing: free
 
