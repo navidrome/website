@@ -211,7 +211,7 @@ For example, to set a [configuration option](/docs/usage/configuration/options/)
 Environment=ND_BASEURL=/navidrome
 ```
 
-If `/etc/sysconfig/navidrome` exists and sets the same variable, its value wins.
+If `/etc/sysconfig/navidrome` exists and sets the same variable, its value wins, so change or remove it there.
 
 If you use the [backup feature](/docs/usage/admin/backup/), create the backup folder and add it to
 the `ReadWritePaths` allow-list, so Navidrome can write backups there:
