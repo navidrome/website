@@ -49,7 +49,7 @@ documentation](https://docs.docker.com/compose/gettingstarted/).
 
 1. Install dependencies:
     - [Go][]
-    - [Hugo][] (0.107.0 or newer)
+    - [Hugo][] extended, version 0.166.0 (the version pinned in `package.json`)
     - [Node.js][]
    
 ### Linux
@@ -120,9 +120,16 @@ cd website
 npm install
 ```
 
-4. Install [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass). Docsy compiles its SCSS
-   with it, so the `sass` command must be on your `PATH` (for example `brew install sass/sass/sass`
-   on macOS, or `sudo snap install dart-sass` on Linux). The Docker setup already includes it.
+4. Install [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) **1.x** (the site's builds
+   use 1.104.0). Docsy compiles its SCSS with it, so the `sass` command must be on your `PATH`.
+   Don't use Dart Sass 2.x: it removed color functions Bootstrap still uses, and the build fails
+   with `Undefined operation "red(#0d6efd) > 0"`. Check with `sass --version`.
+   - macOS: `brew install sass/sass/sass` · Linux: `sudo snap install dart-sass`
+   - Windows: download `dart-sass-1.104.0-windows-x64.zip` from the
+     [Dart Sass 1.104.0 release](https://github.com/sass/dart-sass/releases/tag/1.104.0), unzip it,
+     and add the `dart-sass` folder to your `PATH`.
+
+   The Docker setup already includes it.
 
 > NOTE: For Windows users, be sure to install the extended edition of Hugo via `choco install hugo-extended`.
 
