@@ -13,7 +13,7 @@ platforms:
 
 api: OpenSubsonic
 
-description: "A native SwiftUI player for iPhone, iPad, Apple Watch, CarPlay, Mac and Apple TV. Lossless playback, synced lyrics, a ten-band EQ with ReplayGain, Instant Mix radios and mixes built from your own listening, and full offline downloads. Album and playlist pages take the color of their artwork."
+description: "A native SwiftUI player for iPhone, iPad, Apple Watch, CarPlay, Mac and Apple TV, with album and playlist pages that take the color of their artwork. Lossless playback, synced lyrics, a ten-band EQ with ReplayGain, Instant Mix radios, mixes built from your own listening, and full offline downloads."
 
 screenshots:
   thumbnail: thumbnail.webp
