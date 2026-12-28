@@ -217,7 +217,7 @@ If you use the [backup feature](/docs/usage/admin/backup/), create the backup fo
 the `ReadWritePaths` allow-list, so Navidrome can write backups there:
 
 ```bash
-sudo install -d -o <user> -g <group> /path/to/backups
+sudo install -d -m 700 -o <user> -g <group> /path/to/backups
 ```
 
 ```systemd
@@ -258,6 +258,10 @@ happens with a 32-bit Navidrome on a 64-bit system: use the build for your archi
 `SystemCallArchitectures=` to your drop-in.
 
 ### Get the Latest Unit
+
+If you created or edited `navidrome.service` yourself, for example with an older version of this
+guide, first move your own settings into a drop-in with `sudo systemctl edit navidrome`.
+`systemctl cat navidrome` shows what the current unit contains.
 
 Updating Navidrome doesn't update the unit. To get the new one, reinstall the service with the same
 options. Your drop-in files stay. For the .deb and .rpm packages:
