@@ -1,0 +1,28 @@
+name: wristonic
+url: https://apps.apple.com/us/app/wristonic/id6762027816
+repoUrl: https://github.com/andyklimczak/wristonic
+
+platforms:
+  other:
+    store: https://apps.apple.com/us/app/wristonic/id6762027816
+
+api: Subsonic
+
+description: A free, open-source Subsonic client for Apple Watch. Browse artists, albums, and playlists, stream music, and download albums and playlists for offline listening without your phone.
+
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - main.webp
+    - artists.webp
+    - albums.webp
+    - album-detail.webp
+    - playlists.webp
+
+pricing: free
+
+keywords:
+  - watchos
+  - navidrome
+  - offline downloads
+  - standalone
