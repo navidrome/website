@@ -1,0 +1,26 @@
+name: OMusic
+url: https://omusic.plus/en/
+isOpenSource: false
+platforms:
+  ios:
+    store: https://apps.apple.com/us/app/omusic-offline-music-player/id6762280416
+  macos:
+    store: https://apps.apple.com/us/app/omusic-offline-music-player/id6762280416?platform=mac
+  tvos:
+    store: https://apps.apple.com/us/app/omusic-offline-music-player/id6762280416?platform=tv
+api: Subsonic
+description: "A native music player that brings local files and self-hosted music libraries together, with synced lyrics. OMusic Deluxe adds Navidrome/Subsonic streaming, two-way favorites and playlist sync on iOS/iPadOS and macOS, and independent streaming on Apple TV."
+screenshots:
+  thumbnail: thumbnail.webp
+  gallery:
+    - immersive-player.webp
+    - import-center.webp
+    - synced-lyrics.webp
+keywords:
+  - local music
+  - synced lyrics
+  - WebDAV
+  - CarPlay
+  - Apple TV
+  - LAN sync
+pricing: freemium
