@@ -1,17 +1,19 @@
 name: SoundFlow
-url: https://apps.apple.com/app/soundflow-your-music-in-flow/id6810233571
+url: https://sound.lightpointecho.com/
 
 platforms:
   ios:
     store: https://apps.apple.com/app/soundflow-your-music-in-flow/id6810233571
   macos:
     store: https://apps.apple.com/app/soundflow-your-music-in-flow/id6810233571?platform=mac
+  windows:
+    store: https://sound.lightpointecho.com/#download
   tvos:
     store: https://apps.apple.com/app/soundflow-your-music-in-flow/id6810233571?platform=tv
 
 api: OpenSubsonic
 
-description: "SoundFlow is a native Navidrome client for iPhone, iPad, Mac, and Apple TV, with unified browsing across multiple servers and music libraries. Enjoy synchronized lyrics, queues and favorites, offline downloads on iOS and macOS, AirPlay, and password-encrypted iCloud configuration backups."
+description: "SoundFlow is a Navidrome client for iPhone, iPad, Mac, Windows, and Apple TV. Browse multiple servers and libraries together, follow synced lyrics, and download music for offline listening on iOS, macOS, and Windows."
 
 screenshots:
   thumbnail: thumbnail.webp
@@ -25,9 +27,9 @@ screenshots:
 pricing: freemium
 
 keywords:
-  - opensubsonic
+  - airplay
   - icloud
-  - lyrics
+  - carplay
   - tvos
-  - self-hosted
-  - streaming
+  - opensubsonic
+  - last.fm
