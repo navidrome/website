@@ -4,17 +4,21 @@ isOpenSource: false
 platforms:
   ios:
     store: https://apps.apple.com/app/gray-for-the-music-you-own/id6760627274
+  macos:
+    store: https://apps.apple.com/app/gray-for-the-music-you-own/id6760627274?platform=mac
 api: Subsonic
 description: >-
-  A calm iPhone and iPad music player for Navidrome, Subsonic, Plex and Jellyfin.
+  A calm iPhone, iPad and Mac music player for Navidrome, Subsonic, Plex and Jellyfin.
   Explore your collection with Pulse and personalised Blends, get to know an
   artist's albums with Deep Dive, and download music for offline listening.
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
-    - blends.webp
-    - now-playing.webp
-    - downloads.webp
+    - mac-now-playing.webp
+    - mac-compact-player.webp
+    - mac-blends.webp
+    - mac-lossless.webp
+    - mac-music-server.webp
 pricing: freemium
 keywords:
   - offline
