@@ -14,9 +14,11 @@ description: >-
 screenshots:
   thumbnail: thumbnail.webp
   gallery:
-    - blends.webp
-    - now-playing.webp
-    - downloads.webp
+    - mac-now-playing.webp
+    - mac-compact-player.webp
+    - mac-blends.webp
+    - mac-lossless.webp
+    - mac-music-server.webp
 pricing: freemium
 keywords:
   - offline
