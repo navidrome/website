@@ -14,6 +14,7 @@ community projects help with this. They do not all work the same way, so it help
 | Hear favourites I have not played in months                          | [NaviBeat Mixes](#navibeat-mixes) (Rediscover, Weekly Discovery)        | My own listening history          |
 | Get fresh mixes every day, built from my own habits                  | [NaviBeat Mixes](#navibeat-mixes) (time-of-day mixes, Daily Mix, radios) | My own listening history          |
 | Start from one song and hear more that _sounds_ like it              | [AudioMuse-AI](#audiomuse-ai) (Instant Mix, similar songs)              | The audio in my own files         |
+| Search by mood or audio clip, or get daily mood mixes                | [Undertone](#undertone) (Vibe Search, Vibe Mixes, Instant Mix)          | The audio in my files and history |
 | Get recommendations based on what other listeners play              | [ListenBrainz playlist importer](#listenbrainz-playlist-importer)      | ListenBrainz, an outside service  |
 | Build simple rules myself, with no plugin                            | [Smart Playlists](#no-plugin-smart-playlists)                           | Rules I write                     |
 
@@ -30,7 +31,7 @@ These tools fall into two groups. The difference matters for privacy, for setup,
 - **Rediscovery** uses only what is already on your server: your play counts, your stars and ratings, and the audio
   in your files. Your listening data stays on your server, unless you turn on an optional sharing feature such as
   NaviBeat's Wrapped sharing. The result is music you already own, brought back to the front.
-  [NaviBeat Mixes](#navibeat-mixes) and [AudioMuse-AI](#audiomuse-ai) work this way.
+  [NaviBeat Mixes](#navibeat-mixes), [AudioMuse-AI](#audiomuse-ai) and [Undertone](#undertone) work this way.
 - **External discovery** asks an outside service what you might like. That service knows what many other people
   listen to, so it can point you to music you would not find from your own history. You must share your listening
   with that service first. The [ListenBrainz playlist importer](#listenbrainz-playlist-importer) works this way.
@@ -41,7 +42,7 @@ are in your library. External discovery picks _which_ of your songs to suggest. 
 the recommendation service's own website, then add the music to your library yourself.
 {{% /alert %}}
 
-All three projects are [Navidrome plugins](/docs/usage/features/plugins/). The install steps are the same for each:
+All four projects are [Navidrome plugins](/docs/usage/features/plugins/). The install steps are the same for each:
 download the `.ndp` file, put it in your plugins folder, then enable and configure the plugin in **Settings > Plugins**.
 See [Installing Plugins](/docs/usage/features/plugins/#installing-plugins) for details. Make sure plugins are enabled
 in your configuration (they are by default):
@@ -128,6 +129,23 @@ Instant Mix in the song context menu of the Navidrome web UI.
 
 See the full [AudioMuse-AI setup guide](/docs/usage/integration/audiomuse/) for installation and troubleshooting.
 
+### Undertone
+
+[Undertone](/docs/usage/integration/undertone/) combines audio embeddings with your listening history in a single CPU-only Docker container (SQLite, no external database or GPU). It uses the open Apache-2.0 [vibe-embed](https://huggingface.co/Divi19/vibe-embed) model to embed your library locally.
+
+Use it when you want both text/clip vibe search and personal mood mixes:
+
+- **Playlist Builder** in the Undertone web UI: describe a mood in plain text (including exclusions like "no vocals") or upload an audio clip, preview tracks and save playlists straight to Navidrome.
+- **Automatic per-user mixes**: **Undertone Vibe Mix** (multi-mood mixes built from your taste clusters) and **Undertone Rediscover** (unplayed tracks matching your taste) refresh on a schedule.
+- **Instant Mix and sonic similarity**: powers Instant Mix, similar songs and OpenSubsonic `sonicSimilarity` endpoints directly inside Navidrome and compatible Subsonic clients.
+
+**Limitations:**
+
+- Undertone runs as a separate Docker container next to Navidrome (requires Navidrome 0.62 or newer).
+- It must embed your library on first run (roughly 1 song per second on 4 CPU threads) before search and mixes cover all tracks.
+
+See the full [Undertone setup guide](/docs/usage/integration/undertone/) for installation and troubleshooting.
+
 ### No plugin: Smart Playlists
 
 Navidrome's built-in [Smart Playlists](/docs/usage/features/smart-playlists/) can do simple rediscovery with no
@@ -204,16 +222,16 @@ A ListenBrainz Weekly Exploration playlist, imported into Navidrome by the plugi
 
 ## Comparison
 
-|                           | NaviBeat Mixes                  | AudioMuse-AI                     | ListenBrainz playlist importer           |
-|---------------------------|---------------------------------|----------------------------------|------------------------------------------|
-| Type                      | Rediscovery                     | Rediscovery                      | External discovery                       |
-| Based on                  | Your plays, stars and ratings   | The sound of your files          | ListenBrainz recommendations             |
-| Data leaves your server   | No (optional Wrapped sharing)   | No                               | Yes, your listens go to ListenBrainz     |
-| Extra service to run      | None                            | AudioMuse-AI stack               | None (needs a ListenBrainz account)      |
-| What you get              | Up to 23 playlists per user     | Instant Mix and similar songs    | Imported playlists per user              |
-| Works on day one          | Partly; some mixes need weeks   | After the first analysis         | After ListenBrainz has your history      |
-| Library needs             | Nothing special                 | Nothing special                  | MBID tags help                           |
-| Project                   | [GitHub](https://github.com/nenadjokic/navibeat-mixes) | [GitHub](https://github.com/NeptuneHub/AudioMuse-AI) | [GitHub](https://github.com/kgarner7/navidrome-listenbrainz-daily-playlist) |
+|                           | NaviBeat Mixes                  | AudioMuse-AI                     | Undertone                                | ListenBrainz playlist importer           |
+|---------------------------|---------------------------------|----------------------------------|------------------------------------------|------------------------------------------|
+| Type                      | Rediscovery                     | Rediscovery                      | Rediscovery                              | External discovery                       |
+| Based on                  | Your plays, stars and ratings   | The sound of your files          | Audio embeddings and listening history   | ListenBrainz recommendations             |
+| Data leaves your server   | No (optional Wrapped sharing)   | No                               | No (model downloaded once from HF)       | Yes, your listens go to ListenBrainz     |
+| Extra service to run      | None                            | AudioMuse-AI stack               | Single Undertone container (SQLite)      | None (needs a ListenBrainz account)      |
+| What you get              | Up to 23 playlists per user     | Instant Mix and similar songs    | Vibe search, mood mixes and Instant Mix  | Imported playlists per user              |
+| Works on day one          | Partly; some mixes need weeks   | After the first analysis         | After the first indexing pass            | After ListenBrainz has your history      |
+| Library needs             | Nothing special                 | Nothing special                  | Nothing special (Navidrome 0.62+)        | MBID tags help                           |
+| Project                   | [GitHub](https://github.com/nenadjokic/navibeat-mixes) | [GitHub](https://github.com/NeptuneHub/AudioMuse-AI) | [GitHub](https://github.com/Divi19/Undertone) | [GitHub](https://github.com/kgarner7/navidrome-listenbrainz-daily-playlist) |
 
 You can use these tools together. For example, NaviBeat Mixes for daily listening, AudioMuse-AI for "more like
 this", and ListenBrainz for a weekly outside view.
